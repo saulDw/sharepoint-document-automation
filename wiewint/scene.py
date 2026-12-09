@@ -1,4 +1,4 @@
-"""Blender-template voor "Wie wint?" (stap 2: twee blokken + groeiende stat-balken).
+"""Blender-template voor "Wie wint?": low-poly dieren, groeiende stat-balken, gestileerd gevecht, uitslag.
 
 Draait headless met de bpy-module:
     python scene.py leeuw tijger                     # testclip (frames -> mp4)
@@ -21,6 +21,7 @@ import bpy
 
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
+import dieren3d  # noqa: E402
 import matchup  # noqa: E402
 
 FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
@@ -31,6 +32,9 @@ ORTHO = 16.0                      # zichtbare hoogte in meters -> breedte 9 m
 # --- layout (meters, x = horizontaal, z = verticaal, camera kijkt langs +y) ---
 TITEL_Z = 6.4
 BLOK_Z, BLOK_X, BLOK = 2.6, 2.3, 2.0
+GROND = BLOK_Z - BLOK / 2          # bovenkant podium: hier staan de dieren
+DIER_MAX_L, DIER_MAX_H = 3.6, 3.0  # grootste dier past in dit vak
+MIN_REL = 0.3                      # kleinste dier minstens 30% (anders onzichtbaar; niet op schaal)
 BALK_Z0, BALK_DZ = -0.6, 1.25     # eerste stat-rij, afstand tussen rijen
 BALK_X0, BALK_MAX, BALK_H = 0.25, 3.6, 0.42
 
@@ -38,7 +42,8 @@ BALK_X0, BALK_MAX, BALK_H = 0.25, 3.6, 0.42
 T_BLOK_IN = (0, 18)               # blokken vallen in
 T_TITEL = (8, 20)
 T_BALK_START, T_BALK_DUUR, T_BALK_STAP = 30, 22, 14
-DUUR_TEST = 150                   # testclip 5 s
+T_GEVECHT = 125                   # stats krimpen weg, gevecht begint
+T_BOTS = 22                       # frames tussen botsingen
 
 STATS = [  # (sleutel, label, formatter)
     ("gewicht_kg", "GEWICHT", lambda v: f"{v:,.0f} kg".replace(",", ".")),
@@ -178,15 +183,20 @@ def achtergrond():
          materiaal("podium", "#2c2c52", ruw=0.8))
 
 
-def blok(dier: dict, kant: int):
-    mat = materiaal(f"blok_{dier['naam']}", dier["kleur"], ruw=0.45)
-    h = BLOK / 2
-    ob = doos(f"blok_{dier['naam']}", -h, h, -h, h, -h, h, mat)
-    ob.rotation_euler = (math.radians(-8), 0, math.radians(30 * kant))
+def dier_schalen(a: dict, b: dict, maten: dict) -> dict:
+    """Schaal per dier: beide passen in het vak, onderling ~ op schaal (lengte ~ massa^(1/3))."""
+    k = min(min(DIER_MAX_L / maten[d][0], DIER_MAX_H / maten[d][1]) for d in ("a", "b"))
+    mmax = max(a["gewicht_kg"], b["gewicht_kg"])
+    return {d: k * max(MIN_REL, (dier["gewicht_kg"] / mmax) ** (1 / 3)) for d, dier in (("a", a), ("b", b))}
+
+
+def plaats_dier(root, kant: int, schaal: float):
+    """kant -1 = links (kijkt naar rechts), +1 = rechts. Iets naar de camera gedraaid."""
+    root.scale = (schaal,) * 3
+    root.rotation_euler = (0, 0, math.radians(-25 if kant < 0 else 205))
     x = BLOK_X * kant
-    key(ob, "location", T_BLOK_IN[0], (x, 0, BLOK_Z + 9), "BOUNCE")
-    key(ob, "location", T_BLOK_IN[1], (x, 0, BLOK_Z), "BOUNCE")
-    return ob
+    key(root, "location", T_BLOK_IN[0], (x, 0, GROND + 9), "BOUNCE")
+    key(root, "location", T_BLOK_IN[1], (x, 0, GROND), "BOUNCE")
 
 
 def waarde_tekst(sleutel: str, fmt, dier: dict) -> str:
@@ -214,13 +224,24 @@ def bouw(a: dict, b: dict) -> dict:
     pop_in(t1, *T_TITEL)
     pop_in(t2, T_TITEL[0] + 4, T_TITEL[1] + 4)
 
-    blok(a, -1)
-    blok(b, +1)
-    vs = tekst("VS", 0, BLOK_Z, 0.9, geel, y=-2)
+    mats = {"__maak__": materiaal}
+    ra, La, Ha = dieren3d.bouw_dier(a["naam"].lower(), a, mats, "dier_a")
+    rb, Lb, Hb = dieren3d.bouw_dier(b["naam"].lower(), b, mats, "dier_b")
+    sch = dier_schalen(a, b, {"a": (La, Ha), "b": (Lb, Hb)})
+    plaats_dier(ra, -1, sch["a"])
+    plaats_dier(rb, +1, sch["b"])
+    vs = tekst("VS", 0, BLOK_Z + 1.2, 0.9, geel, y=-4)
     pop_in(vs, T_BLOK_IN[1], T_BLOK_IN[1] + 10)
     for dier, kant in ((a, -1), (b, 1)):
         n = tekst(dier["naam"].upper(), BLOK_X * kant, BLOK_Z - BLOK / 2 - 0.85, 0.5, wit, y=-2)
         pop_in(n, T_BLOK_IN[1], T_BLOK_IN[1] + 10)
+
+    # alles van de stats hangt aan één root, zodat het voor het gevecht kan wegkrimpen
+    stats_root = bpy.data.objects.new("stats_root", None)
+    bpy.context.collection.objects.link(stats_root)
+    stats_root.location = (0, 0, BALK_Z0 - 2 * BALK_DZ)
+    bpy.context.view_layer.update()
+    voor = set(bpy.context.scene.objects)
 
     # stat-balken: links groeit naar links, rechts naar rechts
     mat_a = materiaal("balk_a", a["kleur"], emissie=0.35, ruw=0.4)
@@ -261,10 +282,138 @@ def bouw(a: dict, b: dict) -> dict:
                 txt.data.align_x = "LEFT" if kant > 0 else "RIGHT"
             pop_in(txt, f1 - 4, f1 + 6)
 
+    for ob in set(bpy.context.scene.objects) - voor:
+        ob.parent = stats_root
+        ob.matrix_parent_inverse = stats_root.matrix_world.inverted()
+    key(stats_root, "scale", T_GEVECHT, (1, 1, 1), "BACK")
+    key(stats_root, "scale", T_GEVECHT + 12, (0, 0, 0), "BACK")
+    key(vs, "scale", T_GEVECHT, (1, 1, 1), "BACK")
+    key(vs, "scale", T_GEVECHT + 8, (0, 0, 0), "BACK")
+
     voet = tekst("~ = onzekere waarde · volgens ons model", 0, -7.3, 0.24, grijs)
     pop_in(voet, T_BALK_START, T_BALK_START + 10)
     laatste = T_BALK_START + (len(STATS) - 1) * T_BALK_STAP + T_BALK_DUUR
-    return {"hook": T_TITEL[1] + 6, "stats": laatste + 8}
+
+    uitslag = matchup.duel(a, b)
+    kant_w = None if uitslag["winnaar"] is None else (-1 if uitslag["winnaar"] == a["naam"] else 1)
+    t = gevecht(ra, rb, La * sch["a"], Lb * sch["b"], Ha * sch["a"], Hb * sch["b"], kant_w, geel, wit)
+    t_uit = uitslag_tonen(uitslag, t["ko"] + 25, geel, wit, grijs)
+    return {"hook": T_TITEL[1] + 6, "stats": laatste + 8, "botsing": t["bots"][0] + 2,
+            "ko": t["ko"] + 18, "uitslag": t_uit["uitslag"] + 20, "einde": t_uit["einde"] - 1}
+
+
+# ----------------------------------------------------------------------------- gevecht
+def camera_schok(cam, f):
+    basis = tuple(cam.location)
+    key(cam, "location", f - 1, basis, "LINEAR")
+    for i, (dx, dz) in enumerate(((0.3, 0.22), (-0.25, -0.18), (0.14, 0.1), (-0.06, 0.0))):
+        key(cam, "location", f + 1 + 2 * i, (basis[0] + dx, basis[1], basis[2] + dz), "LINEAR")
+    key(cam, "location", f + 10, basis, "LINEAR")
+
+
+def gevecht(ra, rb, La, Lb, Ha, Hb, kant_w, geel, wit) -> dict:
+    """Gestileerd: aanloop, drie botsingen met 'BAM!', K.O. (op de rug, duizelsterren). Geen bloed."""
+    xa0, xb0 = -BLOK_X, BLOK_X
+    xa_c, xb_c = -La * 0.42, Lb * 0.42                  # contactpunt rond het midden
+    t = T_GEVECHT + 14
+    bots = []
+    for i in range(3):
+        f_contact = t + 12
+        for r, x0, xc, kant in ((ra, xa0, xa_c, -1), (rb, xb0, xb_c, 1)):
+            terug = x0 + kant * (0.0 if i == 0 else -0.4)
+            key(r, "location", t, (terug, 0, GROND))
+            key(r, "location", t + 6, ((terug + xc) / 2, 0, GROND + 0.9))       # sprong
+            key(r, "location", f_contact, (xc, 0, GROND))
+            if i < 2:                                                            # terugkaatsen
+                key(r, "location", f_contact + 8, (xc + kant * 1.2, 0, GROND + 0.5))
+                key(r, "location", f_contact + T_BOTS - 12, (x0 + kant * -0.4, 0, GROND))
+        bots.append(f_contact)
+        t = f_contact + T_BOTS - 12
+
+    # effecten per botsing
+    cam = bpy.context.scene.camera
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=0, radius=1)
+    knal = bpy.context.active_object
+    knal.name = "knal"
+    knal.data.materials.append(geel)
+    z_knal = GROND + min(Ha, Hb) * 0.6
+    knal.location = (0, -2.5, z_knal)
+    key(knal, "scale", 0, (0, 0, 0), "LINEAR")
+    for i, f in enumerate(bots):
+        camera_schok(cam, f)
+        key(knal, "scale", f - 1, (0, 0, 0), "LINEAR")
+        key(knal, "scale", f + 2, (0.9, 0.9, 0.9), "BACK")
+        key(knal, "scale", f + 9, (0, 0, 0), "LINEAR")
+        key(knal, "rotation_euler", f, (0, 0, 0), "LINEAR")
+        key(knal, "rotation_euler", f + 9, (0, math.radians(90), 0), "LINEAR")
+        woord = ("BAM!", "POW!", "K.O.!")[i]
+        z_woord = min(GROND + max(Ha, Hb) + 0.35 + 0.2 * i, TITEL_Z - 2.0)   # nooit over de titel
+        w = tekst(woord, (-0.8, 0.9, 0)[i], z_woord, 0.75 if i < 2 else 0.95, wit, y=-5)
+        w.rotation_euler.y = math.radians((-12, 10, -6)[i])
+        key(w, "scale", 0, (0, 0, 0), "LINEAR")
+        key(w, "scale", f, (0, 0, 0), "BACK")
+        key(w, "scale", f + 5, (1, 1, 1), "BACK")
+        if i < 2:
+            key(w, "scale", f + 16, (1, 1, 1), "LINEAR")
+            key(w, "scale", f + 20, (0, 0, 0), "LINEAR")
+        else:
+            key(w, "scale", f + 28, (1, 1, 1), "LINEAR")
+            key(w, "scale", f + 33, (0, 0, 0), "LINEAR")
+
+    f_ko = bots[-1]
+    if kant_w is not None:
+        verliezer, winnaar = (rb, ra) if kant_w < 0 else (ra, rb)
+        kant_v = -kant_w
+        x0_v = xb0 if kant_v > 0 else xa0
+        H_v = Hb if kant_v > 0 else Ha
+        yaw = verliezer.rotation_euler.z
+        # verliezer vliegt terug en belandt op zijn rug (pootjes omhoog)
+        key(verliezer, "rotation_euler", f_ko, (0, 0, yaw), "BACK")
+        key(verliezer, "location", f_ko + 8, (x0_v + kant_v * 0.3, 0, GROND + 1.6 + H_v))
+        key(verliezer, "rotation_euler", f_ko + 14, (math.pi, 0, yaw), "BOUNCE")
+        key(verliezer, "location", f_ko + 16, (x0_v + kant_v * 0.3, 0, GROND + H_v), "BOUNCE")
+        # duizelsterren boven de verliezer
+        draai = bpy.data.objects.new("duizel", None)
+        bpy.context.collection.objects.link(draai)
+        draai.location = (x0_v + kant_v * 0.3, -1.0, GROND + H_v + 0.5)
+        for j in range(3):
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=0, radius=0.16)
+            st = bpy.context.active_object
+            st.data.materials.append(geel)
+            hoek = j * 2 * math.pi / 3
+            st.location = (0.6 * math.cos(hoek), 0.6 * math.sin(hoek), 0)
+            st.parent = draai
+        key(draai, "scale", 0, (0, 0, 0), "LINEAR")
+        key(draai, "scale", f_ko + 14, (0, 0, 0), "BACK")
+        key(draai, "scale", f_ko + 20, (1, 1, 1), "BACK")
+        key(draai, "rotation_euler", f_ko + 14, (math.radians(20), 0, 0), "LINEAR")
+        key(draai, "rotation_euler", f_ko + 120, (math.radians(20), 0, 4 * math.pi), "LINEAR")
+        # winnaar springt twee keer van blijdschap
+        xw = xa_c if kant_w < 0 else xb_c
+        for k in range(2):
+            f = f_ko + 20 + k * 14
+            key(winnaar, "location", f, (xw, 0, GROND))
+            key(winnaar, "location", f + 7, (xw, 0, GROND + 0.8))
+            key(winnaar, "location", f + 14, (xw, 0, GROND))
+    return {"bots": bots, "ko": f_ko}
+
+
+def regels(tekst_: str, breedte: int = 30) -> str:
+    import textwrap
+    return "\n".join(textwrap.wrap(tekst_, breedte))
+
+
+def uitslag_tonen(uitslag: dict, f0: int, geel, wit, grijs) -> dict:
+    kop = f"{uitslag['winnaar'].upper()} WINT!" if uitslag["winnaar"] else "GELIJKSPEL!"
+    k = tekst(kop, 0, -1.2, 1.05, geel, y=-4)
+    pop_in(k, f0, f0 + 12)
+    r = tekst(regels(uitslag["reden"]), 0, -3.0, 0.42, wit, y=-4)
+    pop_in(r, f0 + 10, f0 + 22)
+    vraag = tekst("Welk duel wil je zien?", 0, -5.4, 0.58, geel, y=-4)
+    pop_in(vraag, f0 + 75, f0 + 87)
+    sub = tekst("Zet het in de comments!", 0, -6.2, 0.36, grijs, y=-4)
+    pop_in(sub, f0 + 82, f0 + 94)
+    return {"uitslag": f0, "einde": f0 + 135}
 
 
 # ----------------------------------------------------------------------------- render
@@ -291,7 +440,7 @@ def main(argv=None):
     p.add_argument("--samples", type=int, default=4)
     p.add_argument("--snel", action="store_true", help="preview: 1 sample, halve resolutie")
     p.add_argument("--storyboard", action="store_true")
-    p.add_argument("--uit", default=str(HIER / "out" / "stap2"))
+    p.add_argument("--uit", default=str(HIER / "out" / "stap3"))
     args = p.parse_args(argv)
 
     dieren = matchup.laad_dieren()
@@ -303,8 +452,10 @@ def main(argv=None):
     leeg_maken()
     if args.snel:
         args.samples, args.schaal = 1, 0.5
-    render_instellingen(args.schaal, DUUR_TEST, args.samples)
+    render_instellingen(args.schaal, 9999, args.samples)
     kf = bouw(a, b)
+    bpy.context.scene.frame_end = kf["einde"]
+    n_frames = kf["einde"] + 1
 
     if args.storyboard:
         dt = render_frames(uit, list(kf.values()))
@@ -320,7 +471,7 @@ def main(argv=None):
                     "-i", str(uit / "frames" / "f_%04d.png"), "-c:v", "libx264", "-crf", "18",
                     "-pix_fmt", "yuv420p", "-vf", f"scale={BREEDTE}:{HOOGTE}:flags=lanczos", str(mp4)],
                    check=True)
-    print(f"{DUUR_TEST} frames in {dt:.0f} s ({dt / DUUR_TEST:.2f} s/frame) -> {mp4}")
+    print(f"{n_frames} frames in {dt:.0f} s ({dt / n_frames:.2f} s/frame) -> {mp4}")
 
 
 if __name__ == "__main__":
