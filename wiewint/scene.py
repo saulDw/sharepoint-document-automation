@@ -116,14 +116,14 @@ def leeg_maken():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def render_instellingen(schaal: float, frames: int):
+def render_instellingen(schaal: float, frames: int, samples: int = 4):
     s = bpy.context.scene
     s.render.engine = "BLENDER_EEVEE"
     s.render.resolution_x, s.render.resolution_y = BREEDTE, HOOGTE
     s.render.resolution_percentage = int(schaal * 100)
     s.render.fps = FPS
     s.frame_start, s.frame_end = 0, frames - 1
-    s.eevee.taa_render_samples = 16
+    s.eevee.taa_render_samples = samples       # tijd schaalt ~lineair: 16 spp = 20 s/frame op CPU
     s.view_settings.view_transform = "Standard"     # felle, ongedempte kleuren
     s.render.image_settings.file_format = "PNG"
     w = bpy.data.worlds.new("wereld")
@@ -277,6 +277,8 @@ def main(argv=None):
     p.add_argument("dier_a")
     p.add_argument("dier_b")
     p.add_argument("--schaal", type=float, default=1.0)
+    p.add_argument("--samples", type=int, default=4)
+    p.add_argument("--snel", action="store_true", help="preview: 1 sample, halve resolutie")
     p.add_argument("--storyboard", action="store_true")
     p.add_argument("--uit", default=str(HIER / "out" / "stap2"))
     args = p.parse_args(argv)
@@ -288,7 +290,9 @@ def main(argv=None):
         shutil.rmtree(uit)
 
     leeg_maken()
-    render_instellingen(args.schaal, DUUR_TEST)
+    if args.snel:
+        args.samples, args.schaal = 1, 0.5
+    render_instellingen(args.schaal, DUUR_TEST, args.samples)
     kf = bouw(a, b)
 
     if args.storyboard:

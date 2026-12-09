@@ -9,6 +9,9 @@ TikTok-dierenvideo's **"Wie wint?"** in de map `wiewint/`.
   scripts draaien headless met `python3 script.py`.
   - Eevee heeft OpenGL nodig: in de container `apt-get install -y libegl1 libgl1-mesa-dri libegl-mesa0`
     (software-rendering via Mesa/llvmpipe, traag maar werkt).
+  - Rendertijd zonder GPU (1080x1920, per frame): 16 samples ≈ 20 s, 4 samples ≈ 6 s (standaard),
+    1 sample ≈ 2,5 s. Gebruik `--snel` (1 sample, halve resolutie) of `--storyboard` voor previews.
+  - Lange renders op de achtergrond starten met een ruime timeout (≥ 1 uur).
 - ffmpeg 6.1 (`/usr/bin/ffmpeg`, `ffprobe`).
 - TTS: gratis (edge-tts of Piper). Woordtiming: Whisper (stap 4).
 
@@ -46,4 +49,7 @@ cd wiewint
 python3 -m pytest -q                     # tests
 python3 matchup.py leeuw tijger          # 1 tegen 1
 python3 matchup.py --groep stier olifant # 1 tegen N: hoeveel stieren tegen 1 olifant?
+python3 scene.py leeuw tijger --storyboard   # sleutelbeelden ter goedkeuring
+python3 scene.py leeuw tijger --snel         # snelle preview-clip
+python3 scene.py leeuw tijger                # testclip (4 samples, volle resolutie)
 ```
