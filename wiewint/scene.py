@@ -57,6 +57,11 @@ def hex_rgba(h: str, a: float = 1.0):
     return (*lin, a)
 
 
+def is_licht(h: str) -> bool:
+    r, g, b, _ = hex_rgba(h)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18
+
+
 def materiaal(naam: str, kleur: str, emissie: float = 0.0, ruw: float = 0.6):
     m = bpy.data.materials.new(naam)
     m.use_nodes = True
@@ -94,6 +99,7 @@ def tekst(body: str, x, z, grootte, mat, uitlijn="CENTER", y=-0.6):
     ob.location = (x, y, z)
     ob.rotation_euler = (math.radians(90), 0, 0)   # tekstvlak naar de camera
     ob.data.materials.append(mat)
+    ob.visible_shadow = False                      # tekst werpt geen schaduw op balken
     bpy.context.collection.objects.link(ob)
     return ob
 
@@ -166,6 +172,7 @@ def achtergrond():
     bsdf = wand.node_tree.nodes["Principled BSDF"]
     bsdf.inputs["Emission Color"].default_value = hex_rgba("#1f1f3a")
     bsdf.inputs["Emission Strength"].default_value = 1.0
+    bsdf.inputs["Specular IOR Level"].default_value = 0.0   # geen glans -> geen zichtbare schaduw
     doos("achterwand", -6, 6, 3, 3.2, -10, 10, wand)
     doos("podium", -4.4, 4.4, -1.4, 1.4, BLOK_Z - BLOK / 2 - 0.35, BLOK_Z - BLOK / 2,
          materiaal("podium", "#2c2c52", ruw=0.8))
@@ -224,6 +231,10 @@ def bouw(a: dict, b: dict) -> dict:
         f1 = f0 + T_BALK_DUUR
         lab = tekst(label, 0, z + 0.48, 0.3, grijs)
         pop_in(lab, f0 - 6, f0 + 4)
+        if a[sleutel] is None and b[sleutel] is None:   # bv. bijtkracht bij twee planteneters
+            nvt = tekst("n.v.t.", 0, z - 0.12, 0.3, grijs, y=-0.8)
+            pop_in(nvt, f1 - 4, f1 + 6)
+            continue
         va, vb = a[sleutel] or 0, b[sleutel] or 0
         top = max(va, vb) or 1
         for dier, v, kant, mat in ((a, va, -1, mat_a), (b, vb, 1, mat_b)):
@@ -239,7 +250,7 @@ def bouw(a: dict, b: dict) -> dict:
             key(bar, "scale", f1, (lengte, 1, 1), "QUINT")
             binnen = lengte >= 1.6
             txt = tekst(waarde_tekst(sleutel, fmt, dier), (BALK_X0 + 0.08) * kant, z - 0.12, 0.3,
-                        donker if binnen else wit,
+                        donker if binnen and is_licht(dier["kleur"]) else wit,
                         uitlijn="RIGHT" if kant < 0 else "LEFT", y=-0.8)
             # waarde staat in de balk; bij een korte balk ernaast
             if not binnen:

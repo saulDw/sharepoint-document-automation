@@ -29,5 +29,5 @@ def test_scene_bouwt_zonder_render():
     s = bpy.context.scene
     assert (s.render.resolution_x, s.render.resolution_y, s.render.fps) == (1080, 1920, 30)
     assert s.camera is not None
-    assert len([o for o in s.objects if o.name.startswith("balk_")]) == 2 * len(scene.STATS)
+    assert len([o for o in s.objects if o.name.startswith("balk_")]) == 2 * (len(scene.STATS) - 1)  # bijtkracht n.v.t.
     assert all(0 <= f < scene.DUUR_TEST for f in kf.values())
