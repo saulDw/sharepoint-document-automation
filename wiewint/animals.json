@@ -1,0 +1,119 @@
+{
+  "_uitleg": {
+    "gewicht_kg": "typisch volwassen mannetje (gemiddelde of midden van de gangbare range)",
+    "snelheid_kmh": "topsnelheid op land, korte sprint",
+    "bijtkracht_N": "bijtkracht in newton; null = bijten is geen relevant wapen. Let op: veel online 'psi'-cijfers zijn eenheidsfouten (pond-kracht ≠ psi).",
+    "wapens": "MODELSCORE 0-10 (klauwen, tanden, hoorns, slagtanden). Aanname, geen meting.",
+    "pantser": "MODELSCORE 0-10 (huiddikte, osteodermen, vacht/vet). Aanname, geen meting.",
+    "samenwerking": "MODELSCORE 0-1: exponent k in groepskracht = kracht x N^k. 1 = perfecte samenwerking; lager = groep is minder dan N keer zo sterk.",
+    "onzeker": "velden waarvan de waarde sterk varieert of slecht onderbouwd is"
+  },
+  "dieren": {
+    "leeuw": {
+      "naam": "Leeuw", "meervoud": "leeuwen", "kleur": "#D9A441",
+      "gewicht_kg": 190, "snelheid_kmh": 80, "bijtkracht_N": 4400,
+      "wapens": 8, "pantser": 3, "samenwerking": 0.8,
+      "onzeker": ["snelheid_kmh", "bijtkracht_N"],
+      "bronnen": [
+        "Wikipedia 'Lion': mannetjes 150-250 kg",
+        "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, tabel 2: BFQ 112 (relatief, geen absolute kracht)",
+        "Bijtkracht_N: populaire schatting (~1000 lbf), geen directe meting",
+        "Snelheid 80 km/u: veelgeciteerd, alleen korte sprints, niet goed gemeten"
+      ]
+    },
+    "tijger": {
+      "naam": "Tijger", "meervoud": "tijgers", "kleur": "#E8742A",
+      "gewicht_kg": 220, "snelheid_kmh": 60, "bijtkracht_N": 4400,
+      "wapens": 9, "pantser": 2, "samenwerking": 0.3,
+      "onzeker": ["snelheid_kmh", "bijtkracht_N"],
+      "bronnen": [
+        "Wikipedia 'Bengal tiger': mannetjes ca. 175-260 kg",
+        "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, tabel 2: BFQ 127",
+        "Bijtkracht_N: populaire schatting (~1000 lbf), geen directe meting",
+        "Snelheid: opgaven 49-65 km/u, slecht onderbouwd"
+      ]
+    },
+    "olifant": {
+      "naam": "Olifant", "meervoud": "olifanten", "kleur": "#8E8E93",
+      "gewicht_kg": 6000, "snelheid_kmh": 24.5, "bijtkracht_N": null,
+      "wapens": 9, "pantser": 7, "samenwerking": 0.7,
+      "onzeker": [],
+      "bronnen": [
+        "Wikipedia 'African bush elephant': stieren gemiddeld ca. 6000 kg",
+        "Hutchinson, Famini, Lair & Kram 2003, Nature 422:493-494: max. ca. 6,8 m/s (~24,5 km/u, Aziatische olifanten)"
+      ]
+    },
+    "stier": {
+      "naam": "Stier", "meervoud": "stieren", "kleur": "#5A3A2A",
+      "gewicht_kg": 900, "snelheid_kmh": 40, "bijtkracht_N": null,
+      "wapens": 6, "pantser": 4, "samenwerking": 0.5,
+      "onzeker": ["gewicht_kg", "snelheid_kmh"],
+      "bronnen": [
+        "Wikipedia 'Bull': gewicht sterk rasafhankelijk (ca. 500-1300 kg); 900 kg is een middenwaarde",
+        "Snelheid runderen ca. 40 km/u: losse opgaven, geen studie"
+      ]
+    },
+    "nijlpaard": {
+      "naam": "Nijlpaard", "meervoud": "nijlpaarden", "lidwoord": "het", "kleur": "#7B6F8A",
+      "gewicht_kg": 1500, "snelheid_kmh": 30, "bijtkracht_N": 8100,
+      "wapens": 9, "pantser": 7, "samenwerking": 0.5,
+      "onzeker": ["bijtkracht_N"],
+      "bronnen": [
+        "Wikipedia 'Hippopotamus': mannetjes gemiddeld ca. 1500 kg; tot ca. 30 km/u over korte afstand",
+        "Bijtkracht: één tv-meting (Brady Barr, 'ca. 1800 psi' → als kracht ~8100 N), niet peer-reviewed"
+      ]
+    },
+    "neushoorn": {
+      "naam": "Neushoorn", "meervoud": "neushoorns", "kleur": "#A39B8B",
+      "gewicht_kg": 2300, "snelheid_kmh": 45, "bijtkracht_N": null,
+      "wapens": 8, "pantser": 8, "samenwerking": 0.3,
+      "onzeker": ["snelheid_kmh"],
+      "bronnen": [
+        "Wikipedia 'White rhinoceros': mannetjes ca. 2300 kg",
+        "Snelheid: opgaven 40-50 km/u, slecht gemeten"
+      ]
+    },
+    "grizzlybeer": {
+      "naam": "Grizzlybeer", "meervoud": "grizzlyberen", "kleur": "#6B4423",
+      "gewicht_kg": 270, "snelheid_kmh": 56, "bijtkracht_N": 5000,
+      "wapens": 9, "pantser": 5, "samenwerking": 0.2,
+      "onzeker": ["bijtkracht_N"],
+      "bronnen": [
+        "Wikipedia 'Grizzly bear': mannetjes ca. 180-360 kg; tot ca. 56 km/u",
+        "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, tabel 2: BFQ 78 (bruine beer)",
+        "Bijtkracht_N: schatting, geen directe meting"
+      ]
+    },
+    "gorilla": {
+      "naam": "Gorilla", "meervoud": "gorilla's", "kleur": "#2F2F33",
+      "gewicht_kg": 160, "snelheid_kmh": 32, "bijtkracht_N": 4000,
+      "wapens": 6, "pantser": 3, "samenwerking": 0.5,
+      "onzeker": ["snelheid_kmh", "bijtkracht_N"],
+      "bronnen": [
+        "Wikipedia 'Western lowland gorilla': zilverruggen ca. 140-200 kg",
+        "Bijtkracht en snelheid: niet wetenschappelijk gemeten; schattingen"
+      ]
+    },
+    "krokodil": {
+      "naam": "Krokodil", "meervoud": "krokodillen", "kleur": "#4E6B3A",
+      "gewicht_kg": 500, "snelheid_kmh": 15, "bijtkracht_N": 16400,
+      "wapens": 8, "pantser": 9, "samenwerking": 0.3,
+      "onzeker": ["gewicht_kg", "snelheid_kmh"],
+      "bronnen": [
+        "Erickson et al. 2012, PLoS ONE 7(3):e31781 (doi:10.1371/journal.pone.0031781): zoutwaterkrokodil ~5 m, gemeten 3700 lbf ≈ 16.400 N",
+        "Wikipedia 'Saltwater crocodile': mannetjes meestal 400-1000 kg",
+        "Snelheid op land: korte sprints, opgaven lopen uiteen; model gaat uit van een gevecht op land"
+      ]
+    },
+    "wolf": {
+      "naam": "Wolf", "meervoud": "wolven", "kleur": "#9CA3AF",
+      "gewicht_kg": 40, "snelheid_kmh": 60, "bijtkracht_N": 1500,
+      "wapens": 5, "pantser": 2, "samenwerking": 0.9,
+      "onzeker": ["bijtkracht_N"],
+      "bronnen": [
+        "Wikipedia 'Wolf': mannetjes gemiddeld ca. 40 kg; 56-64 km/u",
+        "Bijtkracht_N: schatting; de vaak genoemde '1500 psi' is niet onderbouwd"
+      ]
+    }
+  }
+}
