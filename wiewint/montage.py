@@ -42,7 +42,9 @@ ROUNDS = [  # (field, title, unit for the screen, unit spoken)
 ]
 SPEED = 1.22          # faster, punchier voice than the default
 # which way the animal looks in each photo (0 portrait, 1 body, 2 action): +1 right, -1 left, 0 camera
-FACING = {"lion": (0, -1, -1), "tiger": (0, -1, -1)}
+FACING = {"lion": (0, -1, -1), "tiger": (0, -1, -1), "elephant": (0, -1, 1), "bull": (0, 1, -1),
+          "hippo": (0, 1, 0), "rhino": (0, 1, 1), "grizzly": (0, -1, 1), "gorilla": (0, 0, 0),
+          "crocodile": (-1, -1, -1), "wolf": (0, 1, 1)}
 
 
 # ----------------------------------------------------------------------------- easing / helpers
@@ -75,7 +77,7 @@ def round_winner(a: dict, b: dict, f: str):
 def shown(a: dict, f: str, unit: str) -> str:
     v = a[f]
     if v is None:
-        return "n/a"
+        return "NONE"
     s = f"{v:,.0f}" if v >= 100 else f"{v:g}"
     return ("~" if f in a["uncertain"] else "") + s + ("" if unit.startswith("/") else " ") + unit
 
@@ -88,8 +90,8 @@ def spoken(a: dict, f: str) -> str:
 # ----------------------------------------------------------------------------- script
 def pair(a: dict, b: dict, f: str) -> str:
     """'190 versus 220', 'about 80 versus 60' (one 'about' is enough), 'about 4,400 each'."""
-    unc = f in a["uncertain"] or f in b["uncertain"]
-    va, vb = voice.spoken_number(a[f]), voice.spoken_number(b[f])
+    unc = (f in a["uncertain"] and a[f] is not None) or (f in b["uncertain"] and b[f] is not None)
+    va, vb = (voice.spoken_number(x[f]) if x[f] is not None else "none" for x in (a, b))
     pre = "about " if unc else ""
     return f"{pre}{va} each" if round_winner(a, b, f) is None else f"{pre}{va} versus {vb}"
 
@@ -99,7 +101,7 @@ def script(a: dict, b: dict, result: dict) -> list[voice.Line]:
     L = voice.Line
     lines = [L("hook", f"{a['name']} versus {b['name']}. Most people get this wrong!")]
     for f, title, _, _ in ROUNDS:
-        if a[f] is None or b[f] is None:
+        if a[f] is None and b[f] is None:
             continue
         w = round_winner(a, b, f)
         win = "Tie!" if w is None else (a if w == "a" else b)["name"] + "!"
@@ -122,7 +124,7 @@ SPOKEN_N = {0: "Zero", 1: "One", 2: "Two", 3: "Three"}
 def score(a, b, upto=None):
     sa = sb = 0
     for f, *_ in ROUNDS[:upto]:
-        if a[f] is None or b[f] is None:
+        if a[f] is None and b[f] is None:
             continue
         w = round_winner(a, b, f)
         sa += w == "a"
@@ -491,6 +493,8 @@ class Video:
                 cur = dict(an)
                 cur[fld] = v * k if v >= 100 else round(v * k, 0 if isinstance(v, int) else 1)
                 cur[fld] = int(cur[fld]) if isinstance(v, int) else cur[fld]
+                if an[fld] is None:
+                    cur[fld] = None
                 paste(canvas, text(shown(cur, fld, unit), 120, col), W / 2, yv, 1 + 0.08 * pop(t - reveal) * (w == side) - 0.08 * (w == side and t > reveal))
                 bw = int(760 * k * v / mx)
                 canvas.alpha_composite(rounded(780, 34, 17, (0, 0, 0, 170)), (W // 2 - 390, int(yv + 85)))

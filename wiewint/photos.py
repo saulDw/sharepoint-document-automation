@@ -29,18 +29,42 @@ PHOTOS: dict[str, list[str]] = {
     "tiger": ["File:Roaring tiger.JPG",
               "File:Bengal tiger (Panthera tigris tigris) female.jpg",
               "File:Bengal tiger roaring.png"],
+    "elephant": ["File:Desert elephant (Loxodonta africana) male.jpg",
+                 "File:178 Male African bush elephant in Etosha National Park Photo by Giles Laurent.jpg",
+                 "File:016c Desert-adapted elephant dust bathing in Damaraland Photo by Giles Laurent.jpg"],
+    "bull": ["File:Bull (Bos taurus) (33950814286).jpg",
+             "File:Bos taurus indicus (cropped).jpg",
+             "File:Bull 001.JPG"],
+    "hippo": ["File:Hippo (Hippopotamus amphibius) head in water.jpg",
+              "File:Hipopótamo (Hippopotamus amphibius), parque nacional de Chobe, Botsuana, 2018-07-28, DD 82.jpg",
+              "File:Chobe River Front, Botswana (2625496300).jpg"],
+    "rhino": ["File:White Rhinoceros Alert 2019-07-27.jpg",
+              "File:166 White rhinoceros in Otjozondjupa Region Photo by Giles Laurent.jpg",
+              "File:109 Male White rhinoceros walking in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg"],
+    "grizzly": ["File:Grizzly Bear (Ursus arctos ssp.).jpg",
+                "File:Ursus arctos horribilis - 3.jpg",
+                "File:Grizzly Denali edit.jpg"],
+    "gorilla": ["File:Portrait of western lowland silverback in rainforest.jpg",
+                "File:Lowland Gorilla (8973697544).jpg",
+                "File:Mountain gorilla (Gorilla beringei beringei) yawn.jpg"],
+    "crocodile": ["File:Cocodrilo del Nilo (Crocodylus niloticus), reserva natural Masái Mara, Kenia, 2024-05-20, DD 70.jpg",
+                  "File:Cocodrilo del Nilo (Crocodylus niloticus), reserva natural Masái Mara, Kenia, 2024-05-20, DD 71.jpg",
+                  "File:Crocodylus niloticus - Oasis Park - 001.jpg"],
+    "wolf": ["File:Loup gris (Canis lupus ).jpg",
+             "File:Canis lupus Ernstbrunn.jpg",
+             "File:Canis lupus lupus in Alpenzoo, Innsbruck.jpg"],
 }
 
 
 def _open(url: str, timeout: int = 30) -> bytes:
     """GET with a descriptive User-Agent; waits and retries when Wikimedia rate-limits (429)."""
-    for attempt in range(6):
+    for attempt in range(10):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 5:
+            if e.code != 429 or attempt == 9:
                 raise
             time.sleep(min(60, int(e.headers.get("Retry-After") or 0) or 5 * 2 ** attempt))
     raise RuntimeError("unreachable")
