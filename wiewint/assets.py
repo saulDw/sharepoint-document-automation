@@ -19,6 +19,12 @@ MODELS = {
     "elephant": ("436483857ce84c77bd0f6c76fb3d4d2d", "animalanimator", "African Elephant Bull - Rigged & Animated", "01_Idle", 3.2),
     "grizzly": ("bffc3c87d2d148ff8533e1cc8a11c9f1", "WildMesh_3D", "Realistic Animated Bear 3D Model", "Attack_StandAngry_01_High", 2.1),
     "wolf": ("23a3a563d48049d5b9844ddc1b5b6e79", "igor-lir", "Animated Wolf", "GltfAnimation 0", 0.85),
+    "hippo": ("b6f94ccfd88442b9b92a9484d27561a5", "planeta-elefante", "Hippopotamus",
+              "Armature|Armature|Idle|Idle:BaseAnimation", 1.5),
+    "rhino": ("b139f567f0c2448f818c38f00cf4a391", "planeta-elefante", "Rhino", "Idle", 1.8),
+    "gorilla": ("e69585d870ce4ae382fd071e87ae3b0e", "planeta-elefante", "Gorilla", "gorillaidle", 1.6),
+    "crocodile": ("172fe452ff70488191ba92779e5f4c31", "planeta-elefante", "Crocodile", "crocodileidle", 0.55),
+    "bull": ("d0f2ff31252a4c9cb084b1ac3a2e4d8b", "stealth86", "Bull", "Bull_game_rig|Bull_game_Idle", 1.6),
 }
 # scenery: name -> (sketchfab uid, author, title, height in m)
 PROPS = {

@@ -32,14 +32,6 @@ FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 FPS, WIDTH, HEIGHT = 30, 1080, 1920
 R = math.radians
 
-# timeline (frames)
-HOOK = 0
-STATS = 60
-FIGHT = 200
-CLASHES = (236, 270, 300)          # the last one is the K.O.
-RESULT = 345
-END = 450
-STORYBOARD = (40, 170, 236, 318, 420)
 
 STATS_ROWS = [  # (field, label, format)
     ("weight_kg", "WEIGHT", lambda v: f"{v:,.0f} kg"),
@@ -49,6 +41,40 @@ STATS_ROWS = [  # (field, label, format)
     ("armor", "ARMOR", lambda v: f"{v}/10"),
 ]
 IMPACT_WORDS = ("BAM!", "POW!", "K.O.!")
+
+
+def sec(frames_or_s: float) -> int:
+    return int(math.ceil(frames_or_s * FPS))
+
+
+class Timeline:
+    """All key frames of a video. With voice lines the timing follows the spoken words."""
+
+    def __init__(self, lines=None):
+        d = {ln.key: ln.duration for ln in (lines or [])}
+        self.lines = lines or []
+        self.line_at = {}
+        self.line_at["hook"] = 4
+        self.stats = max(60, 4 + sec(d.get("hook", 0)) + 6)
+        t = self.stats + 6
+        self.stat_at = {}
+        for f, _, _ in STATS_ROWS:
+            self.stat_at[f] = t
+            self.line_at[f"stat:{f}"] = t
+            t += sec(d[f"stat:{f}"]) + 6 if f"stat:{f}" in d else (16 if not d else 0)
+        self.fight = t + 14
+        self.line_at["fight"] = self.fight + 2
+        self.clashes = (self.fight + 36, self.fight + 70, self.fight + 100)   # the last one is the K.O.
+        self.result = self.fight + 145
+        self.line_at["result"] = self.result + 12
+        self.line_at["cta"] = self.result + 12 + (sec(d["result"]) + 8 if d else 28)
+        self.end = self.line_at["cta"] + (sec(d["cta"]) + 45 if d else 75)
+        self.storyboard = (40, self.stat_at["armor"] + 20, self.clashes[0], self.clashes[2] + 18,
+                           self.end - 10)
+
+    @property
+    def seconds(self) -> float:
+        return self.end / FPS
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -190,19 +216,19 @@ class Screen:
 
 
 # ----------------------------------------------------------------------------- scene
-def setup_render(scale: float, samples: int):
+def setup_render(scale: float, samples: int, end: int):
     s = bpy.context.scene
     s.render.engine = "BLENDER_EEVEE"
     s.render.resolution_x, s.render.resolution_y = WIDTH, HEIGHT
     s.render.resolution_percentage = int(scale * 100)
     s.render.fps = FPS
-    s.frame_start, s.frame_end = 0, END - 1
+    s.frame_start, s.frame_end = 0, end - 1
     s.eevee.taa_render_samples = samples
     s.view_settings.view_transform = "Standard"
     s.render.image_settings.file_format = "PNG"
 
 
-def camera_rig():
+def camera_rig(tl: Timeline):
     cam = environment.perspective_camera(loc=(0, 0, 0), target=(0, 1, 0), lens=24)
     rig = bpy.data.objects.new("cam_rig", None)
     bpy.context.scene.collection.objects.link(rig)
@@ -217,11 +243,11 @@ def camera_rig():
         rig.keyframe_insert("rotation_euler", frame=frame)
 
     bpy.context.preferences.edit.keyframe_new_interpolation_type = "BEZIER"
-    aim(HOOK, (0, -9.0, 1.6), (0, 1, 1.35))            # fast push-in for the hook
-    aim(STATS - 10, (0, -7.9, 1.5), (0, 1, 1.55))
-    aim(FIGHT, (0, -7.6, 1.45), (0, 1, 1.5))
-    aim(RESULT, (0, -7.0, 1.35), (0, 1, 1.45))
-    aim(END, (0.3, -6.6, 1.3), (0.15, 1, 1.4))
+    aim(0, (0, -9.0, 1.6), (0, 1, 1.35))               # fast push-in for the hook
+    aim(min(50, tl.stats - 10), (0, -7.9, 1.5), (0, 1, 1.55))
+    aim(tl.fight, (0, -7.6, 1.45), (0, 1, 1.5))
+    aim(tl.result, (0, -7.0, 1.35), (0, 1, 1.45))
+    aim(tl.end, (0.3, -6.6, 1.3), (0.15, 1, 1.4))
     return rig, cam
 
 
@@ -249,8 +275,23 @@ def play(animal, action: str, start: int, end: int, speed: float = 1.0):
     strip.blend_type = "REPLACE"
 
 
-def pick(animal, *names):
-    return next((n for n in names if animal.has(n)), animal.actions[0] if animal.actions else None)
+ROLES = {  # action role -> name fragments, best first (matched case-insensitively)
+    "idle": ("01_idle", "idle", "iddle"),
+    "run": ("gallop", "run", "trot", "walk"),
+    "attack": ("roar", "attack_standangry", "attack", "stomp", "hit"),
+}
+AVOID = ("die", "death", "dead", "eat", "sleep", "lying")
+
+
+def pick(animal, role: str):
+    """Best action of this model for a role; the model's default action otherwise."""
+    usable = [a for a in animal.actions if not any(x in a.lower() for x in AVOID)]
+    for frag in ROLES[role]:
+        hit = next((a for a in usable if frag in a.lower()), None)
+        if hit:
+            return hit
+    default = assets.MODELS[animal.species][3]
+    return default if animal.has(default) else (usable or animal.actions or [None])[0]
 
 
 def burst(ui, frame, u=0.0, v=-0.1, big=1.0):
@@ -283,7 +324,31 @@ def dizzy_stars(center, f0, f1):
     key(spin, "rotation_euler", f1, (0, 0, R(720)), "LINEAR")
 
 
-def build(a_key: str, b_key: str, scale: float = 1.0, samples: int = 4, grass: float = 1.0):
+def show_caption(ob, f0, f1):
+    target = tuple(ob.scale)
+    key(ob, "scale", 0, (0, 0, 0), "CONSTANT")
+    key(ob, "scale", f0, (0.6, 0.6, 0.6), "BACK")
+    key(ob, "scale", f0 + 4, target, "CONSTANT")
+    key(ob, "scale", f1, (0, 0, 0), "CONSTANT")
+
+
+def captions(ui, tl: Timeline):
+    """TikTok-style captions: 1-3 words at a time, in sync with the voice."""
+    import voice
+    for ln in tl.lines:
+        start = tl.line_at.get(ln.key)
+        if start is None:
+            continue
+        cs = voice.chunks(ln.words)
+        for i, (text, t0, t1) in enumerate(cs):
+            f0 = start + int(t0 * FPS)
+            f1 = start + int((cs[i + 1][1] if i + 1 < len(cs) else t1 + 0.25) * FPS)
+            ob = ui.text(text.upper(), 0, -0.2, 0.05, "#FFFFFF" if i % 2 == 0 else "#FFE14D")
+            show_caption(ob, f0, max(f1, f0 + 6))
+
+
+def build(a_key: str, b_key: str, scale: float = 1.0, samples: int = 4, grass: float = 1.0,
+          lines=None):
     db = matchup.load_animals()
     A, B = matchup.find(db, a_key), matchup.find(db, b_key)
     ka = next(k for k, v in db.items() if v is A)
@@ -292,11 +357,13 @@ def build(a_key: str, b_key: str, scale: float = 1.0, samples: int = 4, grass: f
         if k not in assets.MODELS:
             raise SystemExit(f"No 3D model yet for {k!r}. Available: {', '.join(assets.MODELS)}")
     result = matchup.duel(A, B)
+    tl = Timeline(lines)
+    STATS, FIGHT, CLASHES, RESULT, END = tl.stats, tl.fight, tl.clashes, tl.result, tl.end
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    setup_render(scale, samples)
+    setup_render(scale, samples, END)
     environment.build_meadow(grass_near=int(140000 * grass), grass_far=int(60000 * grass))
-    rig, cam = camera_rig()
+    rig, cam = camera_rig(tl)
     ui = Screen(rig, cam)
 
     # animals: A left facing right, B right facing left (3/4 towards the camera)
@@ -304,8 +371,8 @@ def build(a_key: str, b_key: str, scale: float = 1.0, samples: int = 4, grass: f
     an_a = models.load_animal(ka, xa, y, 70)
     an_b = models.load_animal(kb, xb, y, -70)
     for an, sign in ((an_a, -1), (an_b, 1)):
-        play(an, pick(an, "05_Roar", "Attack_StandAngry_01_High", assets.MODELS[an.species][3]), HOOK, STATS)
-        play(an, pick(an, "01_Idle", assets.MODELS[an.species][3]), STATS, FIGHT + 8)
+        play(an, pick(an, "attack"), 0, STATS)
+        play(an, pick(an, "idle"), STATS, FIGHT + 8)
 
     # --- hook
     title = ui.text(f"{A['name'].upper()} vs {B['name'].upper()}", 0, 0.39, 0.065)
@@ -319,7 +386,7 @@ def build(a_key: str, b_key: str, scale: float = 1.0, samples: int = 4, grass: f
     stat_objs = [panel]
     for i, (field, label, _) in enumerate(STATS_ROWS):
         v = 0.30 - i * 0.065
-        f0 = STATS + 6 + i * 16
+        f0 = tl.stat_at[field]
         objs = [ui.text(label, 0, v, 0.024, "#FFFFFF"),
                 ui.text(value_text(field, A), -0.44, v, 0.026, "#FFFFFF", align="LEFT"),
                 ui.text(value_text(field, B), 0.44, v, 0.026, "#FFFFFF", align="RIGHT")]
@@ -344,12 +411,23 @@ def build(a_key: str, b_key: str, scale: float = 1.0, samples: int = 4, grass: f
     contact = 0.85
     for an, sign in ((an_a, -1), (an_b, 1)):
         p = an.pivot
-        run = pick(an, "04_Gallop", "03_Run", "Attack_Run_01_AttackF", "02_Walk")
+        run = pick(an, "run")
         key(p, "location", FIGHT + 8, (sign * 1.45, y, 0))
         last = FIGHT + 8
+        x0 = sign * 1.45
         for n, hit in enumerate(CLASHES):
             play(an, run, last, hit, speed=1.0)
+            # gallop bounce on top of the model's own animation (models without a run cycle still move)
+            steps = max(1, (hit - last) // 5)
+            for k in range(1, steps):
+                f = last + k * (hit - last) / steps
+                x = x0 + (sign * contact - x0) * k / steps
+                key(p, "location", int(f), (x, y, 0.07 if k % 2 else 0.0), "SINE")
             key(p, "location", hit, (sign * contact, y, 0), "LINEAR")
+            key(an.tilt, "rotation_euler", hit - 4, (0, 0, 0))
+            key(an.tilt, "rotation_euler", hit, (R(8), 0, 0))           # head-first lunge
+            key(an.tilt, "rotation_euler", hit + 8, (0, 0, 0))
+            x0 = sign * 1.5
             if n < len(CLASHES) - 1:
                 key(p, "location", hit + 12, (sign * 1.5, y, 0), "BACK")
                 last = hit + 14
@@ -373,7 +451,7 @@ def build(a_key: str, b_key: str, scale: float = 1.0, samples: int = 4, grass: f
     key(loser.tilt, "rotation_euler", ko + 18, (0, R(88) * side, 0), "BOUNCE")
     key(loser.tilt, "location", ko + 2, (0, 0, loser.mid))
     key(loser.tilt, "location", ko + 18, (0, 0, loser.width * 0.5), "BOUNCE")
-    play(loser, pick(loser, "01_Idle", loser.actions[0] if loser.actions else ""), ko + 2, END)
+    play(loser, pick(loser, "idle"), ko + 2, END)
     dizzy_stars((side * 1.5, y, loser.width + 0.45), ko + 18, END)
     wp = winner.pivot
     key(wp, "location", ko + 10, (-side * 0.9, y, 0))
@@ -382,15 +460,17 @@ def build(a_key: str, b_key: str, scale: float = 1.0, samples: int = 4, grass: f
         key(wp, "location", f, (-side * 0.9, y, 0), "QUAD")
         key(wp, "location", f + 7, (-side * 0.9, y, 0.35), "QUAD")
     key(wp, "location", ko + 60, (-side * 0.9, y, 0))
-    play(winner, pick(winner, "05_Roar", "Attack_StandAngry_02_High", assets.MODELS[winner.species][3]), ko + 6, END)
+    play(winner, pick(winner, "attack"), ko + 6, END)
 
     # --- result
     head = f"{result['winner'].upper()} WINS!" if result["winner"] else "IT'S A DRAW!"
     show(ui.text(head, 0, 0.36, 0.085, "#FFE14D"), RESULT)
-    show(ui.text(wrap(result["reason"], 26), 0, 0.235, 0.034), RESULT + 12)
-    show(ui.text("Disagree? Tell us in the comments!", 0, 0.12, 0.028), RESULT + 40)
-    show(ui.text("WHICH FIGHT NEXT?", 0, 0.065, 0.04, "#FFE14D"), RESULT + 52)
-    return result, ka, kb
+    show(ui.text(wrap(result["reason"], 26), 0, 0.235, 0.034), tl.line_at["result"])
+    show(ui.text("Disagree? Tell us in the comments!", 0, 0.12, 0.028), tl.line_at["cta"])
+    show(ui.text("WHICH FIGHT NEXT?", 0, 0.065, 0.04, "#FFE14D"), tl.line_at["cta"] + 12)
+    if tl.lines:
+        captions(ui, tl)
+    return result, ka, kb, tl
 
 
 def render_frames(out: Path, frames):
@@ -418,12 +498,12 @@ def main(argv=None):
     scale, samples, grass = (0.5, 1, 0.5) if args.fast else (1.0, args.samples, 1.0)
     if args.storyboard:
         scale, samples = 0.5, max(samples, 8)
-    result, ka, kb = build(args.animal_a, args.animal_b, scale, samples, grass)
+    result, ka, kb, tl = build(args.animal_a, args.animal_b, scale, samples, grass)
     name = f"{ka}_{kb}"
     out = Path(args.out) / name
     if out.exists():
         shutil.rmtree(out)
-    frames = STORYBOARD if args.storyboard else range(END)
+    frames = tl.storyboard if args.storyboard else range(tl.end)
     render_frames(out / "frames", frames)
     if args.storyboard:
         inputs = sum([["-i", str(out / "frames" / f"f{f:04d}.png")] for f in frames], [])
