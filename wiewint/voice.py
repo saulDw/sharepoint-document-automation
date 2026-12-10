@@ -62,6 +62,26 @@ def script(a: dict, b: dict, result: dict, stat_fields) -> list[Line]:
     return lines
 
 
+def group_counts(result: dict) -> list[int]:
+    """Counts shown in a 1 vs N video: the steps up to the tipping point, or a few failures."""
+    return result.get("steps") or [1, 10, 100, 1000]
+
+
+def group_script(g: dict, single: dict, result: dict, stat_fields) -> list[Line]:
+    """The words of a 1 vs N video ("How many wolves does it take to beat one grizzly?")."""
+    plural, one = g["plural"].lower(), single["name"].lower()
+    lines = [Line("hook", f"How many {plural} does it take to beat one {one}?")]
+    lines += [ln for ln in script(g, single, {"reason": ""}, stat_fields) if ln.key.startswith("stat:")]
+    counts = group_counts(result)
+    n = result.get("tipping_point")
+    for i, c in enumerate(counts):
+        who = f"One {g['name'].lower()}" if c == 1 else f"{c} {plural}"
+        lines.append(Line(f"step:{i}", f"{who}!" if c == n else f"{who}? Not enough!"))
+    lines.append(Line("result", result["reason"]))
+    lines.append(Line("cta", "Disagree? Tell us in the comments!"))
+    return lines
+
+
 def ensure_models() -> tuple[Path, Path]:
     TTS_DIR.mkdir(parents=True, exist_ok=True)
     for f in FILES:

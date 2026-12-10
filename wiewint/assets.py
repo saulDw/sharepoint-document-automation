@@ -17,7 +17,7 @@ MODELS = {
     "lion": ("6da45f5d5a9f4733b195c6f03c92d33c", "Tarun.Teja", "realistic Lion 3d model", "Unreal Take", 1.25),
     "tiger": ("860f119b7a9f485096136789eedee908", "animalanimator", "Siberian Tiger - Rigged, Animated, Fur (Amur)", "01_Idle", 1.1),
     "elephant": ("436483857ce84c77bd0f6c76fb3d4d2d", "animalanimator", "African Elephant Bull - Rigged & Animated", "01_Idle", 3.2),
-    "grizzly": ("bffc3c87d2d148ff8533e1cc8a11c9f1", "WildMesh_3D", "Realistic Animated Bear 3D Model", "Attack_StandAngry_01_High", 2.1),
+    "grizzly": ("bffc3c87d2d148ff8533e1cc8a11c9f1", "WildMesh_3D", "Realistic Animated Bear 3D Model", "Stand_Idle_01", 1.3),
     "wolf": ("23a3a563d48049d5b9844ddc1b5b6e79", "igor-lir", "Animated Wolf", "GltfAnimation 0", 0.85),
     "hippo": ("b6f94ccfd88442b9b92a9484d27561a5", "planeta-elefante", "Hippopotamus",
               "Armature|Armature|Idle|Idle:BaseAnimation", 1.5),

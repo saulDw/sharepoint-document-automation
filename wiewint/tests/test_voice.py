@@ -40,3 +40,12 @@ def test_mix_normalized():
     import numpy as np
     out = voice.mix(1.0, [(0.1, voice.sfx_impact(), 1.0), (0.2, voice.sfx_ding(), 1.0)])
     assert 0.8 < float(np.max(np.abs(out))) <= 0.9
+
+
+def test_group_script_steps_end_at_tipping_point():
+    r = matchup.group_duel(D["wolf"], D["grizzly"])
+    lines = voice.group_script(D["wolf"], D["grizzly"], r, FIELDS)
+    steps = [ln.text for ln in lines if ln.key.startswith("step:")]
+    assert lines[0].text == "How many wolves does it take to beat one grizzly?"
+    assert steps[0] == "One wolf? Not enough!"
+    assert steps[-1] == f"{r['tipping_point']} wolves!"

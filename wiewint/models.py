@@ -54,6 +54,32 @@ def set_action(arm, name: str):
         ad.action_slot = act.slots[0]
 
 
+def remove_root_motion(arm, actions):
+    """Game animations often move the root forward (root motion). We place the animals ourselves,
+    so remove the linear drift of the top bones' and the armature's location; bobbing stays."""
+    if arm is None:
+        return
+    top = {b.name for b in arm.data.bones if b.parent is None or b.parent.parent is None}
+    paths = {f'pose.bones["{n}"].location' for n in top} | {"location"}
+    for act in actions:
+        for layer in act.layers:
+            for strip in layer.strips:
+                for cb in strip.channelbags:
+                    for fc in cb.fcurves:
+                        if fc.data_path not in paths or len(fc.keyframe_points) < 2:
+                            continue
+                        kps = fc.keyframe_points
+                        x0, x1 = kps[0].co.x, kps[-1].co.x
+                        drift = kps[-1].co.y - kps[0].co.y
+                        if x1 <= x0 or abs(drift) < 1e-4:
+                            continue
+                        for kp in kps:
+                            d = drift * (kp.co.x - x0) / (x1 - x0)
+                            kp.co.y -= d
+                            kp.handle_left.y -= d
+                            kp.handle_right.y -= d
+
+
 class Animal:
     def __init__(self, species: str, pivot, tilt, arm, objs, actions):
         self.species, self.pivot, self.tilt, self.arm, self.objs = species, pivot, tilt, arm, objs
@@ -70,6 +96,7 @@ def load_animal(species: str, x=0.0, y=0.0, yaw_deg=0.0) -> Animal:
     actions = [a.name for a in bpy.data.actions if a not in before_actions]
     _hide_helpers(objs)
     arm = next((o for o in objs if o.type == "ARMATURE"), None)
+    remove_root_motion(arm, [bpy.data.actions[n] for n in actions])
     set_action(arm, action)
     bpy.context.scene.frame_set(0)
     sc = bpy.context.scene.collection
@@ -95,6 +122,8 @@ def load_animal(species: str, x=0.0, y=0.0, yaw_deg=0.0) -> Animal:
     animal = Animal(species, pivot, tilt, arm, objs, actions)
     animal.width = (mx.x - mn.x) * s
     animal.height, animal.mid = height, mid
+    animal.length = (mx.y - mn.y) * s             # models face -y: y extent is nose-to-tail
+    animal.collection = None
     return animal
 
 

@@ -107,10 +107,25 @@ def unlit(name: str, color: str, alpha: float = 1.0, strength: float = 1.0):
     return m
 
 
+def _fcurves(ob, path):
+    act = ob.animation_data.action if ob.animation_data else None
+    if act is None:
+        return []
+    return [fc for layer in act.layers for strip in layer.strips for cb in strip.channelbags
+            for fc in cb.fcurves if fc.data_path == path]
+
+
 def key(ob, path, frame, value, interp="BEZIER"):
-    bpy.context.preferences.edit.keyframe_new_interpolation_type = interp
+    """Insert a key and set its interpolation (applies to the segment after this key).
+    Blender 5 ignores the new-key preference when scripting, so set it on the key itself."""
     setattr(ob, path, value)
     ob.keyframe_insert(path, frame=frame)
+    for fc in _fcurves(ob, path):
+        for kp in fc.keyframe_points:
+            if abs(kp.co.x - frame) < 1e-3:
+                kp.interpolation = interp
+                if interp in ("BACK", "BOUNCE", "ELASTIC", "SINE", "QUAD"):
+                    kp.easing = "EASE_OUT" if interp in ("BACK", "BOUNCE", "ELASTIC") else "EASE_IN_OUT"
 
 
 def show(ob, f_in, f_out=None, pop=True):
@@ -228,7 +243,7 @@ def setup_render(scale: float, samples: int, end: int):
     s.render.image_settings.file_format = "PNG"
 
 
-def camera_rig(tl: Timeline):
+def camera_rig(tl, k: float = 1.0, cx: float = 0.0):
     cam = environment.perspective_camera(loc=(0, 0, 0), target=(0, 1, 0), lens=24)
     rig = bpy.data.objects.new("cam_rig", None)
     bpy.context.scene.collection.objects.link(rig)
@@ -236,6 +251,9 @@ def camera_rig(tl: Timeline):
     cam.location, cam.rotation_euler = (0, 0, 0), (0, 0, 0)
 
     def aim(frame, loc, target, interp="BEZIER"):
+        def sc(p):                     # bigger animals: same composition, camera further away
+            return Vector((cx + p[0] * k, 0.9 + (p[1] - 0.9) * k, p[2] * k))
+        loc, target = sc(loc), sc(target)
         d = Vector(target) - Vector(loc)
         rig.location = loc
         rig.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
@@ -277,10 +295,10 @@ def play(animal, action: str, start: int, end: int, speed: float = 1.0):
 
 ROLES = {  # action role -> name fragments, best first (matched case-insensitively)
     "idle": ("01_idle", "idle", "iddle"),
-    "run": ("gallop", "run", "trot", "walk"),
+    "run": ("gallop", "sprint", "run", "trot", "walk"),
     "attack": ("roar", "attack_standangry", "attack", "stomp", "hit"),
 }
-AVOID = ("die", "death", "dead", "eat", "sleep", "lying")
+AVOID = ("die", "death", "dead", "eat", "sleep", "lying", "sitting", "trans_", "turn", "loco_", "sneak")
 
 
 def pick(animal, role: str):
@@ -347,6 +365,129 @@ def captions(ui, tl: Timeline):
             show_caption(ob, f0, max(f1, f0 + 6))
 
 
+Y = 0.9            # the fight line (depth) in the meadow
+
+
+class Layout:
+    """Where two animals stand, meet and bounce back, scaled to their real sizes."""
+
+    def __init__(self, a, b, gap: float = 0.5):
+        def reach(an):           # half the x extent of an animal turned 70 degrees
+            return 0.5 * (an.length * math.sin(R(70)) + an.width * math.cos(R(70)))
+        self.reach = {a: reach(a), b: reach(b)}
+        self.x = {}
+        for an, side in ((a, -1), (b, 1)):
+            r = self.reach[an]
+            self.x[an] = {"start": side * (r + gap + 0.4), "contact": side * (r - 0.12),
+                          "back": side * (r + gap), "ko": side * (r + gap + 0.25)}
+        width = self.reach[a] + self.reach[b] + 2 * gap + 0.8
+        tallest = max(a.height, b.height)
+        self.k = max(1.0, width / 3.6, tallest / 1.35)      # 1.0 = lion vs tiger framing
+        self.cx = 0.0
+        for an in (a, b):
+            an.pivot.location.x = self.x[an]["start"]
+
+    def at(self, an, where: str, dx: float = 0.0, dy: float = 0.0, dz: float = 0.0):
+        return (self.x[an][where] + dx, Y + dy, dz)
+
+
+def stage(scale, samples, grass, end):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    setup_render(scale, samples, end)
+    environment.build_meadow(grass_near=int(140000 * grass), grass_far=int(60000 * grass))
+
+
+def stats_panel(ui, A, B, tl):
+    panel = ui.rect(-0.47, 0.0, 0.47, 0.35, "#000000", alpha=0.45, dz=-0.02, anchor="center")
+    show(panel, tl.stats - 4, tl.fight, pop=False)
+    for i, (field, label, _) in enumerate(STATS_ROWS):
+        v = 0.30 - i * 0.065
+        f0 = tl.stat_at[field]
+        for o in (ui.text(label, 0, v, 0.024, "#FFFFFF"),
+                  ui.text(value_text(field, A), -0.44, v, 0.026, "#FFFFFF", align="LEFT"),
+                  ui.text(value_text(field, B), 0.44, v, 0.026, "#FFFFFF", align="RIGHT")):
+            show(o, f0, tl.fight)
+        va, vb = A[field] or 0, B[field] or 0
+        top = max(va, vb) or 1
+        for val, sign, color in ((va, -1, A["color"]), (vb, 1, B["color"])):
+            length = 0.42 * max(val / top, 0.02 if val else 0.0)
+            u0 = sign * 0.015
+            bar = ui.rect(min(u0, u0 + sign * length), v - 0.034, max(u0, u0 + sign * length), v - 0.02,
+                          color, anchor="right" if sign < 0 else "left")
+            key(bar, "scale", 0, (0, 1, 1), "CONSTANT")
+            key(bar, "scale", f0 + 2, (0, 1, 1), "BACK")
+            key(bar, "scale", f0 + 20, (1, 1, 1), "CONSTANT")
+            key(bar, "scale", tl.fight, (1, 1, 1), "LINEAR")
+            key(bar, "scale", tl.fight + 6, (0, 1, 1), "CONSTANT")
+
+
+def charges(an, lay, side, hits, knock_back=True, dx=0.0, dy=0.0, final_back=False):
+    """Run in, lunge at each hit, bounce back between hits. hits: (run_from, hit) frame pairs;
+    dx/dy: offset of this animal inside a group."""
+    p = an.pivot
+    run = pick(an, "run")
+    x0 = lay.at(an, "start", dx)[0]
+    for n, (last, hit) in enumerate(hits):
+        key(p, "location", last, (x0, Y + dy, 0))
+        play(an, run, last, hit)
+        steps = max(1, (hit - last) // 5)                  # gallop bounce on top of the animation
+        xc = lay.at(an, "contact", dx)[0]
+        for k in range(1, steps):
+            f = last + k * (hit - last) / steps
+            key(p, "location", int(f), (x0 + (xc - x0) * k / steps, Y + dy, 0.07 if k % 2 else 0.0), "SINE")
+        key(p, "location", hit, lay.at(an, "contact", dx, dy), "LINEAR")
+        key(an.tilt, "rotation_euler", hit - 4, (0, 0, 0))
+        key(an.tilt, "rotation_euler", hit, (R(8), 0, 0))           # head-first lunge
+        key(an.tilt, "rotation_euler", hit + 8, (0, 0, 0))
+        if knock_back and (n < len(hits) - 1 or final_back):
+            key(p, "location", hit + 12, lay.at(an, "back", dx, dy), "BACK")
+            key(p, "location", hit + 14, lay.at(an, "back", dx, dy))
+            x0 = lay.at(an, "back", dx)[0]
+
+
+def impact(ui, cam, hit, n, word, last=False, color="#FFE14D"):
+    burst(ui, hit, 0.0, -0.06, 1.0 + (0.5 if last else 0.15 * min(n, 2)))
+    shake(cam, hit, amp=0.08 if last else 0.05, seed=n)
+    w = ui.text(word, (-0.12, 0.14, 0.0)[n % 3] if not last else 0.0, 0.1 - 0.02 * (n % 3),
+                0.09 if last else 0.07, color, rot=R((-8, 7, -4)[n % 3]))
+    show(w, hit, hit + (40 if last else 16))
+
+
+def knock_out(loser, lay, side, ko, end):
+    """Knocked back, rolls onto its side, dizzy stars. Cartoon K.O., no injuries."""
+    lp = loser.pivot
+    key(lp, "location", ko + 2, lay.at(loser, "contact"), "LINEAR")
+    key(lp, "location", ko + 10, lay.at(loser, "ko", dz=0.5))
+    key(lp, "location", ko + 18, lay.at(loser, "ko"), "BOUNCE")
+    key(loser.tilt, "rotation_euler", ko + 8, (0, 0, 0))
+    key(loser.tilt, "rotation_euler", ko + 18, (0, R(88) * side, 0), "BOUNCE")
+    key(loser.tilt, "location", ko + 2, (0, 0, loser.mid))
+    key(loser.tilt, "location", ko + 18, (0, 0, loser.width * 0.5), "BOUNCE")
+    play(loser, pick(loser, "idle"), ko + 2, end)
+    dizzy_stars((lay.at(loser, "ko")[0], Y, loser.width + 0.35 + 0.15 * loser.height), ko + 18, end)
+
+
+def victory(winner, lay, side, ko, end, dx=0.0, dy=0.0, hop=0.35):
+    wp = winner.pivot
+    home = lay.at(winner, "contact", dx + side * 0.3, dy)
+    key(wp, "location", ko + 10, home)
+    for j in range(3):                                   # victory hops
+        f = ko + 18 + j * 14
+        key(wp, "location", f, home, "QUAD")
+        key(wp, "location", f + 7, (home[0], home[1], hop * min(1.0, winner.height)), "QUAD")
+    key(wp, "location", ko + 60, home)
+    play(winner, pick(winner, "attack"), ko + 6, end)
+
+
+def result_texts(ui, tl, head, reason):
+    show(ui.text(head, 0, 0.36, 0.085 if len(head) < 14 else 0.065, "#FFE14D"), tl.result)
+    show(ui.text(wrap(reason, 26), 0, 0.235, 0.034), tl.line_at["result"])
+    show(ui.text("Disagree? Tell us in the comments!", 0, 0.12, 0.028), tl.line_at["cta"])
+    show(ui.text("WHICH FIGHT NEXT?", 0, 0.065, 0.04, "#FFE14D"), tl.line_at["cta"] + 12)
+    if tl.lines:
+        captions(ui, tl)
+
+
 def build(a_key: str, b_key: str, scale: float = 1.0, samples: int = 4, grass: float = 1.0,
           lines=None):
     db = matchup.load_animals()
@@ -358,119 +499,141 @@ def build(a_key: str, b_key: str, scale: float = 1.0, samples: int = 4, grass: f
             raise SystemExit(f"No 3D model yet for {k!r}. Available: {', '.join(assets.MODELS)}")
     result = matchup.duel(A, B)
     tl = Timeline(lines)
-    STATS, FIGHT, CLASHES, RESULT, END = tl.stats, tl.fight, tl.clashes, tl.result, tl.end
+    stage(scale, samples, grass, tl.end)
+    an_a = models.load_animal(ka, 0, Y, 70)
+    an_b = models.load_animal(kb, 0, Y, -70)
+    lay = Layout(an_a, an_b)
+    rig, cam = camera_rig(tl, lay.k, lay.cx)
+    ui = Screen(rig, cam)
+    for an in (an_a, an_b):
+        play(an, pick(an, "attack"), 0, tl.stats)
+        play(an, pick(an, "idle"), tl.stats, tl.fight + 8)
 
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    setup_render(scale, samples, END)
-    environment.build_meadow(grass_near=int(140000 * grass), grass_far=int(60000 * grass))
-    rig, cam = camera_rig(tl)
+    # hook
+    show(ui.text(f"{A['name'].upper()} vs {B['name'].upper()}", 0, 0.39, 0.065), 3, tl.fight)
+    show(ui.text("WHO WINS?", 0, 0.31, 0.08, "#FFE14D", rot=R(4)), 14, tl.stats + 6)
+    stats_panel(ui, A, B, tl)
+
+    # fight: three clashes, the last one is the K.O. (stylized, no blood)
+    for an, side in ((an_a, -1), (an_b, 1)):
+        c = tl.clashes
+        charges(an, lay, side, [(tl.fight + 8, c[0]), (c[0] + 14, c[1]), (c[1] + 14, c[2])])
+    for n, hit in enumerate(tl.clashes):
+        impact(ui, cam, hit, n, IMPACT_WORDS[n], last=n == len(tl.clashes) - 1)
+    ko = tl.clashes[-1]
+    if result["winner"]:
+        winner_left = result["winner"] == A["name"]
+        loser, winner = (an_b, an_a) if winner_left else (an_a, an_b)
+        side = 1 if winner_left else -1
+        knock_out(loser, lay, side, ko, tl.end)
+        victory(winner, lay, -side, ko, tl.end)
+
+    head = f"{result['winner'].upper()} WINS!" if result["winner"] else "IT'S A DRAW!"
+    result_texts(ui, tl, head, result["reason"])
+    return result, ka, kb, tl
+
+
+MAX_SHOWN = 24          # more animals than this are implied by the counter
+
+
+class GroupTimeline(Timeline):
+    """1 vs N: hook, stats, then one short clash per count until the tipping point."""
+
+    def __init__(self, lines, counts):
+        super().__init__(lines)
+        d = {ln.key: ln.duration for ln in (lines or [])}
+        t = self.fight
+        self.steps = []
+        for i, c in enumerate(counts):
+            self.line_at[f"step:{i}"] = t + 2
+            run = t + max(sec(d.get(f"step:{i}", 0)) + 2, 26)
+            hit = run + 22
+            self.steps.append({"count": c, "appear": t, "run": run, "hit": hit})
+            t = hit + 24
+        self.clashes = tuple(st["hit"] for st in self.steps)
+        self.result = self.steps[-1]["hit"] + 50
+        self.line_at["result"] = self.result + 12
+        self.line_at["cta"] = self.result + 12 + (sec(d["result"]) + 8 if d else 40)
+        self.end = self.line_at["cta"] + (sec(d["cta"]) + 45 if d else 75)
+        self.storyboard = (40, self.stat_at["armor"] + 20, self.steps[0]["hit"],
+                           self.steps[-1]["hit"] + 18, self.end - 10)
+
+
+def formation(i: int, an) -> tuple[float, float]:
+    """Offset (back, depth) of group member i: a loose pack behind the leader."""
+    if i == 0:
+        return 0.0, 0.0
+    cols = (0.0, 1.0, -0.7, 2.0, 3.0)
+    row, col = divmod(i, len(cols))
+    sx, sy = an.length * 0.95 + 0.3, an.width * 2.6 + 0.45
+    return -(row * sx + (col % 2) * 0.35 * sx), cols[col] * sy + row * 0.15
+
+
+def build_group(g_key: str, s_key: str, scale: float = 1.0, samples: int = 4, grass: float = 1.0,
+                lines=None):
+    """1 vs N video: how many g_key animals does it take to beat one s_key?"""
+    import voice
+    db = matchup.load_animals()
+    G, S = matchup.find(db, g_key), matchup.find(db, s_key)
+    kg = next(k for k, v in db.items() if v is G)
+    ks = next(k for k, v in db.items() if v is S)
+    for k in (kg, ks):
+        if k not in assets.MODELS:
+            raise SystemExit(f"No 3D model yet for {k!r}. Available: {', '.join(assets.MODELS)}")
+    result = matchup.group_duel(G, S)
+    counts = voice.group_counts(result)
+    n = result.get("tipping_point")
+    tl = GroupTimeline(lines, counts)
+    stage(scale, samples, grass, tl.end)
+
+    single = models.load_animal(ks, 0, Y, -70)
+    shown = min(max(counts), MAX_SHOWN)
+    pack = [models.load_animal(kg, 0, Y, 70) for _ in range(shown)]
+    lay = Layout(pack[0], single)
+    for m in pack[1:]:
+        lay.x[m] = lay.x[pack[0]]
+        lay.reach[m] = lay.reach[pack[0]]
+    rig, cam = camera_rig(tl, lay.k * (1.2 if shown > 5 else 1.05), lay.cx - 0.3)
     ui = Screen(rig, cam)
 
-    # animals: A left facing right, B right facing left (3/4 towards the camera)
-    xa, xb, y = -1.45, 1.45, 0.9
-    an_a = models.load_animal(ka, xa, y, 70)
-    an_b = models.load_animal(kb, xb, y, -70)
-    for an, sign in ((an_a, -1), (an_b, 1)):
-        play(an, pick(an, "attack"), 0, STATS)
-        play(an, pick(an, "idle"), STATS, FIGHT + 8)
+    play(single, pick(single, "attack"), 0, tl.stats)
+    play(single, pick(single, "idle"), tl.stats, tl.fight + 8)
+    show(ui.text(f"HOW MANY {G['plural'].upper()}", 0, 0.39, 0.06), 3, tl.fight)
+    show(ui.text(f"TO BEAT 1 {S['name'].upper()}?", 0, 0.32, 0.055, "#FFE14D", rot=R(3)), 10, tl.stats + 6)
+    stats_panel(ui, G, S, tl)
 
-    # --- hook
-    title = ui.text(f"{A['name'].upper()} vs {B['name'].upper()}", 0, 0.39, 0.065)
-    show(title, 3, FIGHT)
-    who = ui.text("WHO WINS?", 0, 0.31, 0.08, "#FFE14D", rot=R(4))
-    show(who, 14, STATS + 6)
+    group_wins = n is not None
+    for i, m in enumerate(pack):
+        dx, dy = formation(i, m)
+        appear = next(st["appear"] for st in tl.steps if st["count"] > i)
+        m.pivot.location = lay.at(m, "start", dx, dy)
+        show(m.pivot, appear if i else 0, pop=True)
+        play(m, pick(m, "idle"), 0, appear + 4)
+        hits = [(st["run"], st["hit"]) for st in tl.steps if st["count"] > i]
+        charges(m, lay, -1, hits, dx=dx, dy=dy, final_back=not group_wins)
+    charges(single, lay, 1, [(st["run"], st["hit"]) for st in tl.steps], final_back=group_wins is False and False)
 
-    # --- stats panel
-    panel = ui.rect(-0.47, 0.0, 0.47, 0.35, "#000000", alpha=0.45, dz=-0.02, anchor="center")
-    show(panel, STATS - 4, FIGHT, pop=False)
-    stat_objs = [panel]
-    for i, (field, label, _) in enumerate(STATS_ROWS):
-        v = 0.30 - i * 0.065
-        f0 = tl.stat_at[field]
-        objs = [ui.text(label, 0, v, 0.024, "#FFFFFF"),
-                ui.text(value_text(field, A), -0.44, v, 0.026, "#FFFFFF", align="LEFT"),
-                ui.text(value_text(field, B), 0.44, v, 0.026, "#FFFFFF", align="RIGHT")]
-        for o in objs:
-            show(o, f0, FIGHT)
-        va, vb = A[field] or 0, B[field] or 0
-        top = max(va, vb) or 1
-        for val, sign, color in ((va, -1, A["color"]), (vb, 1, B["color"])):
-            length = 0.42 * max(val / top, 0.02 if val else 0.0)
-            u0 = sign * 0.015
-            bar = ui.rect(min(u0, u0 + sign * length), v - 0.034, max(u0, u0 + sign * length), v - 0.02,
-                          color, anchor="right" if sign < 0 else "left")
-            key(bar, "scale", 0, (0, 1, 1), "CONSTANT")
-            key(bar, "scale", f0 + 2, (0, 1, 1), "BACK")
-            key(bar, "scale", f0 + 20, (1, 1, 1), "CONSTANT")
-            key(bar, "scale", FIGHT, (1, 1, 1), "LINEAR")
-            key(bar, "scale", FIGHT + 6, (0, 1, 1), "CONSTANT")
-            stat_objs.append(bar)
-
-    # --- fight (stylized: charges, clashes, knock-backs, no blood)
-    winner_left = result["winner"] == A["name"]
-    contact = 0.85
-    for an, sign in ((an_a, -1), (an_b, 1)):
-        p = an.pivot
-        run = pick(an, "run")
-        key(p, "location", FIGHT + 8, (sign * 1.45, y, 0))
-        last = FIGHT + 8
-        x0 = sign * 1.45
-        for n, hit in enumerate(CLASHES):
-            play(an, run, last, hit, speed=1.0)
-            # gallop bounce on top of the model's own animation (models without a run cycle still move)
-            steps = max(1, (hit - last) // 5)
-            for k in range(1, steps):
-                f = last + k * (hit - last) / steps
-                x = x0 + (sign * contact - x0) * k / steps
-                key(p, "location", int(f), (x, y, 0.07 if k % 2 else 0.0), "SINE")
-            key(p, "location", hit, (sign * contact, y, 0), "LINEAR")
-            key(an.tilt, "rotation_euler", hit - 4, (0, 0, 0))
-            key(an.tilt, "rotation_euler", hit, (R(8), 0, 0))           # head-first lunge
-            key(an.tilt, "rotation_euler", hit + 8, (0, 0, 0))
-            x0 = sign * 1.5
-            if n < len(CLASHES) - 1:
-                key(p, "location", hit + 12, (sign * 1.5, y, 0), "BACK")
-                last = hit + 14
-                key(p, "location", last, (sign * 1.5, y, 0))
-    for n, hit in enumerate(CLASHES):
-        burst(ui, hit, 0.0, -0.06, 1.0 + 0.25 * n)
-        shake(cam, hit, amp=0.05 + 0.03 * n, seed=n)
-        word = ui.text(IMPACT_WORDS[n], (-0.12, 0.14, 0)[n], 0.1 - 0.02 * n, 0.07 + 0.02 * n, "#FFE14D",
-                       rot=R((-8, 7, -4)[n]))
-        show(word, hit, hit + (16 if n < 2 else 40))
-
-    # K.O.: the loser is knocked back, rolls onto its side; dizzy stars
-    ko = CLASHES[-1]
-    loser, winner = (an_b, an_a) if winner_left else (an_a, an_b)
-    side = 1 if winner_left else -1
-    lp = loser.pivot
-    key(lp, "location", ko + 2, (side * contact, y, 0), "LINEAR")
-    key(lp, "location", ko + 10, (side * 1.5, y, 0.5))
-    key(lp, "location", ko + 18, (side * 1.7, y, 0), "BOUNCE")
-    key(loser.tilt, "rotation_euler", ko + 2, (0, 0, 0))
-    key(loser.tilt, "rotation_euler", ko + 18, (0, R(88) * side, 0), "BOUNCE")
-    key(loser.tilt, "location", ko + 2, (0, 0, loser.mid))
-    key(loser.tilt, "location", ko + 18, (0, 0, loser.width * 0.5), "BOUNCE")
-    play(loser, pick(loser, "idle"), ko + 2, END)
-    dizzy_stars((side * 1.5, y, loser.width + 0.45), ko + 18, END)
-    wp = winner.pivot
-    key(wp, "location", ko + 10, (-side * 0.9, y, 0))
-    for j in range(3):                                   # victory hops
-        f = ko + 18 + j * 14
-        key(wp, "location", f, (-side * 0.9, y, 0), "QUAD")
-        key(wp, "location", f + 7, (-side * 0.9, y, 0.35), "QUAD")
-    key(wp, "location", ko + 60, (-side * 0.9, y, 0))
-    play(winner, pick(winner, "attack"), ko + 6, END)
-
-    # --- result
-    head = f"{result['winner'].upper()} WINS!" if result["winner"] else "IT'S A DRAW!"
-    show(ui.text(head, 0, 0.36, 0.085, "#FFE14D"), RESULT)
-    show(ui.text(wrap(result["reason"], 26), 0, 0.235, 0.034), tl.line_at["result"])
-    show(ui.text("Disagree? Tell us in the comments!", 0, 0.12, 0.028), tl.line_at["cta"])
-    show(ui.text("WHICH FIGHT NEXT?", 0, 0.065, 0.04, "#FFE14D"), tl.line_at["cta"] + 12)
-    if tl.lines:
-        captions(ui, tl)
-    return result, ka, kb, tl
+    for j, st in enumerate(tl.steps):
+        c = st["count"]
+        label = f"{c} {(G['name'] if c == 1 else G['plural']).upper()}"
+        nxt = tl.steps[j + 1]["appear"] if j + 1 < len(tl.steps) else tl.result
+        show(ui.text(label, 0, 0.36, 0.075, "#FFFFFF"), st["appear"], nxt - 2)
+        final = j == len(tl.steps) - 1
+        win = final and group_wins
+        impact(ui, cam, st["hit"], j, "K.O.!" if win else "NOT ENOUGH!", last=final,
+               color="#FFE14D" if win else "#FF5A4D")
+    ko = tl.steps[-1]["hit"]
+    if group_wins:
+        knock_out(single, lay, 1, ko, tl.end)
+        for i, m in enumerate(pack):
+            dx, dy = formation(i, m)
+            victory(m, lay, -1, ko, tl.end, dx, dy, hop=0.25)
+        head = f"{n} {(G['name'] if n == 1 else G['plural']).upper()} WIN!"
+    else:
+        victory(single, lay, 1, ko, tl.end)
+        head = f"THE {S['name'].upper()} WINS!"
+    result_texts(ui, tl, head, result["reason"])
+    return result, kg, ks, tl
 
 
 def render_frames(out: Path, frames):
