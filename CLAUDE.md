@@ -1,55 +1,67 @@
 # CLAUDE.md
 
-Deze branch bevat (naast de oude SharePoint-app in de root) de pipeline voor
-TikTok-dierenvideo's **"Wie wint?"** in de map `wiewint/`.
+Besides the old SharePoint app in the repo root, this branch holds the pipeline for
+"Who wins?" TikTok animal videos, in `wiewint/`.
+
+## Language
+- Chat with the user in **Dutch**.
+- Everything **in the videos** (on-screen text, voice-over, captions) is **English**.
+- Code, comments, docs and commit messages: English.
 
 ## Tools
-- Python 3.13, `pytest` voor tests.
-- Blender als Python-module: `pip install bpy` (bpy 5.3.1). Er is geen `blender`-binary;
-  scripts draaien headless met `python3 script.py`.
-  - Eevee heeft OpenGL nodig: in de container `apt-get install -y libegl1 libgl1-mesa-dri libegl-mesa0`
-    (software-rendering via Mesa/llvmpipe, traag maar werkt).
-  - Rendertijd zonder GPU (1080x1920, per frame): 16 samples ≈ 20 s, 4 samples ≈ 6 s (standaard),
-    1 sample ≈ 2,5 s. Gebruik `--snel` (1 sample, halve resolutie) of `--storyboard` voor previews.
-  - Lange renders op de achtergrond starten met een ruime timeout (≥ 1 uur).
+- Python 3.13, `pytest` for tests.
+- Blender as a Python module: `pip install bpy` (bpy 5.3.1). There is no `blender` binary;
+  scripts run headless with `python3 script.py`.
+  - Eevee needs OpenGL: in the container `apt-get install -y libegl1 libgl1-mesa-dri libegl-mesa0`
+    (software rendering via Mesa/llvmpipe: slow, but it works).
+  - The realistic scene (`fight.py`) at half resolution with 1 sample takes about 7 s per frame.
+    Far-away trees must not cast shadows (that doubles render time).
+  - Start long renders in the background with a generous timeout (≥ 1 hour).
 - ffmpeg 6.1 (`/usr/bin/ffmpeg`, `ffprobe`).
-- TTS: gratis (edge-tts of Piper). Woordtiming: Whisper (stap 4).
+- 3D models: free **CC BY** models from Sketchfab, fetched with `assets.py` (the user's API token is
+  injected by the network proxy for `api.sketchfab.com`; never store the key). Only CC BY:
+  NonCommercial models (most WildMesh demos) may not be used in monetized videos.
+  Every video description must include `assets.credits(...)`.
+- TTS: free (edge-tts or Piper). Word timing: Whisper (step 4).
+- No paid services until the videos earn money (`seedance.py` stays dormant, cost guard $2).
 
 ## Formats
-1. **1 tegen 1**: twee dieren, wie wint in een hypothetisch duel?
-2. **1 tegen N**: hoeveel dieren van soort A heb je nodig tegen één dier B?
-   Het aantal loopt stapsgewijs op tot het kantelpunt (binary search in `matchup.py`).
+1. **1 vs 1**: two animals, who wins a hypothetical fight?
+2. **1 vs N**: how many animals of species A does it take to beat one animal B?
+   The count steps up to the tipping point (binary search in `matchup.py`).
 
-## Pipeline (bouwvolgorde: klein beginnen)
-1. `wiewint/animals.json` — dierstats met **bron per dier** en een lijst `onzeker` met twijfelachtige velden.
-2. `wiewint/matchup.py` — winnaar + kantelpunt, JSON-uitvoer (`winnaar`, `getal`, `reden`). Tests in `wiewint/tests/`.
-3. Blender-template: low-poly, Eevee, 1080x1920, 30 fps; twee posities, camera, licht, groeiende stat-balken;
-   N dieren via instancing/geometry nodes. Per video wisselen alleen dieren en cijfers.
-   Eerst twee blokken + balken, pas daarna dieren.
-4. Voice-over (gratis TTS) + Whisper-woordtiming → geanimeerde captions.
-5. ffmpeg → mp4 van 30–40 s. Eén commando: `python make_video.py "leeuw" "tijger"`.
+## Pipeline
+1. `wiewint/animals.json`: animal stats with **sources per animal** and an `uncertain` list.
+2. `wiewint/matchup.py`: winner + tipping point, JSON output (`winner`, `number`, `reason`).
+3. `wiewint/fight.py`: realistic scene: real rigged models (`models.py`, `assets.py`) in a meadow
+   (`environment.py`), 1080x1920, 30 fps; stats panel with growing bars; stylized fight; result.
+   `animals3d.py` is a procedural fallback for animals without a model.
+4. Voice-over (free TTS) + Whisper word timing → animated captions.
+5. ffmpeg → mp4. One command: `python make_video.py lion tiger`.
 
-## Videostructuur
-Hook in de eerste 2 s → dieren naast elkaar met stats → gestileerd gevecht → uitslag met reden →
-afsluiter "Welk duel wil je zien?".
+## Video structure
+Hook in the first 2 s → animals side by side with stats → stylized fight → result with reason →
+"Disagree? Tell us in the comments!" / "Which fight next?".
 
-## Regels
-- Gestileerd, **niet bloederig**: schudden, sprongen, K.O.-effect. Geen bloed of wonden.
-- Zeg altijd **"volgens ons model"**: de regels zijn aannames, geen feiten.
-- Cijfers moeten kloppen: elk dier heeft `bronnen`; onzekere waarden staan in `onzeker`.
-  `wapens`, `pantser` en `samenwerking` zijn modelscores (0–10 / 0–1), geen meetwaarden.
-  Pas geen getal aan zonder bron; voeg een nieuw dier alleen toe met bron.
-- Werk stap voor stap: render na elke stap een korte testclip en laat het resultaat zien
-  voordat je verdergaat.
-- Gerenderde output (`wiewint/out/`) wordt niet gecommit.
+## Rules
+- Stylized, **not bloody**: shakes, jumps, impact stars, K.O. No blood or wounds.
+- **No "according to our model" disclaimer.** We go with our own take; people who disagree
+  can say so in the comments.
+- Animations must be detailed and look good: real models, real animations, no blocky placeholders.
+- Numbers must be correct: every animal has `sources`; uncertain values are in `uncertain`
+  (shown with a "~"). `weapons`, `armor` and `teamwork` are model scores (0–10 / 0–1), not
+  measurements. Don't change a number without a source; add a new animal only with a source.
+- Work step by step: show stills/storyboard first, the user judges before a video is rendered.
+- Rendered output (`wiewint/out/`) and downloaded models (`wiewint/assets/`) are not committed.
 
-## Commando's
+## Commands
 ```bash
 cd wiewint
-python3 -m pytest -q                     # tests
-python3 matchup.py leeuw tijger          # 1 tegen 1
-python3 matchup.py --groep stier olifant # 1 tegen N: hoeveel stieren tegen 1 olifant?
-python3 scene.py leeuw tijger --storyboard   # sleutelbeelden ter goedkeuring
-python3 scene.py leeuw tijger --snel         # snelle preview-clip
-python3 scene.py leeuw tijger                # testclip (4 samples, volle resolutie)
+python3 -m pytest -q                          # tests
+python3 matchup.py lion tiger                 # 1 vs 1
+python3 matchup.py --group bull elephant      # 1 vs N: how many bulls vs 1 elephant?
+python3 assets.py                             # download all models (needs the Sketchfab token)
+python3 fight.py lion tiger --storyboard      # key frames for approval
+python3 fight.py lion tiger --fast            # quick preview clip (half res, 1 sample)
+python3 fight.py lion tiger                   # full-resolution clip
 ```

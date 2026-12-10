@@ -1,19 +1,19 @@
-"""Wie wint? Bepaalt de winnaar van een hypothetisch dierenduel volgens ons model.
+"""Who wins? Decides the winner of a hypothetical animal fight.
 
-Gebruik:
-    python matchup.py leeuw tijger            # 1 tegen 1
-    python matchup.py --groep stier olifant   # hoeveel stieren tegen 1 olifant?
-    python matchup.py --groep stier olifant --aantal 50   # 50 stieren tegen 1 olifant
+Usage:
+    python matchup.py lion tiger                    # 1 vs 1
+    python matchup.py --group bull elephant         # how many bulls vs 1 elephant?
+    python matchup.py --group bull elephant --count 50   # 50 bulls vs 1 elephant
 
-Het model (aannames, geen wetenschap):
-    kracht = gewicht^(2/3)                 spierkracht schaalt met doorsnede ~ massa^(2/3)
-           x (1 + 0.08 * wapens)           wapens: modelscore 0-10
-           x (1 + 0.05 * pantser)          pantser: modelscore 0-10
-           x (1 + snelheid / 200)          snelheid in km/u
-           x (1 + bijtkracht / 20000)      bijtkracht in N (null = 0)
-    groep  = kracht x N^samenwerking x schaalstraf
-    schaalstraf: een veel kleiner dier kan een reus nauwelijks deren; onder 5% van
-    het gewicht van de tegenstander daalt de effectieve kracht per dier.
+The model (our own take, not science):
+    power = weight^(2/3)                 muscle force scales with cross-section ~ mass^(2/3)
+          x (1 + 0.08 * weapons)         weapons: model score 0-10
+          x (1 + 0.05 * armor)           armor: model score 0-10
+          x (1 + speed / 200)            speed in km/h
+          x (1 + bite / 20000)           bite force in N (null = 0)
+    group = power x N^teamwork x scale_penalty
+    scale_penalty: a much smaller animal can barely hurt a giant; below 5% of the
+    opponent's weight the effective power per animal drops.
 """
 from __future__ import annotations
 
@@ -24,163 +24,152 @@ import sys
 from pathlib import Path
 
 DATA = Path(__file__).with_name("animals.json")
-MAX_N = 1000          # zoekgrens voor het kantelpunt
-NIPT = 1.10           # krachtverhouding waaronder we "nipt" zeggen
-DISCLAIMER = "volgens ons model"
+MAX_N = 1000          # search limit for the tipping point
+CLOSE = 1.10          # power ratio below which we call it "close"
 
-FACTOREN = ("gewicht", "wapens", "pantser", "snelheid", "bijtkracht")
-REDEN_TEKST = {
-    "gewicht": "zwaarder is",
-    "wapens": "gevaarlijkere wapens heeft",
-    "pantser": "een dikkere huid of pantser heeft",
-    "snelheid": "sneller is",
-    "bijtkracht": "harder bijt",
+FACTORS = ("weight", "weapons", "armor", "speed", "bite")
+REASON_TEXT = {
+    "weight": "it's heavier",
+    "weapons": "it has deadlier weapons",
+    "armor": "its thick hide protects it",
+    "speed": "it's faster",
+    "bite": "it bites harder",
 }
 
 
-class OnbekendDier(ValueError):
+class UnknownAnimal(ValueError):
     pass
 
 
-def laad_dieren(pad: Path = DATA) -> dict:
-    with open(pad, encoding="utf-8") as f:
-        return json.load(f)["dieren"]
+def load_animals(path: Path = DATA) -> dict:
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)["animals"]
 
 
-def zoek(dieren: dict, sleutel: str) -> dict:
-    s = sleutel.strip().lower()
-    if s in dieren:
-        return dieren[s]
-    for k, d in dieren.items():            # ook meervoud accepteren: "stieren"
-        if d["meervoud"].lower() == s:
-            return dieren[k]
-    raise OnbekendDier(f"Onbekend dier: {sleutel!r}. Kies uit: {', '.join(sorted(dieren))}")
+def find(animals: dict, key: str) -> dict:
+    s = key.strip().lower()
+    if s in animals:
+        return animals[s]
+    for k, d in animals.items():            # also accept names and plurals: "bulls"
+        if s in (d["name"].lower(), d["plural"].lower()):
+            return animals[k]
+    raise UnknownAnimal(f"Unknown animal: {key!r}. Choose from: {', '.join(sorted(animals))}")
 
 
-def lidwoord(d: dict) -> str:
-    return d.get("lidwoord", "de")
-
-
-def factoren(d: dict) -> dict:
+def factors(d: dict) -> dict:
     return {
-        "gewicht": d["gewicht_kg"] ** (2 / 3),
-        "wapens": 1 + 0.08 * d["wapens"],
-        "pantser": 1 + 0.05 * d["pantser"],
-        "snelheid": 1 + d["snelheid_kmh"] / 200,
-        "bijtkracht": 1 + (d["bijtkracht_N"] or 0) / 20000,
+        "weight": d["weight_kg"] ** (2 / 3),
+        "weapons": 1 + 0.08 * d["weapons"],
+        "armor": 1 + 0.05 * d["armor"],
+        "speed": 1 + d["speed_kmh"] / 200,
+        "bite": 1 + (d["bite_N"] or 0) / 20000,
     }
 
 
-def kracht(d: dict) -> float:
-    return math.prod(factoren(d).values())
+def power(d: dict) -> float:
+    return math.prod(factors(d).values())
 
 
-def schaalstraf(aanvaller: dict, verdediger: dict) -> float:
-    ratio = aanvaller["gewicht_kg"] / verdediger["gewicht_kg"]
+def scale_penalty(attacker: dict, defender: dict) -> float:
+    ratio = attacker["weight_kg"] / defender["weight_kg"]
     return 1.0 if ratio >= 0.05 else math.sqrt(ratio / 0.05)
 
 
-def groepskracht(d: dict, n: int, tegen: dict) -> float:
-    return kracht(d) * n ** d["samenwerking"] * schaalstraf(d, tegen)
+def group_power(d: dict, n: int, opponent: dict) -> float:
+    return power(d) * n ** d["teamwork"] * scale_penalty(d, opponent)
 
 
-def belangrijkste_reden(winnaar: dict, verliezer: dict) -> str:
-    fw, fv = factoren(winnaar), factoren(verliezer)
-    return max(FACTOREN, key=lambda k: math.log(fw[k] / fv[k]))
+def main_reason(winner: dict, loser: dict) -> str:
+    fw, fl = factors(winner), factors(loser)
+    return max(FACTORS, key=lambda k: math.log(fw[k] / fl[k]))
 
 
 def duel(a: dict, b: dict) -> dict:
-    """1 tegen 1."""
-    ka, kb = kracht(a), kracht(b)
-    if math.isclose(ka, kb, rel_tol=1e-9):
+    """1 vs 1."""
+    pa, pb = power(a), power(b)
+    if math.isclose(pa, pb, rel_tol=1e-9):
         return {
-            "modus": "1v1", "winnaar": None, "verliezer": None, "getal": 1.0,
-            "reden": f"Gelijkspel {DISCLAIMER}: {a['naam']} en {b['naam']} zijn even sterk.",
-            "kracht": {a["naam"]: round(ka, 1), b["naam"]: round(kb, 1)},
-            "nipt": True, "disclaimer": DISCLAIMER,
+            "mode": "1v1", "winner": None, "loser": None, "number": 1.0,
+            "reason": f"It's a draw: the {a['name'].lower()} and the {b['name'].lower()} are equally strong.",
+            "power": {a["name"]: round(pa, 1), b["name"]: round(pb, 1)},
+            "close": True,
         }
-    w, v = (a, b) if ka > kb else (b, a)
-    marge = max(ka, kb) / min(ka, kb)
-    factor = belangrijkste_reden(w, v)
-    nipt = marge < NIPT
-    reden = (f"{'Nipt! ' if nipt else ''}{DISCLAIMER.capitalize()} wint {lidwoord(w)} {w['naam'].lower()}, "
-             f"vooral omdat {'het' if lidwoord(w) == 'het' else 'hij'} {REDEN_TEKST[factor]}.")
+    w, l = (a, b) if pa > pb else (b, a)
+    margin = max(pa, pb) / min(pa, pb)
+    factor = main_reason(w, l)
+    close = margin < CLOSE
+    reason = f"{'Close call! ' if close else ''}The {w['name'].lower()} wins, mainly because {REASON_TEXT[factor]}."
     return {
-        "modus": "1v1",
-        "winnaar": w["naam"], "verliezer": v["naam"],
-        "getal": round(marge, 2),           # krachtverhouding winnaar/verliezer
-        "reden": reden, "factor": factor, "nipt": nipt,
-        "kracht": {a["naam"]: round(ka, 1), b["naam"]: round(kb, 1)},
-        "disclaimer": DISCLAIMER,
+        "mode": "1v1",
+        "winner": w["name"], "loser": l["name"],
+        "number": round(margin, 2),          # power ratio winner/loser
+        "reason": reason, "factor": factor, "close": close,
+        "power": {a["name"]: round(pa, 1), b["name"]: round(pb, 1)},
     }
 
 
-def kantelpunt(groep: dict, eenling: dict, max_n: int = MAX_N) -> int | None:
-    """Kleinste N waarvoor N x groep sterker is dan 1 x eenling (binary search).
-    None als het zelfs met max_n niet lukt."""
-    doel = kracht(eenling)
-    if groepskracht(groep, max_n, eenling) <= doel:
+def tipping_point(group: dict, single: dict, max_n: int = MAX_N) -> int | None:
+    """Smallest N for which N x group is stronger than 1 x single (binary search).
+    None if even max_n is not enough."""
+    target = power(single)
+    if group_power(group, max_n, single) <= target:
         return None
-    lo, hi = 1, max_n                       # groepskracht stijgt monotoon in N
+    lo, hi = 1, max_n                       # group power rises monotonically with N
     while lo < hi:
         mid = (lo + hi) // 2
-        if groepskracht(groep, mid, eenling) > doel:
+        if group_power(group, mid, single) > target:
             hi = mid
         else:
             lo = mid + 1
     return lo
 
 
-def stappen(n: int) -> list[int]:
-    """Oplopende aantallen voor de video, eindigend op het kantelpunt."""
-    kandidaten = [1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000]
-    return [k for k in kandidaten if k < n][-4:] + [n]
+def steps(n: int) -> list[int]:
+    """Rising counts for the video, ending at the tipping point."""
+    candidates = [1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000]
+    return [k for k in candidates if k < n][-4:] + [n]
 
 
-def groepsduel(groep: dict, eenling: dict, aantal: int | None = None) -> dict:
-    """1 tegen N. Zonder aantal: zoek het kantelpunt."""
-    n = kantelpunt(groep, eenling)
-    basis = {"modus": "1vN", "groep": groep["naam"], "eenling": eenling["naam"],
-             "disclaimer": DISCLAIMER}
-    if aantal is not None:
-        wint = groepskracht(groep, aantal, eenling) > kracht(eenling)
-        w, v = (groep, eenling) if wint else (eenling, groep)
-        reden = (f"{DISCLAIMER.capitalize()} winnen {aantal} {groep['meervoud']} van 1 {eenling['naam'].lower()}"
-                 if wint else
-                 f"{DISCLAIMER.capitalize()} wint 1 {eenling['naam'].lower()} van {aantal} {groep['meervoud']}")
-        return basis | {"winnaar": w["naam"], "verliezer": v["naam"], "getal": aantal,
-                        "kantelpunt": n, "reden": reden + "."}
+def group_duel(group: dict, single: dict, count: int | None = None) -> dict:
+    """1 vs N. Without a count: find the tipping point."""
+    n = tipping_point(group, single)
+    g, s = group["plural"].lower(), single["name"].lower()
+    base = {"mode": "1vN", "group": group["name"], "single": single["name"]}
+    if count is not None:
+        wins = group_power(group, count, single) > power(single)
+        w, l = (group, single) if wins else (single, group)
+        reason = f"{count} {g} beat 1 {s}." if wins else f"1 {s} beats {count} {g}."
+        return base | {"winner": w["name"], "loser": l["name"], "number": count,
+                       "tipping_point": n, "reason": reason}
     if n is None:
-        return basis | {
-            "winnaar": eenling["naam"], "verliezer": groep["naam"], "getal": None,
-            "kantelpunt": None, "stappen": [],
-            "reden": (f"{DISCLAIMER.capitalize()} winnen zelfs {MAX_N} {groep['meervoud']} niet van 1 "
-                      f"{eenling['naam'].lower()}: ze zijn te klein om hem echt te deren."),
+        return base | {
+            "winner": single["name"], "loser": group["name"], "number": None,
+            "tipping_point": None, "steps": [],
+            "reason": f"Not even {MAX_N} {g} can beat 1 {s}: they're too small to really hurt it.",
         }
     if n == 1:
-        reden = f"{DISCLAIMER.capitalize()} wint 1 {groep['naam'].lower()} al van 1 {eenling['naam'].lower()}."
+        reason = f"1 {group['name'].lower()} already beats 1 {s}."
     else:
-        reden = (f"{DISCLAIMER.capitalize()} heb je {n} {groep['meervoud']} nodig om 1 "
-                 f"{eenling['naam'].lower()} te verslaan; met {n - 1} verliezen ze nog.")
-    return basis | {"winnaar": groep["naam"], "verliezer": eenling["naam"], "getal": n,
-                    "kantelpunt": n, "stappen": stappen(n), "reden": reden}
+        reason = f"It takes {n} {g} to beat 1 {s}; with {n - 1} they still lose."
+    return base | {"winner": group["name"], "loser": single["name"], "number": n,
+                   "tipping_point": n, "steps": steps(n), "reason": reason}
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Wie wint? (volgens ons model)")
-    p.add_argument("dier_a")
-    p.add_argument("dier_b")
-    p.add_argument("--groep", action="store_true", help="1 tegen N: hoeveel A tegen 1 B?")
-    p.add_argument("--aantal", type=int, help="met --groep: test een vast aantal")
+    p = argparse.ArgumentParser(description="Who wins?")
+    p.add_argument("animal_a")
+    p.add_argument("animal_b")
+    p.add_argument("--group", action="store_true", help="1 vs N: how many A vs 1 B?")
+    p.add_argument("--count", type=int, help="with --group: test a fixed count")
     args = p.parse_args(argv)
-    dieren = laad_dieren()
+    animals = load_animals()
     try:
-        a, b = zoek(dieren, args.dier_a), zoek(dieren, args.dier_b)
-    except OnbekendDier as e:
-        print(json.dumps({"fout": str(e)}, ensure_ascii=False), file=sys.stderr)
+        a, b = find(animals, args.animal_a), find(animals, args.animal_b)
+    except UnknownAnimal as e:
+        print(json.dumps({"error": str(e)}), file=sys.stderr)
         return 2
-    res = groepsduel(a, b, args.aantal) if args.groep else duel(a, b)
-    print(json.dumps(res, ensure_ascii=False, indent=2))
+    res = group_duel(a, b, args.count) if args.group else duel(a, b)
+    print(json.dumps(res, indent=2))
     return 0
 
 

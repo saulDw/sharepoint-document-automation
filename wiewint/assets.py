@@ -20,7 +20,18 @@ MODELS = {
     "grizzly": ("bffc3c87d2d148ff8533e1cc8a11c9f1", "WildMesh_3D", "Realistic Animated Bear 3D Model", "Attack_StandAngry_01_High", 2.1),
     "wolf": ("23a3a563d48049d5b9844ddc1b5b6e79", "igor-lir", "Animated Wolf", "GltfAnimation 0", 0.85),
 }
+# scenery: name -> (sketchfab uid, author, title, height in m)
+PROPS = {
+    "acacia": ("6ebb011b88ce43e6b7f8b21ac3a6af96", "scadl", "Acacia", 7.0),
+    "acacia_big": ("8ecbf19fc881403c8183cfe3892371ea", "horatimer", "Free Acacia African", 9.0),
+    "tree": ("d989c0f801d847b9a74992ec4ddcfdfc", "danielpetrov", "Realistic Tree", 10.0),
+    "tree_small": ("07844825706d4d86bd36302ece765ee8", "syedabbas0815", "Realistic Tree", 6.0),
+}
 LICENSE = "CC BY 4.0"
+
+
+def _entry(name: str):
+    return MODELS.get(name) or PROPS[name]
 
 
 def path(species: str) -> Path:
@@ -28,7 +39,7 @@ def path(species: str) -> Path:
 
 
 def fetch(species: str, force: bool = False) -> Path:
-    uid = MODELS[species][0]
+    uid = _entry(species)[0]
     out = path(species)
     if out.exists() and not force:
         return out
@@ -42,14 +53,14 @@ def fetch(species: str, force: bool = False) -> Path:
     return out
 
 
-def credits(species=None) -> str:
-    keys = species or MODELS
+def credits(names=None) -> str:
+    keys = names or [*MODELS, *PROPS]
     return "\n".join(
-        f'"{MODELS[k][2]}" by {MODELS[k][1]} (sketchfab.com/3d-models/{MODELS[k][0]}), {LICENSE}' for k in keys
+        f'"{_entry(k)[2]}" by {_entry(k)[1]} (sketchfab.com/3d-models/{_entry(k)[0]}), {LICENSE}' for k in keys
     )
 
 
 if __name__ == "__main__":
-    for sp in sys.argv[1:] or MODELS:
+    for sp in sys.argv[1:] or [*MODELS, *PROPS]:
         print(sp, fetch(sp))
     print(credits(sys.argv[1:] or None))

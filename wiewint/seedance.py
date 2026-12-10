@@ -46,13 +46,13 @@ class SeedanceFout(RuntimeError):
 
 # ----------------------------------------------------------------------------- puur (testbaar)
 def bouw_prompt(a: dict, b: dict, uitslag: dict) -> str:
-    winnaar = uitslag.get("winnaar")
-    if uitslag.get("modus") == "1vN":
-        n = uitslag.get("getal") or 2
-        actie = (f"A group of {n} cartoon {a['meervoud']} ({a['naam']}) faces one big {b['naam']}. "
+    winnaar = uitslag.get("winner")
+    if uitslag.get("mode") == "1vN":
+        n = uitslag.get("number") or 2
+        actie = (f"A group of {n} cartoon {a['plural'].lower()} ({a['name']}) faces one big {b['name']}. "
                  f"In the end the {winnaar} side wins.")
     else:
-        actie = (f"A cartoon {a['naam']} (left) faces a cartoon {b['naam']} (right). "
+        actie = (f"A cartoon {a['name']} (left) faces a cartoon {b['name']} (right). "
                  + (f"In the end the {winnaar} wins." if winnaar else "It ends in a draw."))
     return f"{actie} Keep the camera, layout and colors of the first frame. {STIJL}"
 
@@ -155,9 +155,9 @@ def main(argv=None) -> int:
     p.add_argument("--uit", type=Path)
     args = p.parse_args(argv)
 
-    dieren = matchup.laad_dieren()
-    a, b = matchup.zoek(dieren, args.dier_a), matchup.zoek(dieren, args.dier_b)
-    uitslag = matchup.groepsduel(a, b) if args.groep else matchup.duel(a, b)
+    dieren = matchup.load_animals()
+    a, b = matchup.find(dieren, args.dier_a), matchup.find(dieren, args.dier_b)
+    uitslag = matchup.group_duel(a, b) if args.groep else matchup.duel(a, b)
     prompt = bouw_prompt(a, b, uitslag)
 
     try:
@@ -178,7 +178,7 @@ def main(argv=None) -> int:
     if kosten is None or kosten > args.max_kosten:
         print(f"Gestopt: geschatte kosten {kosten} USD > --max-kosten {args.max_kosten}", file=sys.stderr)
         return 4
-    uit = args.uit or HIER / "out" / "seedance" / f"{a['naam'].lower()}_{b['naam'].lower()}.mp4"
+    uit = args.uit or HIER / "out" / "seedance" / f"{a['name'].lower()}_{b['name'].lower()}.mp4"
     data = genereer(req, uit)
     print(f"klaar: {uit} (kosten: {data.get('usage', {}).get('cost')} USD)")
     return 0

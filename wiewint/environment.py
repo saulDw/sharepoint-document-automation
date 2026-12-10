@@ -134,6 +134,23 @@ def _trees(n: int, rnd):
         _tree(d * math.cos(a), d * math.sin(a), rnd.uniform(5, 9), rnd)
 
 
+def _model_trees(n: int, rnd) -> bool:
+    """Scatter real tree models (Sketchfab, CC BY) behind the fight. False if none are available."""
+    try:
+        import models
+        colls = [models.tree_collection(k) for k in ("acacia", "acacia_big", "tree", "tree_small")]
+    except Exception as e:                       # no token / offline: fall back to procedural trees
+        print("model trees unavailable:", e)
+        return False
+    for i in range(n):
+        a = rnd.uniform(R(25), R(155))
+        d = rnd.uniform(24, 60)
+        x, y = d * math.cos(a), d * math.sin(a)
+        coll = colls[i % len(colls)]
+        models.place_instance(coll, x, y, _hill_height(x, y) - 0.1, rnd.uniform(0.8, 1.25), rnd.uniform(0, 6.3))
+    return True
+
+
 def _birds(n: int, rnd):
     mat = flat_material("bird", "#1A1A1A")
     for _ in range(n):
@@ -147,7 +164,7 @@ def _birds(n: int, rnd):
         bpy.context.collection.objects.link(ob)
 
 
-def _sky_and_haze(sun_elev: float = 28, haze: bool = False):
+def _sky_and_haze(sun_elev: float = 22, haze: bool = False):
     w = bpy.data.worlds.new("sky")
     w.use_nodes = True
     nt = w.node_tree
@@ -173,22 +190,23 @@ def _sky_and_haze(sun_elev: float = 28, haze: bool = False):
     bpy.context.scene.world = w
 
     sun = bpy.data.lights.new("sun", "SUN")
-    sun.energy = 4.0
+    sun.energy = 4.5
     sun.angle = R(3)
-    sun.color = (1.0, 0.96, 0.88)
+    sun.color = (1.0, 0.90, 0.76)              # warm late-afternoon light
     so = bpy.data.objects.new("sun", sun)
     so.rotation_euler = (R(90 - sun_elev), 0, R(140))
     bpy.context.collection.objects.link(so)
 
 
 def build_meadow(seed: int = 1, grass_near: int = 140000, grass_far: int = 60000, trees: int = 45,
-                 birds: int = 5):
+                 birds: int = 5, model_trees: bool = True):
     rnd = random.Random(seed)
     g = _ground()
     blade = _blade()
     _grass(_patch(34, 68, offset_y=8), blade, grass_near, seed)       # dense around the fight
     _grass(g, blade, grass_far, seed + 1)                               # sparse on the hills
-    _trees(trees, rnd)
+    if not (model_trees and _model_trees(max(8, trees // 2), rnd)):
+        _trees(trees, rnd)
     _birds(birds, rnd)
     _sky_and_haze()
     return g

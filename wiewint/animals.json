@@ -1,118 +1,201 @@
 {
-  "_uitleg": {
-    "gewicht_kg": "typisch volwassen mannetje (gemiddelde of midden van de gangbare range)",
-    "snelheid_kmh": "topsnelheid op land, korte sprint",
-    "bijtkracht_N": "bijtkracht in newton; null = bijten is geen relevant wapen. Let op: veel online 'psi'-cijfers zijn eenheidsfouten (pond-kracht ≠ psi).",
-    "wapens": "MODELSCORE 0-10 (klauwen, tanden, hoorns, slagtanden). Aanname, geen meting.",
-    "pantser": "MODELSCORE 0-10 (huiddikte, osteodermen, vacht/vet). Aanname, geen meting.",
-    "samenwerking": "MODELSCORE 0-1: exponent k in groepskracht = kracht x N^k. 1 = perfecte samenwerking; lager = groep is minder dan N keer zo sterk.",
-    "onzeker": "velden waarvan de waarde sterk varieert of slecht onderbouwd is"
+  "_notes": {
+    "weight_kg": "typical adult male (mean or middle of the usual range)",
+    "speed_kmh": "top speed on land, short sprint",
+    "bite_N": "bite force in newtons; null = biting is not a relevant weapon. Note: many online 'psi' figures are unit errors (pound-force != psi).",
+    "weapons": "MODEL SCORE 0-10 (claws, teeth, horns, tusks). Assumption, not a measurement.",
+    "armor": "MODEL SCORE 0-10 (skin thickness, osteoderms, fur/fat). Assumption, not a measurement.",
+    "teamwork": "MODEL SCORE 0-1: exponent k in group power = power x N^k. 1 = perfect teamwork; lower = a group is less than N times as strong.",
+    "uncertain": "fields whose value varies a lot or is poorly supported"
   },
-  "dieren": {
-    "leeuw": {
-      "naam": "Leeuw", "meervoud": "leeuwen", "kleur": "#D9A441",
-      "gewicht_kg": 190, "snelheid_kmh": 80, "bijtkracht_N": 4400,
-      "wapens": 8, "pantser": 3, "samenwerking": 0.8,
-      "onzeker": ["snelheid_kmh", "bijtkracht_N"],
-      "bronnen": [
-        "Wikipedia 'Lion': mannetjes 150-250 kg",
-        "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, tabel 2: BFQ 112 (relatief, geen absolute kracht)",
-        "Bijtkracht_N: populaire schatting (~1000 lbf), geen directe meting",
-        "Snelheid 80 km/u: veelgeciteerd, alleen korte sprints, niet goed gemeten"
+  "animals": {
+    "lion": {
+      "name": "Lion",
+      "plural": "lions",
+      "color": "#D9A441",
+      "weight_kg": 190,
+      "speed_kmh": 80,
+      "bite_N": 4400,
+      "weapons": 8,
+      "armor": 3,
+      "teamwork": 0.8,
+      "uncertain": [
+        "speed_kmh",
+        "bite_N"
+      ],
+      "sources": [
+        "Wikipedia 'Lion': males 150-250 kg",
+        "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, table 2: BFQ 112 (relative, not an absolute force)",
+        "bite_N: popular estimate (~1000 lbf), no direct measurement",
+        "Speed 80 km/h: widely quoted, short sprints only, poorly measured"
       ]
     },
-    "tijger": {
-      "naam": "Tijger", "meervoud": "tijgers", "kleur": "#E8742A",
-      "gewicht_kg": 220, "snelheid_kmh": 60, "bijtkracht_N": 4400,
-      "wapens": 9, "pantser": 2, "samenwerking": 0.3,
-      "onzeker": ["snelheid_kmh", "bijtkracht_N"],
-      "bronnen": [
-        "Wikipedia 'Bengal tiger': mannetjes ca. 175-260 kg",
-        "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, tabel 2: BFQ 127",
-        "Bijtkracht_N: populaire schatting (~1000 lbf), geen directe meting",
-        "Snelheid: opgaven 49-65 km/u, slecht onderbouwd"
+    "tiger": {
+      "name": "Tiger",
+      "plural": "tigers",
+      "color": "#E8742A",
+      "weight_kg": 220,
+      "speed_kmh": 60,
+      "bite_N": 4400,
+      "weapons": 9,
+      "armor": 2,
+      "teamwork": 0.3,
+      "uncertain": [
+        "speed_kmh",
+        "bite_N"
+      ],
+      "sources": [
+        "Wikipedia 'Bengal tiger': males approx. 175-260 kg",
+        "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, table 2: BFQ 127",
+        "bite_N: popular estimate (~1000 lbf), no direct measurement",
+        "Speed: reported 49-65 km/h, poorly supported"
       ]
     },
-    "olifant": {
-      "naam": "Olifant", "meervoud": "olifanten", "kleur": "#8E8E93",
-      "gewicht_kg": 6000, "snelheid_kmh": 24.5, "bijtkracht_N": null,
-      "wapens": 9, "pantser": 7, "samenwerking": 0.7,
-      "onzeker": [],
-      "bronnen": [
-        "Wikipedia 'African bush elephant': stieren gemiddeld ca. 6000 kg",
-        "Hutchinson, Famini, Lair & Kram 2003, Nature 422:493-494: max. ca. 6,8 m/s (~24,5 km/u, Aziatische olifanten)"
+    "elephant": {
+      "name": "Elephant",
+      "plural": "elephants",
+      "color": "#8E8E93",
+      "weight_kg": 6000,
+      "speed_kmh": 24.5,
+      "bite_N": null,
+      "weapons": 9,
+      "armor": 7,
+      "teamwork": 0.7,
+      "uncertain": [],
+      "sources": [
+        "Wikipedia 'African bush elephant': bulls average approx. 6000 kg",
+        "Hutchinson, Famini, Lair & Kram 2003, Nature 422:493-494: max. approx. 6.8 m/s (~24.5 km/h, Asian elephants)"
       ]
     },
-    "stier": {
-      "naam": "Stier", "meervoud": "stieren", "kleur": "#5A3A2A",
-      "gewicht_kg": 900, "snelheid_kmh": 40, "bijtkracht_N": null,
-      "wapens": 6, "pantser": 4, "samenwerking": 0.5,
-      "onzeker": ["gewicht_kg", "snelheid_kmh"],
-      "bronnen": [
-        "Wikipedia 'Bull': gewicht sterk rasafhankelijk (ca. 500-1300 kg); 900 kg is een middenwaarde",
-        "Snelheid runderen ca. 40 km/u: losse opgaven, geen studie"
+    "bull": {
+      "name": "Bull",
+      "plural": "bulls",
+      "color": "#5A3A2A",
+      "weight_kg": 900,
+      "speed_kmh": 40,
+      "bite_N": null,
+      "weapons": 6,
+      "armor": 4,
+      "teamwork": 0.5,
+      "uncertain": [
+        "weight_kg",
+        "speed_kmh"
+      ],
+      "sources": [
+        "Wikipedia 'Bull': weight depends strongly on breed (approx. 500-1300 kg); 900 kg is a middle value",
+        "Cattle speed approx. 40 km/h: scattered reports, no study"
       ]
     },
-    "nijlpaard": {
-      "naam": "Nijlpaard", "meervoud": "nijlpaarden", "lidwoord": "het", "kleur": "#7B6F8A",
-      "gewicht_kg": 1500, "snelheid_kmh": 30, "bijtkracht_N": 8100,
-      "wapens": 9, "pantser": 7, "samenwerking": 0.5,
-      "onzeker": ["bijtkracht_N"],
-      "bronnen": [
-        "Wikipedia 'Hippopotamus': mannetjes gemiddeld ca. 1500 kg; tot ca. 30 km/u over korte afstand",
-        "Bijtkracht: één tv-meting (Brady Barr, 'ca. 1800 psi' → als kracht ~8100 N), niet peer-reviewed"
+    "hippo": {
+      "name": "Hippo",
+      "plural": "hippos",
+      "color": "#7B6F8A",
+      "weight_kg": 1500,
+      "speed_kmh": 30,
+      "bite_N": 8100,
+      "weapons": 9,
+      "armor": 7,
+      "teamwork": 0.5,
+      "uncertain": [
+        "bite_N"
+      ],
+      "sources": [
+        "Wikipedia 'Hippopotamus': males average approx. 1500 kg; up to approx. 30 km/h over short distances",
+        "Bite force: one TV measurement (Brady Barr, 'approx. 1800 psi' -> as force ~8100 N), not peer-reviewed"
       ]
     },
-    "neushoorn": {
-      "naam": "Neushoorn", "meervoud": "neushoorns", "kleur": "#A39B8B",
-      "gewicht_kg": 2300, "snelheid_kmh": 45, "bijtkracht_N": null,
-      "wapens": 8, "pantser": 8, "samenwerking": 0.3,
-      "onzeker": ["snelheid_kmh"],
-      "bronnen": [
-        "Wikipedia 'White rhinoceros': mannetjes ca. 2300 kg",
-        "Snelheid: opgaven 40-50 km/u, slecht gemeten"
+    "rhino": {
+      "name": "Rhino",
+      "plural": "rhinos",
+      "color": "#A39B8B",
+      "weight_kg": 2300,
+      "speed_kmh": 45,
+      "bite_N": null,
+      "weapons": 8,
+      "armor": 8,
+      "teamwork": 0.3,
+      "uncertain": [
+        "speed_kmh"
+      ],
+      "sources": [
+        "Wikipedia 'White rhinoceros': males approx. 2300 kg",
+        "Speed: reported 40-50 km/h, poorly measured"
       ]
     },
-    "grizzlybeer": {
-      "naam": "Grizzlybeer", "meervoud": "grizzlyberen", "kleur": "#6B4423",
-      "gewicht_kg": 270, "snelheid_kmh": 56, "bijtkracht_N": 5000,
-      "wapens": 9, "pantser": 5, "samenwerking": 0.2,
-      "onzeker": ["bijtkracht_N"],
-      "bronnen": [
-        "Wikipedia 'Grizzly bear': mannetjes ca. 180-360 kg; tot ca. 56 km/u",
-        "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, tabel 2: BFQ 78 (bruine beer)",
-        "Bijtkracht_N: schatting, geen directe meting"
+    "grizzly": {
+      "name": "Grizzly",
+      "plural": "grizzlies",
+      "color": "#6B4423",
+      "weight_kg": 270,
+      "speed_kmh": 56,
+      "bite_N": 5000,
+      "weapons": 9,
+      "armor": 5,
+      "teamwork": 0.2,
+      "uncertain": [
+        "bite_N"
+      ],
+      "sources": [
+        "Wikipedia 'Grizzly bear': males approx. 180-360 kg; up to approx. 56 km/h",
+        "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, table 2: BFQ 78 (brown bear)",
+        "bite_N: estimate, no direct measurement"
       ]
     },
     "gorilla": {
-      "naam": "Gorilla", "meervoud": "gorilla's", "kleur": "#2F2F33",
-      "gewicht_kg": 160, "snelheid_kmh": 32, "bijtkracht_N": 4000,
-      "wapens": 6, "pantser": 3, "samenwerking": 0.5,
-      "onzeker": ["snelheid_kmh", "bijtkracht_N"],
-      "bronnen": [
-        "Wikipedia 'Western lowland gorilla': zilverruggen ca. 140-200 kg",
-        "Bijtkracht en snelheid: niet wetenschappelijk gemeten; schattingen"
+      "name": "Gorilla",
+      "plural": "gorillas",
+      "color": "#2F2F33",
+      "weight_kg": 160,
+      "speed_kmh": 32,
+      "bite_N": 4000,
+      "weapons": 6,
+      "armor": 3,
+      "teamwork": 0.5,
+      "uncertain": [
+        "speed_kmh",
+        "bite_N"
+      ],
+      "sources": [
+        "Wikipedia 'Western lowland gorilla': silverbacks approx. 140-200 kg",
+        "Bite force and speed: not scientifically measured; estimates"
       ]
     },
-    "krokodil": {
-      "naam": "Krokodil", "meervoud": "krokodillen", "kleur": "#4E6B3A",
-      "gewicht_kg": 500, "snelheid_kmh": 15, "bijtkracht_N": 16400,
-      "wapens": 8, "pantser": 9, "samenwerking": 0.3,
-      "onzeker": ["gewicht_kg", "snelheid_kmh"],
-      "bronnen": [
-        "Erickson et al. 2012, PLoS ONE 7(3):e31781 (doi:10.1371/journal.pone.0031781): zoutwaterkrokodil ~5 m, gemeten 3700 lbf ≈ 16.400 N",
-        "Wikipedia 'Saltwater crocodile': mannetjes meestal 400-1000 kg",
-        "Snelheid op land: korte sprints, opgaven lopen uiteen; model gaat uit van een gevecht op land"
+    "crocodile": {
+      "name": "Crocodile",
+      "plural": "crocodiles",
+      "color": "#4E6B3A",
+      "weight_kg": 500,
+      "speed_kmh": 15,
+      "bite_N": 16400,
+      "weapons": 8,
+      "armor": 9,
+      "teamwork": 0.3,
+      "uncertain": [
+        "weight_kg",
+        "speed_kmh"
+      ],
+      "sources": [
+        "Erickson et al. 2012, PLoS ONE 7(3):e31781 (doi:10.1371/journal.pone.0031781): saltwater crocodile ~5 m, measured 3700 lbf ≈ 16,400 N",
+        "Wikipedia 'Saltwater crocodile': males usually 400-1000 kg",
+        "Speed on land: short sprints, reports vary; the model assumes a fight on land"
       ]
     },
     "wolf": {
-      "naam": "Wolf", "meervoud": "wolven", "kleur": "#9CA3AF",
-      "gewicht_kg": 40, "snelheid_kmh": 60, "bijtkracht_N": 1500,
-      "wapens": 5, "pantser": 2, "samenwerking": 0.9,
-      "onzeker": ["bijtkracht_N"],
-      "bronnen": [
-        "Wikipedia 'Wolf': mannetjes gemiddeld ca. 40 kg; 56-64 km/u",
-        "Bijtkracht_N: schatting; de vaak genoemde '1500 psi' is niet onderbouwd"
+      "name": "Wolf",
+      "plural": "wolves",
+      "color": "#9CA3AF",
+      "weight_kg": 40,
+      "speed_kmh": 60,
+      "bite_N": 1500,
+      "weapons": 5,
+      "armor": 2,
+      "teamwork": 0.9,
+      "uncertain": [
+        "bite_N"
+      ],
+      "sources": [
+        "Wikipedia 'Wolf': males average approx. 40 kg; 56-64 km/h",
+        "bite_N: estimate; the often quoted '1500 psi' is unsupported"
       ]
     }
   }

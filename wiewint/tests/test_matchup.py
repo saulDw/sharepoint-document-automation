@@ -7,110 +7,107 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import matchup as m  # noqa: E402
 
-DIEREN = m.laad_dieren()
-VELDEN = {"naam", "meervoud", "kleur", "gewicht_kg", "snelheid_kmh", "bijtkracht_N",
-          "wapens", "pantser", "samenwerking", "onzeker", "bronnen"}
+ANIMALS = m.load_animals()
+FIELDS = {"name", "plural", "color", "weight_kg", "speed_kmh", "bite_N",
+          "weapons", "armor", "teamwork", "uncertain", "sources"}
 
 
 # --- database ---------------------------------------------------------------
-@pytest.mark.parametrize("sleutel", sorted(DIEREN))
-def test_dier_volledig_en_met_bron(sleutel):
-    d = DIEREN[sleutel]
-    assert VELDEN <= d.keys()
-    assert d["bronnen"], "elk dier heeft minstens één bron"
-    assert set(d["onzeker"]) <= VELDEN, "onzeker mag alleen bestaande velden noemen"
-    assert d["gewicht_kg"] > 0 and d["snelheid_kmh"] > 0
-    assert 0 <= d["wapens"] <= 10 and 0 <= d["pantser"] <= 10
-    assert 0 < d["samenwerking"] <= 1
-    assert d["bijtkracht_N"] is None or d["bijtkracht_N"] > 0
+@pytest.mark.parametrize("key", sorted(ANIMALS))
+def test_animal_complete_with_source(key):
+    d = ANIMALS[key]
+    assert FIELDS <= d.keys()
+    assert d["sources"], "every animal has at least one source"
+    assert set(d["uncertain"]) <= FIELDS, "uncertain may only name existing fields"
+    assert d["weight_kg"] > 0 and d["speed_kmh"] > 0
+    assert 0 <= d["weapons"] <= 10 and 0 <= d["armor"] <= 10
+    assert 0 < d["teamwork"] <= 1
+    assert d["bite_N"] is None or d["bite_N"] > 0
 
 
-def test_ongeveer_tien_dieren():
-    assert 8 <= len(DIEREN) <= 15
+def test_about_ten_animals():
+    assert 8 <= len(ANIMALS) <= 15
 
 
-# --- 1 tegen 1 --------------------------------------------------------------
-def test_duel_symmetrisch():
-    for a in DIEREN:
-        for b in DIEREN:
+# --- 1 vs 1 -------------------------------------------------------------------
+def test_duel_symmetric():
+    for a in ANIMALS:
+        for b in ANIMALS:
             if a == b:
                 continue
-            r1 = m.duel(DIEREN[a], DIEREN[b])
-            r2 = m.duel(DIEREN[b], DIEREN[a])
-            assert r1["winnaar"] == r2["winnaar"]
+            assert m.duel(ANIMALS[a], ANIMALS[b])["winner"] == m.duel(ANIMALS[b], ANIMALS[a])["winner"]
 
 
-def test_zelfde_dier_gelijkspel():
-    r = m.duel(DIEREN["leeuw"], DIEREN["leeuw"])
-    assert r["winnaar"] is None
+def test_same_animal_draw():
+    assert m.duel(ANIMALS["lion"], ANIMALS["lion"])["winner"] is None
 
 
-def test_olifant_wint_van_leeuw_door_gewicht():
-    r = m.duel(DIEREN["leeuw"], DIEREN["olifant"])
-    assert r["winnaar"] == "Olifant"
-    assert r["factor"] == "gewicht"
+def test_elephant_beats_lion_by_weight():
+    r = m.duel(ANIMALS["lion"], ANIMALS["elephant"])
+    assert r["winner"] == "Elephant"
+    assert r["factor"] == "weight"
 
 
-def test_reden_zegt_volgens_ons_model():
-    r = m.duel(DIEREN["leeuw"], DIEREN["tijger"])
-    assert "volgens ons model" in r["reden"].lower()
-    assert set(r) >= {"winnaar", "getal", "reden"}
+def test_reason_english_without_disclaimer():
+    r = m.duel(ANIMALS["lion"], ANIMALS["tiger"])
+    assert set(r) >= {"winner", "number", "reason"}
+    assert "model" not in r["reason"].lower()
+    assert r["reason"].endswith(".") and "wins" in r["reason"]
 
 
-# --- 1 tegen N --------------------------------------------------------------
-def test_kantelpunt_is_minimaal():
-    groep, een = DIEREN["stier"], DIEREN["olifant"]
-    n = m.kantelpunt(groep, een)
+# --- 1 vs N -------------------------------------------------------------------
+def test_tipping_point_is_minimal():
+    group, single = ANIMALS["bull"], ANIMALS["elephant"]
+    n = m.tipping_point(group, single)
     assert n is not None and n > 1
-    assert m.groepskracht(groep, n, een) > m.kracht(een)
-    assert m.groepskracht(groep, n - 1, een) <= m.kracht(een)
+    assert m.group_power(group, n, single) > m.power(single)
+    assert m.group_power(group, n - 1, single) <= m.power(single)
 
 
-def test_kantelpunt_brute_force_alle_paren():
-    for a in DIEREN.values():
-        for b in DIEREN.values():
-            n = m.kantelpunt(a, b, max_n=300)
-            brute = next((k for k in range(1, 301)
-                          if m.groepskracht(a, k, b) > m.kracht(b)), None)
+def test_tipping_point_brute_force_all_pairs():
+    for a in ANIMALS.values():
+        for b in ANIMALS.values():
+            n = m.tipping_point(a, b, max_n=300)
+            brute = next((k for k in range(1, 301) if m.group_power(a, k, b) > m.power(b)), None)
             assert n == brute
 
 
-def test_groep_minder_dan_n_keer_zo_sterk():
-    w = DIEREN["wolf"]
-    assert m.groepskracht(w, 10, w) < 10 * m.kracht(w)
+def test_group_less_than_n_times_as_strong():
+    w = ANIMALS["wolf"]
+    assert m.group_power(w, 10, w) < 10 * m.power(w)
 
 
-def test_geen_kantelpunt_als_te_klein():
-    klein = dict(DIEREN["wolf"], gewicht_kg=0.01, samenwerking=0.1)
-    r = m.groepsduel(klein, DIEREN["olifant"])
-    assert r["getal"] is None and r["winnaar"] == "Olifant"
+def test_no_tipping_point_if_too_small():
+    tiny = dict(ANIMALS["wolf"], weight_kg=0.01, teamwork=0.1)
+    r = m.group_duel(tiny, ANIMALS["elephant"])
+    assert r["number"] is None and r["winner"] == "Elephant"
 
 
-def test_stappen_eindigen_op_kantelpunt():
-    r = m.groepsduel(DIEREN["stier"], DIEREN["olifant"])
-    assert r["stappen"][-1] == r["getal"]
-    assert r["stappen"] == sorted(r["stappen"])
+def test_steps_end_at_tipping_point():
+    r = m.group_duel(ANIMALS["bull"], ANIMALS["elephant"])
+    assert r["steps"][-1] == r["number"]
+    assert r["steps"] == sorted(r["steps"])
 
 
-def test_vast_aantal_consistent_met_kantelpunt():
-    groep, een = DIEREN["wolf"], DIEREN["grizzlybeer"]
-    n = m.kantelpunt(groep, een)
-    assert m.groepsduel(groep, een, n)["winnaar"] == "Wolf"
-    assert m.groepsduel(groep, een, n - 1)["winnaar"] == "Grizzlybeer"
+def test_fixed_count_consistent_with_tipping_point():
+    group, single = ANIMALS["wolf"], ANIMALS["grizzly"]
+    n = m.tipping_point(group, single)
+    assert m.group_duel(group, single, n)["winner"] == "Wolf"
+    assert m.group_duel(group, single, n - 1)["winner"] == "Grizzly"
 
 
 # --- CLI ----------------------------------------------------------------------
 def test_cli_json(capsys):
-    assert m.main(["leeuw", "tijger"]) == 0
+    assert m.main(["lion", "tiger"]) == 0
     out = json.loads(capsys.readouterr().out)
-    assert out["winnaar"] in {"Leeuw", "Tijger"}
+    assert out["winner"] in {"Lion", "Tiger"}
 
 
-def test_cli_meervoud_en_groep(capsys):
-    assert m.main(["stieren", "olifant", "--groep"]) == 0
+def test_cli_plural_and_group(capsys):
+    assert m.main(["bulls", "elephant", "--group"]) == 0
     out = json.loads(capsys.readouterr().out)
-    assert out["modus"] == "1vN" and isinstance(out["getal"], int)
+    assert out["mode"] == "1vN" and isinstance(out["number"], int)
 
 
-def test_cli_onbekend_dier():
-    assert m.main(["eenhoorn", "leeuw"]) == 2
+def test_cli_unknown_animal():
+    assert m.main(["unicorn", "lion"]) == 2

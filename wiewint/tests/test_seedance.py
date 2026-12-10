@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import matchup  # noqa: E402
 import seedance as sd  # noqa: E402
 
-D = matchup.laad_dieren()
+D = matchup.load_animals()
 MODELLEN = [
     {"id": "bytedance/seedance-2.0", "supported_durations": [5, 10]},
     {"id": "bytedance/seedance-2.5-flash", "supported_durations": [5, 10],
@@ -35,15 +35,15 @@ def test_duur_en_kosten():
 
 
 def test_prompt_veilig_en_zonder_tekst():
-    p = sd.bouw_prompt(D["leeuw"], D["tijger"], matchup.duel(D["leeuw"], D["tijger"]))
+    p = sd.bouw_prompt(D["lion"], D["tiger"], matchup.duel(D["lion"], D["tiger"]))
     assert "NO blood" in p and "NO text" in p and "NO numbers" in p
-    assert "Tijger wins" in p
+    assert "Tiger wins" in p
 
 
 def test_prompt_groep():
-    u = matchup.groepsduel(D["stier"], D["olifant"])
-    p = sd.bouw_prompt(D["stier"], D["olifant"], u)
-    assert f"{u['getal']} cartoon stieren" in p
+    u = matchup.group_duel(D["bull"], D["elephant"])
+    p = sd.bouw_prompt(D["bull"], D["elephant"], u)
+    assert f"{u['number']} cartoon bulls" in p
 
 
 def test_request_met_startframe(tmp_path):
@@ -63,10 +63,10 @@ def test_get_weigert_vreemde_url():
 def test_kostengrens_stopt_zonder_indienen(monkeypatch, capsys):
     monkeypatch.setattr(sd, "modellen", lambda: MODELLEN)
     monkeypatch.setattr(sd, "genereer", lambda *a, **k: pytest.fail("mag niet indienen"))
-    assert sd.main(["leeuw", "tijger", "--duur", "12", "--max-kosten", "1"]) == 4
+    assert sd.main(["lion", "tiger", "--duur", "12", "--max-kosten", "1"]) == 4
 
 
 def test_dry_run(monkeypatch, capsys):
     monkeypatch.setattr(sd, "modellen", lambda: MODELLEN)
-    assert sd.main(["leeuw", "tijger", "--dry-run"]) == 0
+    assert sd.main(["lion", "tiger", "--dry-run"]) == 0
     assert '"geschatte_kosten_usd"' in capsys.readouterr().out
