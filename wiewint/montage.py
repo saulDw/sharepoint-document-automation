@@ -42,6 +42,7 @@ ROUNDS = [  # (field, title, unit for the screen, unit spoken)
 ]
 SPEED = 1.22          # faster, punchier voice than the default
 # which way the animal looks in each photo (0 portrait, 1 body, 2 action): +1 right, -1 left, 0 camera
+ACTION = {"hippo": 1}   # photo index of the cut-out in the fight and on the winner screen
 FACING = {"lion": (0, -1, -1), "tiger": (0, -1, -1), "elephant": (0, -1, 1), "bull": (0, 1, -1),
           "hippo": (0, 1, 0), "rhino": (0, 1, 1), "grizzly": (0, -1, 1), "gorilla": (0, 0, 0),
           "crocodile": (-1, -1, -1), "wolf": (0, 1, 1)}
@@ -256,6 +257,15 @@ def text(s: str, size: int, fill=WHITE, stroke: int = 0, italic=False, shadow=Tr
     return im
 
 
+def text_fit(s: str, size: int, maxw: int, fill=WHITE, **kw) -> Image.Image:
+    """Like text(), but shrinks the font until the text is at most maxw pixels wide."""
+    f = ImageFont.truetype(FONT_IT if kw.get("italic") else FONT, size)
+    w = f.getlength(s)
+    if w > maxw:
+        size = int(size * maxw / w)
+    return text(s, size, fill, **kw)
+
+
 def paste(canvas: Image.Image, im: Image.Image, cx, cy, scale=1.0, alpha=1.0, angle=0.0):
     """Paste an RGBA image centred at (cx, cy)."""
     if scale <= 0.01 or alpha <= 0.01:
@@ -453,8 +463,8 @@ class Video:
         self.split(canvas, f, 0, 0, 1.0, 1.12, s.p(f), off=((1 - ina) * -W, (1 - inb) * W))
         canvas.alpha_composite(gradient(H, 0.0, 0.0))
         na, nb = self.A["name"].upper(), self.B["name"].upper()
-        paste(canvas, text(na, 150, WHITE, italic=True), W / 2, hh - 300, pop(t - 0.2))
-        paste(canvas, text(nb, 150, WHITE, italic=True), W / 2, hh + 300, pop(t - 0.35))
+        paste(canvas, text_fit(na, 150, 940, WHITE, italic=True), W / 2, hh - 300, pop(t - 0.2))
+        paste(canvas, text_fit(nb, 150, 940, WHITE, italic=True), W / 2, hh + 300, pop(t - 0.35))
         vs = pop(t - 0.33, 0.25) * (1 + 0.04 * math.sin(t * 9))
         paste(canvas, starburst(150, RED, 12, 3), W / 2, hh, vs * 0.95, angle=t * 25)
         paste(canvas, text("VS", 130, WHITE, italic=True), W / 2, hh, vs)
@@ -519,8 +529,8 @@ class Video:
         sa, sb = score(self.A, self.B, upto if reveal_done else (upto - 1 if upto else None))
         y = 250
         canvas.alpha_composite(rounded(700, 96, 48, (0, 0, 0, 200), GOLD + (255,), 4), (W // 2 - 350, y - 48))
-        paste(canvas, text(self.A["name"].upper(), 46, WHITE, shadow=False), W / 2 - 200, y)
-        paste(canvas, text(self.B["name"].upper(), 46, WHITE, shadow=False), W / 2 + 200, y)
+        paste(canvas, text_fit(self.A["name"].upper(), 46, 200, WHITE, shadow=False), W / 2 - 215, y)
+        paste(canvas, text_fit(self.B["name"].upper(), 46, 200, WHITE, shadow=False), W / 2 + 215, y)
         paste(canvas, text(f"{sa} : {sb}", 64, GOLD, shadow=False), W / 2, y)
 
     def cut_facing(self, side, i, want):
@@ -558,7 +568,7 @@ class Video:
         canvas.alpha_composite(gradient(H, 0.35, 0.0))
         gy = H * 0.66                                  # "ground" line for the animals' centres
         # defender, facing the attacker; recoils on impact, falls over on the K.O.
-        dcut = self.cut_facing(dfd, 2, side_x)
+        dcut = self.cut_facing(dfd, ACTION.get(self.sp(dfd), 2), side_x)
         dsc = 900 / dcut.width
         rec = (math.sin(clamp(dt / 0.45) * math.pi) if 0 <= dt else 0)
         dx = W / 2 - side_x * (210 + 90 * rec)
@@ -577,7 +587,7 @@ class Video:
         if t < 0.8:
             paste(canvas, text("FIGHT!", 220, RED, italic=True), W / 2, H * 0.36, pop(t, 0.25), angle=-5)
         # attacker lunges in from its side, facing the defender
-        acut = self.cut_facing(att, 2, -side_x)
+        acut = self.cut_facing(att, ACTION.get(self.sp(att), 2), -side_x)
         k = ease_out((dt + 0.45) / 0.45)
         back = ease_out((dt - 0.15) / 0.4) if dt > 0.15 else 0
         ax = lerp(W / 2 + side_x * 1200, W / 2 + side_x * 120, k) + side_x * 220 * back
@@ -617,11 +627,11 @@ class Video:
         win = self.winner
         canvas.alpha_composite(self.backdrop(win, 1, lerp(1.0, 1.08, s.p(f))))
         paste(canvas, rays(), W / 2, H * 0.6, 1, alpha=0.5 * ease_out(t / 0.4), angle=t * 12)
-        cut = self.cut_facing(win, 2, -1 if win == "b" else 1)
+        cut = self.cut_facing(win, ACTION.get(self.sp(win), 2), -1 if win == "b" else 1)
         paste(canvas, cut, W / 2, H * 0.6, 1050 / cut.width * lerp(0.95, 1.05, s.p(f)) * pop(t, 0.35))
         canvas.alpha_composite(gradient(H, 0.35, 0.0))
         name = self.ani(win)["name"].upper()
-        paste(canvas, text(name, 190, GOLD, italic=True), W / 2, 390, pop(t - 0.1, 0.3), angle=-3)
+        paste(canvas, text_fit(name, 190, 920, GOLD, italic=True), W / 2, 390, pop(t - 0.1, 0.3), angle=-3)
         paste(canvas, text("WINS!", 210, WHITE, italic=True), W / 2, 600, pop(t - 0.3, 0.3), angle=-3)
         for k in range(14):
             r = np.random.default_rng(k)

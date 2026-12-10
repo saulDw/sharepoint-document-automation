@@ -126,11 +126,12 @@ def fetch(species: str | None = None) -> None:
             x = found[title]  # Commons returns pages in its own order: keep ours
             if not allowed(x["license"]):
                 raise SystemExit(f"{x['title']}: license {x['license']!r} not allowed")
-            path(sp, i).write_bytes(_open(x["url"], timeout=60))
-            time.sleep(1)
+            if not path(sp, i).exists() or meta.get(f"{sp}_{i}", {}).get("title") != title:
+                path(sp, i).write_bytes(_open(x["url"], timeout=60))
+                time.sleep(1)
+                print("ok", sp, i, x["title"], x["license"])
             meta[f"{sp}_{i}"] = x
-            print("ok", sp, i, x["title"], x["license"])
-    meta_file.write_text(json.dumps(meta, indent=1))
+            meta_file.write_text(json.dumps(meta, indent=1))   # after every photo: retries resume
 
 
 def credits(species: list[str]) -> list[str]:
