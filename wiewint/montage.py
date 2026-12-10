@@ -757,9 +757,10 @@ def beat(total_s, bpm=124):
 def description(v: Video) -> str:
     A, B = v.A, v.B
     tags = ["#whowins", "#animals", "#wildlife", "#animalfight", "#versus",
-            f"#{A['name'].lower()}", f"#{B['name'].lower()}", "#fyp"]
+            f"#{A['name'].lower()}", f"#{B['name'].lower()}", "#shorts", "#fyp"]
     cred = "\n".join(photos.credits([v.ka, v.kb]))
-    return (f"{A['name']} vs {B['name']}: who wins? 🤔 {v.result['reason']} Disagree? Tell us in the comments! 👇\n\n"
+    # never reveal the winner here: people should watch until the end
+    return (f"{A['name']} vs {B['name']}: who wins? 🤔 Watch until the end and tell us your pick in the comments! 👇\n\n"
             + " ".join(tags) + "\n\nPhotos (Wikimedia Commons; cropped, cut out and colour-graded):\n" + cred
             + "\nThis video is licensed CC BY-SA 4.0.\n")
 
