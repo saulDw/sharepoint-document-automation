@@ -37,7 +37,7 @@ Besides the old SharePoint app in the repo root, this branch holds the pipeline 
    (`environment.py`), 1080x1920, 30 fps; stats panel with growing bars; stylized fight; result.
    `animals3d.py` is a procedural fallback for animals without a model.
 4. Voice-over (free TTS) + Whisper word timing → animated captions.
-5. ffmpeg → mp4. One command: `python make_video.py lion tiger`.
+5. ffmpeg → mp4. One command: `python make_video.py lion tiger` (`make_video.py`).
 
 ## Video structure
 Hook in the first 2 s → animals side by side with stats → stylized fight → result with reason →
@@ -63,5 +63,17 @@ python3 matchup.py --group bull elephant      # 1 vs N: how many bulls vs 1 elep
 python3 assets.py                             # download all models (needs the Sketchfab token)
 python3 fight.py lion tiger --storyboard      # key frames for approval
 python3 fight.py lion tiger --fast            # quick preview clip (half res, 1 sample)
-python3 fight.py lion tiger                   # full-resolution clip
+python3 fight.py lion tiger                   # full-resolution clip (no voice)
+python3 make_video.py lion tiger --storyboard # 5 key frames with the final timing
+python3 make_video.py lion tiger --fast       # preview video with voice, captions, sound
+python3 make_video.py lion tiger              # final video + description (hashtags, credits)
+python3 make_video.py --group wolf grizzly    # 1 vs N video
 ```
+
+## Notes
+- Voice: Kokoro TTS (`voice.py`, Apache 2.0, model files from the kokoro-onnx GitHub release).
+  Whisper models are blocked here; caption timing comes from synthesizing each line separately.
+- Blender 5 ignores `keyframe_new_interpolation_type` in scripts: `fight.key()` sets the
+  interpolation on each key itself.
+- `models.remove_root_motion` strips forward drift from game animations; we place the animals.
+- Full quality (1080x1920, 4 samples) is slow on this CPU-only container; previews use `--fast`.
