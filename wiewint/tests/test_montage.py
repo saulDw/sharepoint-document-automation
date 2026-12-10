@@ -15,10 +15,10 @@ def test_script_uses_real_numbers_and_no_disclaimer():
     lion, tiger = db["lion"], db["tiger"]
     lines = montage.script(lion, tiger, matchup.duel(lion, tiger))
     text = " ".join(ln.text for ln in lines)
-    assert "190 versus 220 kilos. Point tiger!" in text
-    assert "about 4,400 each. It's a tie!" in text
+    assert "Weight: 190 versus 220. Tiger!" in text
+    assert "Bite force: about 4,400 each. Tie!" in text
     assert "model" not in text.lower()
-    assert lines[-1].text == "Disagree? Tell us in the comments!"
+    assert lines[-1].text == "Disagree? Comment below!"
 
 
 def test_loser_ends_at_zero_hp():

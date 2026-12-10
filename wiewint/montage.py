@@ -40,7 +40,7 @@ ROUNDS = [  # (field, title, unit for the screen, unit spoken)
     ("weapons", "WEAPONS", "/10", "out of ten"),
     ("armor", "ARMOR", "/10", "out of ten"),
 ]
-ORDINAL = ["one", "two", "three", "four", "five"]
+SPEED = 1.22          # faster, punchier voice than the default
 # which way the animal looks in each photo (0 portrait, 1 body, 2 action): +1 right, -1 left, 0 camera
 FACING = {"lion": (0, -1, -1), "tiger": (0, -1, -1)}
 
@@ -86,29 +86,37 @@ def spoken(a: dict, f: str) -> str:
 
 
 # ----------------------------------------------------------------------------- script
+def pair(a: dict, b: dict, f: str) -> str:
+    """'190 versus 220', 'about 80 versus 60' (one 'about' is enough), 'about 4,400 each'."""
+    unc = f in a["uncertain"] or f in b["uncertain"]
+    va, vb = voice.spoken_number(a[f]), voice.spoken_number(b[f])
+    pre = "about " if unc else ""
+    return f"{pre}{va} each" if round_winner(a, b, f) is None else f"{pre}{va} versus {vb}"
+
+
 def script(a: dict, b: dict, result: dict) -> list[voice.Line]:
+    """Short, fast lines: the whole video should land around 30 seconds."""
     L = voice.Line
-    lines = [L("hook", f"{a['name']} versus {b['name']}. Who really wins?")]
-    for i, (f, title, _, unit) in enumerate(ROUNDS):
+    lines = [L("hook", f"{a['name']} versus {b['name']}. Most people get this wrong!")]
+    for f, title, _, _ in ROUNDS:
         if a[f] is None or b[f] is None:
             continue
         w = round_winner(a, b, f)
-        head = f"Round {ORDINAL[i]}, {title.lower()}:"
-        if w is None:
-            lines.append(L(f"r:{f}", f"{head} {spoken(a, f)} each. It's a tie!"))
-        else:
-            win = a if w == "a" else b
-            lines.append(L(f"r:{f}", f"{head} {spoken(a, f)} versus {spoken(b, f)} {unit}. Point {win['name'].lower()}!"))
+        win = "Tie!" if w is None else (a if w == "a" else b)["name"] + "!"
+        lines.append(L(f"r:{f}", f"{title.capitalize()}: {pair(a, b, f)}. {win}"))
     sa, sb = score(a, b)
     if sa == sb:
-        lines.append(L("score", f"It's {sa} all. Only one way to settle this."))
+        lines.append(L("score", f"{SPOKEN_N.get(sa, sa)} all! Settle it!"))
     else:
         lead = a if sa > sb else b
-        lines.append(L("score", f"The {lead['name'].lower()} leads {max(sa, sb)} to {min(sa, sb)}. But stats don't fight."))
+        lines.append(L("score", f"{lead['name']} leads {max(sa, sb)} to {min(sa, sb)}. But can it fight?"))
     lines.append(L("fight", "Fight!"))
     lines.append(L("result", result["reason"].replace("K.O.", "K O")))
-    lines.append(L("cta", "Disagree? Tell us in the comments!"))
+    lines.append(L("cta", "Disagree? Comment below!"))
     return lines
+
+
+SPOKEN_N = {0: "Zero", 1: "One", 2: "Two", 3: "Three"}
 
 
 def score(a, b, upto=None):
@@ -149,15 +157,17 @@ def timeline(lines: list[voice.Line]):
         segs.append(Seg(kind, t, t + sec(dur_s), data))
         t += sec(dur_s)
 
-    add("hook", max(2.6, by["hook"].duration + 0.5), "hook", 0.15)
+    add("hook", max(2.0, by["hook"].duration + 0.3), "hook", 0.1)
     for i, (f, *_) in enumerate(ROUNDS):
         k = f"r:{f}"
         if k in by:
-            add("round", max(2.8, by[k].duration + 0.55), k, 0.1, field=f, index=i)
-    add("score", by["score"].duration + 0.35, "score", 0.05)
-    add("fight", 6.4, "fight", 0.0)
-    add("result", max(3.6, by["result"].duration + 1.4), "result", 0.55)
-    add("cta", by["cta"].duration + 1.8, "cta", 0.2)
+            d = by[k].duration
+            # the winner's name is the last word: reveal just before it is spoken
+            add("round", max(2.0, d + 0.25), k, 0.05, field=f, index=i, reveal=max(0.9, 0.05 + d - 0.5))
+    add("score", by["score"].duration + 0.15, "score", 0.05)
+    add("fight", 6.0, "fight", 0.0)
+    add("result", max(3.0, by["result"].duration + 0.8), "result", 0.45)
+    add("cta", by["cta"].duration + 1.3, "cta", 0.15)
     return segs, voice_at, t
 
 
@@ -376,6 +386,11 @@ class Video:
         s0 = self.segs[0]
         if 0 <= f - (s0.start + 10) < 9:
             amp = max(amp, 18 * (1 - (f - s0.start - 10) / 9))
+        for sg in self.segs:
+            if sg.kind == "round":
+                rf = sg.start + int(sg.data["reveal"] * FPS)
+                if 0 <= f - rf < 7:
+                    amp = max(amp, 14 * (1 - (f - rf) / 7))
         if amp == 0:
             return 0, 0
         r = np.random.default_rng(f)
@@ -441,18 +456,22 @@ class Video:
         vs = pop(t - 0.33, 0.25) * (1 + 0.04 * math.sin(t * 9))
         paste(canvas, starburst(150, RED, 12, 3), W / 2, hh, vs * 0.95, angle=t * 25)
         paste(canvas, text("VS", 130, WHITE, italic=True), W / 2, hh, vs)
-        if t > 1.0:
-            paste(canvas, text("WHO WINS?", 110, GOLD, italic=True), W / 2, 330, pop(t - 1.0), angle=4)
+        if t > 0.6:
+            paste(canvas, text("WHO WINS?", 120, GOLD, italic=True), W / 2, 330, pop(t - 0.6), angle=4)
+        if t > 1.2:
+            paste(canvas, text("COMMENT YOUR PICK!", 54, WHITE), W / 2, H - 330, pop(t - 1.2))
 
     def draw_round(self, canvas, s, f):
         t, fld, idx = s.t(f), s.data["field"], s.data["index"]
         title, unit = ROUNDS[idx][1], ROUNDS[idx][2]
         w = round_winner(self.A, self.B, fld)
-        reveal = (s.end - s.start) / FPS * 0.62          # when the round winner is shown
-        dim = 0.55 * ease_out((t - reveal) / 0.25)
+        reveal = s.data["reveal"]
+        dim = 0.55 * ease_out((t - reveal) / 0.2)
         ia, ib = [(1, 1), (2, 2), (1, 2), (2, 1), (1, 1)][idx]
-        self.split(canvas, f, ia, ib, 1.05, 1.16, s.p(f),
-                   dim_a=dim if w == "b" else 0, dim_b=dim if w == "a" else 0)
+        slide = (1 - ease_out(t / 0.22)) * W * 0.6         # whip-pan in: top from the right, bottom from the left
+        punch = 0.06 * math.exp(-max(0.0, t - reveal) * 7) if t > reveal else 0
+        self.split(canvas, f, ia, ib, 1.05 + punch, 1.16 + punch, s.p(f),
+                   dim_a=dim if w == "b" else 0, dim_b=dim if w == "a" else 0, off=(slide, -slide))
         hh = H // 2
         canvas.alpha_composite(gradient(hh, 0.0, 0.55), (0, 0))
         canvas.alpha_composite(gradient(hh, 0.55, 0.0), (0, hh))
@@ -465,7 +484,7 @@ class Video:
         mx = max(va, vb) or 1
         for side, v, yv in (("a", va, hh - 300), ("b", vb, hh + 330)):
             an = self.ani(side)
-            k = ease_out((t - 0.35 - (0 if side == "a" else 0.25)) / 0.6)
+            k = ease_out((t - 0.15 - (0 if side == "a" else 0.15)) / 0.45)
             col = GOLD if (w == side and t > reveal) else WHITE
             paste(canvas, text(an["name"].upper(), 60, WHITE), W / 2, yv - 120, pop(t - 0.2))
             if k > 0:
@@ -492,7 +511,7 @@ class Video:
     def draw_scoreboard(self, canvas, f):
         s = self.seg_at(f)
         upto = s.data.get("index", 9) + 1 if s.kind == "round" else None
-        reveal_done = s.kind != "round" or s.t(f) > (s.end - s.start) / FPS * 0.62
+        reveal_done = s.kind != "round" or s.t(f) > s.data["reveal"]
         sa, sb = score(self.A, self.B, upto if reveal_done else (upto - 1 if upto else None))
         y = 250
         canvas.alpha_composite(rounded(700, 96, 48, (0, 0, 0, 200), GOLD + (255,), 4), (W // 2 - 350, y - 48))
@@ -632,8 +651,8 @@ class Video:
         paste(canvas, text("DISAGREE?", 150, GOLD, italic=True), W / 2, 560, pop(t - 0.1))
         paste(canvas, text("TELL US IN THE", 84, WHITE), W / 2, 760, pop(t - 0.3))
         paste(canvas, text("COMMENTS ↓", 110, WHITE), W / 2, 880, pop(t - 0.4))
-        if t > 1.0:
-            paste(canvas, text("WHICH FIGHT NEXT?", 92, GOLD, italic=True), W / 2, 1220, pop(t - 1.0), angle=-3)
+        if t > 0.6:
+            paste(canvas, text("WHICH FIGHT NEXT?", 92, GOLD, italic=True), W / 2, 1220, pop(t - 0.6), angle=-3)
 
     # ---- captions (spoken words), not during the stat rounds: those show the numbers
     def caption_chunks(self):
@@ -666,7 +685,7 @@ class Video:
         for s in self.segs[1:]:
             ev.append((s.start / FPS - 0.25, voice.sfx_whoosh(0.4, seed=s.start), 0.35, "s"))
             if s.kind == "round":
-                reveal = s.start / FPS + (s.end - s.start) / FPS * 0.62
+                reveal = s.start / FPS + s.data["reveal"]
                 ev.append((reveal, voice.sfx_ding(), 0.45, "s"))
         for n, (hf, *_) in enumerate(self.hits):
             ev.append((hf / FPS - 0.35, voice.sfx_whoosh(0.35, seed=90 + n), 0.4, "s"))
@@ -684,7 +703,7 @@ class Video:
             if kind == "v":
                 vmask[i:j] = 1
         # music bed, ducked under the voice
-        bed = beat(total, bpm=124)[: len(out)]
+        bed = beat(total, bpm=132)[: len(out)]
         duck = np.convolve(vmask, np.ones(4000) / 4000, mode="same")
         out[: len(bed)] += bed * (0.32 - 0.18 * duck[: len(bed)])
         return np.tanh(out * 1.1) * 0.9
@@ -776,7 +795,7 @@ def main(argv=None):
     ka = next(k for k, a in db.items() if a is matchup.find(db, args.animal_a))
     kb = next(k for k, a in db.items() if a is matchup.find(db, args.animal_b))
     v0 = Video(ka, kb)
-    lines = v0.lines if args.no_voice else voice.synthesize(script(v0.A, v0.B, v0.result))
+    lines = v0.lines if args.no_voice else voice.synthesize(script(v0.A, v0.B, v0.result), speed=SPEED)
     v = Video(ka, kb, lines)
     OUT.mkdir(parents=True, exist_ok=True)
     name = f"{ka}_{kb}_photo"
