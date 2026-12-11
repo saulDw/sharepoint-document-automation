@@ -1,0 +1,88 @@
+# CLAUDE.md
+
+Besides the old SharePoint app in the repo root, this branch holds the pipeline for
+"Who wins?" TikTok animal videos, in `wiewint/`.
+
+## Language
+- Chat with the user in **Dutch**.
+- Everything **in the videos** (on-screen text, voice-over, captions) is **English**.
+- Code, comments, docs and commit messages: English.
+
+## Tools
+- Python 3.13, `pytest` for tests.
+- Blender as a Python module: `pip install bpy` (bpy 5.3.1). There is no `blender` binary;
+  scripts run headless with `python3 script.py`.
+  - Eevee needs OpenGL: in the container `apt-get install -y libegl1 libgl1-mesa-dri libegl-mesa0`
+    (software rendering via Mesa/llvmpipe: slow, but it works).
+  - The realistic scene (`fight.py`) at half resolution with 1 sample takes about 7 s per frame.
+    Far-away trees must not cast shadows (that doubles render time).
+  - Start long renders in the background with a generous timeout (≥ 1 hour).
+- ffmpeg 6.1 (`/usr/bin/ffmpeg`, `ffprobe`).
+- 3D models: free **CC BY** models from Sketchfab, fetched with `assets.py` (the user's API token is
+  injected by the network proxy for `api.sketchfab.com`; never store the key). Only CC BY:
+  NonCommercial models (most WildMesh demos) may not be used in monetized videos.
+  Every video description must include `assets.credits(...)`.
+- TTS: free (edge-tts or Piper). Word timing: Whisper (step 4).
+- No paid services until the videos earn money (`seedance.py` stays dormant, cost guard $2).
+
+## Formats
+1. **1 vs 1**: two animals, who wins a hypothetical fight?
+2. **1 vs N**: how many animals of species A does it take to beat one animal B?
+   The count steps up to the tipping point (binary search in `matchup.py`).
+
+## Pipeline
+1. `wiewint/animals.json`: animal stats with **sources per animal** and an `uncertain` list.
+2. `wiewint/matchup.py`: winner + tipping point, JSON output (`winner`, `number`, `reason`).
+3. `wiewint/fight.py`: realistic scene: real rigged models (`models.py`, `assets.py`) in a meadow
+   (`environment.py`), 1080x1920, 30 fps; stats panel with growing bars; stylized fight; result.
+   `animals3d.py` is a procedural fallback for animals without a model.
+4. Voice-over (free TTS) + Whisper word timing → animated captions.
+5. ffmpeg → mp4. One command: `python make_video.py lion tiger` (`make_video.py`).
+
+## Video structure
+Hook in the first 2 s → animals side by side with stats → stylized fight → result with reason →
+"Disagree? Tell us in the comments!" / "Which fight next?".
+
+## Rules
+- Stylized, **not bloody**: shakes, jumps, impact stars, K.O. No blood or wounds.
+- **No "according to our model" disclaimer.** We go with our own take; people who disagree
+  can say so in the comments.
+- Animations must be detailed and look good: real models, real animations, no blocky placeholders.
+- Numbers must be correct: every animal has `sources`; uncertain values are in `uncertain`
+  (shown with a "~"). `weapons`, `armor` and `teamwork` are model scores (0–10 / 0–1), not
+  measurements. Don't change a number without a source; add a new animal only with a source.
+- Work step by step: show stills/storyboard first, the user judges before a video is rendered.
+- Rendered output (`wiewint/out/`) and downloaded models (`wiewint/assets/`) are not committed.
+
+## Commands
+```bash
+cd wiewint
+python3 -m pytest -q                          # tests
+python3 matchup.py lion tiger                 # 1 vs 1
+python3 matchup.py --group bull elephant      # 1 vs N: how many bulls vs 1 elephant?
+python3 assets.py                             # download all models (needs the Sketchfab token)
+python3 fight.py lion tiger --storyboard      # key frames for approval
+python3 fight.py lion tiger --fast            # quick preview clip (half res, 1 sample)
+python3 fight.py lion tiger                   # full-resolution clip (no voice)
+python3 make_video.py lion tiger --storyboard # 5 key frames with the final timing
+python3 make_video.py lion tiger --fast       # preview video with voice, captions, sound
+python3 make_video.py lion tiger              # final video + description (hashtags, credits)
+python3 make_video.py --group wolf grizzly    # 1 vs N video
+```
+
+## Photo montage (preferred style)
+- `wiewint/montage.py`: real CC photos from Wikimedia Commons (`photos.py`, licence allowlist
+  CC0/PD/CC BY/CC BY-SA, credits in the description; videos are licensed CC BY-SA 4.0),
+  cut-outs with rembg, rounds + scoreboard, health-bar fight, winner screen. Renders in ~4 min.
+- `python3 photos.py search "male lion"` lists candidates; pick by hand in `photos.PHOTOS`
+  (0 portrait, 1 body, 2 action) and set `montage.FACING`; then `python3 photos.py fetch`.
+- `python3 montage.py lion tiger --storyboard` / `python3 montage.py lion tiger`.
+- Wikimedia rate-limits: use standard thumbnail widths (1920) and a descriptive User-Agent.
+
+## Notes
+- Voice: Kokoro TTS (`voice.py`, Apache 2.0, model files from the kokoro-onnx GitHub release).
+  Whisper models are blocked here; caption timing comes from synthesizing each line separately.
+- Blender 5 ignores `keyframe_new_interpolation_type` in scripts: `fight.key()` sets the
+  interpolation on each key itself.
+- `models.remove_root_motion` strips forward drift from game animations; we place the animals.
+- Full quality (1080x1920, 4 samples) is slow on this CPU-only container; previews use `--fast`.
