@@ -6,6 +6,7 @@ Every photo used in a video must be credited: see `credits()`.
     python3 photos.py search lion            # list candidates (title, size, license)
     python3 photos.py fetch                  # download every photo in PHOTOS
 """
+import os
 import json
 import re
 import sys
@@ -83,7 +84,7 @@ def info(titles: list[str]) -> list[dict]:
     out = []
     for i in range(0, len(titles), 40):
         d = _get({"action": "query", "titles": "|".join(titles[i:i + 40]), "prop": "imageinfo",
-                  "iiprop": "url|size|extmetadata", "iiurlwidth": 1920,
+                  "iiprop": "url|size|extmetadata", "iiurlwidth": int(os.environ.get("PHOTO_WIDTH", 1920)),
                   "iiextmetadatafilter": "LicenseShortName|Artist|LicenseUrl"})
         for p in d.get("query", {}).get("pages", {}).values():
             if "imageinfo" not in p:

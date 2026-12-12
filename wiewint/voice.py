@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 TTS_DIR = HERE / "assets" / "tts"
 RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
-VOICE = "am_michael"
+VOICE = "bm_george"          # British male: sounds the least synthetic of the Kokoro voices
 SPEED = 1.1
 SR = 24000
 
@@ -109,7 +109,7 @@ def synthesize(lines: list[Line], voice: str = VOICE, speed: float = SPEED) -> l
     model, voices = ensure_models()
     k = Kokoro(str(model), str(voices))
     for ln in lines:
-        audio, sr = k.create(ln.text, voice=voice, speed=speed, lang="en-us")
+        audio, sr = k.create(ln.text, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
         assert sr == SR
         ln.audio = np.asarray(audio, dtype=np.float32)
         ln.words = word_times(ln.text, ln.duration)

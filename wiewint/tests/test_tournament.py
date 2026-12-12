@@ -20,7 +20,7 @@ def test_tournament_script_has_ring_names_and_next_match():
     ms = bracket()
     v = montage.Video(ms[0].a, ms[0].b, match=ms[0], matches=ms)
     text = " ".join(ln.text for ln in v.lines)
-    assert "Red corner" in text and "Weight: Elephant!" in text and T.NICKNAMES[ms[0].a] in text
+    assert "Versus" in text and "Weight: Elephant!" in text and T.NICKNAMES[ms[0].b] in text
     assert "Next up:" in text and "goes through" in text
     final = montage.Video(ms[6].a, ms[6].b, match=ms[6], matches=ms)
     assert "champion" in " ".join(ln.text for ln in final.lines)

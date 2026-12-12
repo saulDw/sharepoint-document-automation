@@ -41,11 +41,11 @@ ROUNDS = [  # (field, title, unit for the screen, unit spoken)
     ("weapons", "WEAPONS", "/10", "out of ten"),
     ("armor", "ARMOR", "/10", "out of ten"),
 ]
-SPEED = 1.22          # faster, punchier voice than the default
+SPEED = 1.05          # natural pace: faster speeds sound synthetic
 # which way the animal looks in each photo (0 portrait, 1 body, 2 action): +1 right, -1 left, 0 camera
-ACTION = {"hippo": 1, "grizzly": 1}   # photo index of the cut-out in the fight and on the winner screen
+ACTION = {"hippo": 1, "grizzly": 1, "gorilla": 1}   # photo index of the cut-out in the fight and on the winner screen
 FACING = {"lion": (0, -1, -1), "tiger": (0, -1, -1), "elephant": (0, -1, 1), "bull": (0, 1, -1),
-          "hippo": (0, 1, 0), "rhino": (0, 1, 1), "grizzly": (0, -1, 1), "gorilla": (0, 0, 0),
+          "hippo": (0, 1, 0), "rhino": (0, 1, 1), "grizzly": (0, -1, 1), "gorilla": (0, 1, 1),
           "crocodile": (-1, -1, -1), "wolf": (0, 1, 1)}
 
 
@@ -136,26 +136,23 @@ def tournament_script(a, b, result, match, nxt, keys) -> list[voice.Line]:
     base = script(a, b, result)
     stage = "The final!" if match.stage == 2 else match.spoken_title.capitalize() + "!"
     lines = [L("hook", f"Animal World Cup! {stage}"),
-             L("intro", f"Red corner: {T.NICKNAMES[keys[0]]}! Blue corner: {T.NICKNAMES[keys[1]]}!")]
+             L("intro", f"{T.NICKNAMES[keys[0]][0].upper() + T.NICKNAMES[keys[0]][1:]}! Versus {T.NICKNAMES[keys[1]]}!")]
     for f, title, _, _ in ROUNDS:      # fast rounds: the numbers are on screen, only the winner is called
         if a[f] is None and b[f] is None:
             continue
         w = round_winner(a, b, f)
         lines.append(L(f"r:{f}", f"{title.capitalize()}: " + ("tie!" if w is None else (a if w == "a" else b)["name"] + "!")))
-    sa, sb = score(a, b)
-    lead = a if sa > sb else b
-    lines.append(L("score", f"{SPOKEN_N.get(sa, sa)} all!" if sa == sb else f"{lead['name']} leads {max(sa, sb)} to {min(sa, sb)}!"))
-    if match.arena:
+    if match.arena:                    # the scoreboard shows the score; the arena is the twist
         lines.append(L("arena", arena_line(a, b, match.arena)))
     lines += [ln for ln in base if ln.key == "fight"]
     win = (a if match.winner == keys[0] else b)["name"].lower()
     why = because(result)
     close = "Close call! " if result.get("close") else ""
     if match.stage == 2:
-        lines.append(L("result", f"{close}The {win} is the champion{', mainly because ' + why if why else ''}!"))
+        lines.append(L("result", f"{close}The {win} is the champion!{' ' + why[0].upper() + why[1:] + '!' if why else ''}"))
         lines.append(L("cta", "Who should fight in the next World Cup? Comment below!"))
     else:
-        lines.append(L("result", f"{close}The {win} goes through{', mainly because ' + why if why else ''}!"))
+        lines.append(L("result", f"{close}The {win} goes through!{' ' + why[0].upper() + why[1:] + '!' if why else ''}"))
         db = matchup.load_animals()
         where = f", {ARENA_SPOKEN[nxt.arena]}" if nxt.arena else ""
         lines.append(L("cta", f"Next up: {db[nxt.a]['name']} versus {db[nxt.b]['name']}{where}. Follow!"))
@@ -221,7 +218,7 @@ def timeline(lines: list[voice.Line]):
     add("hook", max(2.0, by["hook"].duration + 0.3), "hook", 0.1)
     if "intro" in by:
         ln = by["intro"]
-        blue = 0.05 + ln.duration * ln.text.index("Blue corner") / len(ln.text)
+        blue = 0.05 + ln.duration * ln.text.index("Versus") / len(ln.text)
         add("intro", ln.duration + 0.35, "intro", 0.05, blue=blue)
     for i, (f, *_) in enumerate(ROUNDS):
         k = f"r:{f}"
@@ -230,7 +227,8 @@ def timeline(lines: list[voice.Line]):
             # the winner's name is the last word: reveal just before it is spoken
             short = max(1.7, d + 0.35) if "intro" in by else max(2.0, d + 0.25)
             add("round", short, k, 0.05, field=f, index=i, reveal=max(0.75 if "intro" in by else 0.9, 0.05 + d - 0.5))
-    add("score", by["score"].duration + 0.15, "score", 0.05)
+    if "score" in by:
+        add("score", by["score"].duration + 0.15, "score", 0.05)
     if "arena" in by:
         add("arena", max(2.4, by["arena"].duration + 0.45), "arena", 0.15)
     add("fight", 6.0, "fight", 0.0)
