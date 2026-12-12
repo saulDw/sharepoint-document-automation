@@ -135,8 +135,13 @@ def tournament_script(a, b, result, match, nxt, keys) -> list[voice.Line]:
     base = script(a, b, result)
     stage = "The final!" if match.stage == 2 else match.spoken_title.capitalize() + "!"
     lines = [L("hook", f"Animal World Cup! {stage}"),
-             L("intro", f"In the red corner: {T.NICKNAMES[keys[0]]}! In the blue corner: {T.NICKNAMES[keys[1]]}!")]
-    lines += [ln for ln in base if ln.key.startswith("r:") or ln.key in ("score", "fight")]
+             L("intro", f"Red corner: {T.NICKNAMES[keys[0]]}! Blue corner: {T.NICKNAMES[keys[1]]}!")]
+    for f, title, _, _ in ROUNDS:      # fast rounds: the numbers are on screen, only the winner is called
+        if a[f] is None and b[f] is None:
+            continue
+        w = round_winner(a, b, f)
+        lines.append(L(f"r:{f}", f"{title.capitalize()}: " + ("tie!" if w is None else (a if w == "a" else b)["name"] + "!")))
+    lines += [ln for ln in base if ln.key in ("score", "fight")]
     win = (a if match.winner == keys[0] else b)["name"].lower()
     why = because(result)
     close = "Close call! " if result.get("close") else ""
@@ -146,7 +151,7 @@ def tournament_script(a, b, result, match, nxt, keys) -> list[voice.Line]:
     else:
         lines.append(L("result", f"{close}The {win} goes through{', mainly because ' + why if why else ''}!"))
         db = matchup.load_animals()
-        lines.append(L("cta", f"Next up: {db[nxt.a]['name']} versus {db[nxt.b]['name']}. Follow so you don't miss it!"))
+        lines.append(L("cta", f"Next up: {db[nxt.a]['name']} versus {db[nxt.b]['name']}. Follow!"))
     return lines
 
 
@@ -191,14 +196,15 @@ def timeline(lines: list[voice.Line]):
     add("hook", max(2.0, by["hook"].duration + 0.3), "hook", 0.1)
     if "intro" in by:
         ln = by["intro"]
-        blue = 0.05 + ln.duration * ln.text.index("In the blue") / len(ln.text)
+        blue = 0.05 + ln.duration * ln.text.index("Blue corner") / len(ln.text)
         add("intro", ln.duration + 0.35, "intro", 0.05, blue=blue)
     for i, (f, *_) in enumerate(ROUNDS):
         k = f"r:{f}"
         if k in by:
             d = by[k].duration
             # the winner's name is the last word: reveal just before it is spoken
-            add("round", max(2.0, d + 0.25), k, 0.05, field=f, index=i, reveal=max(0.9, 0.05 + d - 0.5))
+            short = max(1.7, d + 0.35) if "intro" in by else max(2.0, d + 0.25)
+            add("round", short, k, 0.05, field=f, index=i, reveal=max(0.75 if "intro" in by else 0.9, 0.05 + d - 0.5))
     add("score", by["score"].duration + 0.15, "score", 0.05)
     add("fight", 6.0, "fight", 0.0)
     add("result", max(3.0, by["result"].duration + 0.8), "result", 0.45)
