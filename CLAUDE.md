@@ -79,6 +79,14 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - `python3 montage.py lion tiger --storyboard` / `python3 montage.py lion tiger`.
 - Wikimedia rate-limits: use standard thumbnail widths (1920) and a descriptive User-Agent.
 
+## Animal World Cup (tournament series)
+- `wiewint/tournament.py`: 8 animals (7 core + first reserve with all 3 photos), seeded by power,
+  quarter-finals → semi-finals → final (7 videos). Ring names in `NICKNAMES`.
+- Each match video (~31 s): tournament hook, red/blue corner intro, fast rounds (only the winner is
+  spoken, numbers on screen), bell + fight, "GOES THROUGH!"/"CHAMPION!", bracket end screen with the
+  next match. Descriptions say "Match n of 7".
+- `python3 tournament.py --storyboard 2` / `--render all` → `out/videos/awc_NN_a_b.mp4` + `.txt`.
+
 ## Notes
 - Voice: Kokoro TTS (`voice.py`, Apache 2.0, model files from the kokoro-onnx GitHub release).
   Whisper models are blocked here; caption timing comes from synthesizing each line separately.
