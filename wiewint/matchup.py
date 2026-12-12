@@ -14,6 +14,8 @@ The model (our own take, not science):
     group = power x N^teamwork x scale_penalty
     scale_penalty: a much smaller animal can barely hurt a giant; below 5% of the
     opponent's weight the effective power per animal drops.
+    arena (optional, MODEL SCORES): x1.25 on home turf (habitat); at the river semi-aquatic
+    animals get x1.5 and land animals x0.8; semi-aquatic animals on land x0.85.
 """
 from __future__ import annotations
 
@@ -27,13 +29,16 @@ DATA = Path(__file__).with_name("animals.json")
 MAX_N = 1000          # search limit for the tipping point
 CLOSE = 1.10          # power ratio below which we call it "close"
 
-FACTORS = ("weight", "weapons", "armor", "speed", "bite")
+FACTORS = ("weight", "weapons", "armor", "speed", "bite", "arena")
+ARENAS = ("savanna", "river", "jungle", "forest")
+HOME, WATER, DRY_FEET, ON_LAND = 1.25, 1.5, 0.8, 0.85     # model scores, see the docstring
 REASON_TEXT = {
     "weight": "it's heavier",
     "weapons": "it has deadlier weapons",
     "armor": "its thick hide protects it",
     "speed": "it's faster",
     "bite": "it bites harder",
+    "arena": "the {arena} is its home turf",
 }
 
 
@@ -56,18 +61,28 @@ def find(animals: dict, key: str) -> dict:
     raise UnknownAnimal(f"Unknown animal: {key!r}. Choose from: {', '.join(sorted(animals))}")
 
 
-def factors(d: dict) -> dict:
+def arena_factor(d: dict, arena: str | None) -> float:
+    if not arena:
+        return 1.0
+    aquatic = d.get("aquatic", False)
+    if arena == "river":
+        return WATER if aquatic else DRY_FEET
+    return (HOME if d.get("habitat") == arena else 1.0) * (ON_LAND if aquatic else 1.0)
+
+
+def factors(d: dict, arena: str | None = None) -> dict:
     return {
         "weight": d["weight_kg"] ** (2 / 3),
         "weapons": 1 + 0.08 * d["weapons"],
         "armor": 1 + 0.05 * d["armor"],
         "speed": 1 + d["speed_kmh"] / 200,
         "bite": 1 + (d["bite_N"] or 0) / 20000,
+        "arena": arena_factor(d, arena),
     }
 
 
-def power(d: dict) -> float:
-    return math.prod(factors(d).values())
+def power(d: dict, arena: str | None = None) -> float:
+    return math.prod(factors(d, arena).values())
 
 
 def scale_penalty(attacker: dict, defender: dict) -> float:
@@ -79,31 +94,37 @@ def group_power(d: dict, n: int, opponent: dict) -> float:
     return power(d) * n ** d["teamwork"] * scale_penalty(d, opponent)
 
 
-def main_reason(winner: dict, loser: dict) -> str:
-    fw, fl = factors(winner), factors(loser)
+def main_reason(winner: dict, loser: dict, arena: str | None = None) -> str:
+    fw, fl = factors(winner, arena), factors(loser, arena)
     return max(FACTORS, key=lambda k: math.log(fw[k] / fl[k]))
 
 
-def duel(a: dict, b: dict) -> dict:
-    """1 vs 1."""
-    pa, pb = power(a), power(b)
+def reason_text(factor: str, arena: str | None) -> str:
+    if factor == "arena" and arena == "river":
+        return "it's at home in the water"
+    return REASON_TEXT[factor].format(arena=arena)
+
+
+def duel(a: dict, b: dict, arena: str | None = None) -> dict:
+    """1 vs 1, optionally in an arena (savanna, river, jungle, forest)."""
+    pa, pb = power(a, arena), power(b, arena)
     if math.isclose(pa, pb, rel_tol=1e-9):
         return {
             "mode": "1v1", "winner": None, "loser": None, "number": 1.0,
             "reason": f"It's a draw: the {a['name'].lower()} and the {b['name'].lower()} are equally strong.",
             "power": {a["name"]: round(pa, 1), b["name"]: round(pb, 1)},
-            "close": True,
+            "close": True, "arena": arena,
         }
     w, l = (a, b) if pa > pb else (b, a)
     margin = max(pa, pb) / min(pa, pb)
-    factor = main_reason(w, l)
+    factor = main_reason(w, l, arena)
     close = margin < CLOSE
-    reason = f"{'Close call! ' if close else ''}The {w['name'].lower()} wins, mainly because {REASON_TEXT[factor]}."
+    reason = f"{'Close call! ' if close else ''}The {w['name'].lower()} wins, mainly because {reason_text(factor, arena)}."
     return {
         "mode": "1v1",
         "winner": w["name"], "loser": l["name"],
         "number": round(margin, 2),          # power ratio winner/loser
-        "reason": reason, "factor": factor, "close": close,
+        "reason": reason, "factor": factor, "close": close, "arena": arena,
         "power": {a["name"]: round(pa, 1), b["name"]: round(pb, 1)},
     }
 

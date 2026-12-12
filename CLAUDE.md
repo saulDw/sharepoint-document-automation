@@ -85,6 +85,12 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - Each match video (~31 s): tournament hook, red/blue corner intro, fast rounds (only the winner is
   spoken, numbers on screen), bell + fight, "GOES THROUGH!"/"CHAMPION!", bracket end screen with the
   next match. Descriptions say "Match n of 7".
+- Arenas (`tournament.ARENA`, per match): savanna, river, jungle, forest. `matchup.duel(a, b, arena)`
+  applies home-turf model scores (x1.25 home; river: semi-aquatic x1.5, land animals x0.8; semi-aquatic
+  on land x0.85). `habitat`/`aquatic` in `animals.json` are sourced; the multipliers are model scores.
+- Subtle monster-battle-game vibe (original, no franchise names/art/phrases): habitat "type" badges,
+  arena reveal screen, encounter flash, retro battle text box ("TIGER USES POUNCE!", `tournament.MOVES`),
+  green/yellow/red HP bars.
 - `python3 tournament.py --storyboard 2` / `--render all` → `out/videos/awc_NN_a_b.mp4` + `.txt`.
 
 ## Notes

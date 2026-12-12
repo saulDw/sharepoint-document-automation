@@ -6,7 +6,9 @@
     "weapons": "MODEL SCORE 0-10 (claws, teeth, horns, tusks). Assumption, not a measurement.",
     "armor": "MODEL SCORE 0-10 (skin thickness, osteoderms, fur/fat). Assumption, not a measurement.",
     "teamwork": "MODEL SCORE 0-1: exponent k in group power = power x N^k. 1 = perfect teamwork; lower = a group is less than N times as strong.",
-    "uncertain": "fields whose value varies a lot or is poorly supported"
+    "uncertain": "fields whose value varies a lot or is poorly supported",
+    "habitat": "home arena: savanna, river, jungle or forest (main habitat, see sources)",
+    "aquatic": "true for semi-aquatic animals (strong in water, a bit slower on land)"
   },
   "animals": {
     "lion": {
@@ -27,8 +29,11 @@
         "Wikipedia 'Lion': males 150-250 kg",
         "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, table 2: BFQ 112 (relative, not an absolute force)",
         "bite_N: popular estimate (~1000 lbf), no direct measurement",
-        "Speed 80 km/h: widely quoted, short sprints only, poorly measured"
-      ]
+        "Speed 80 km/h: widely quoted, short sprints only, poorly measured",
+        "Habitat: Wikipedia 'Lion': mainly grassland and savanna"
+      ],
+      "habitat": "savanna",
+      "aquatic": false
     },
     "tiger": {
       "name": "Tiger",
@@ -48,8 +53,11 @@
         "Wikipedia 'Bengal tiger': males approx. 175-260 kg",
         "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, table 2: BFQ 127",
         "bite_N: popular estimate (~1000 lbf), no direct measurement",
-        "Speed: reported 49-65 km/h, poorly supported"
-      ]
+        "Speed: reported 49-65 km/h, poorly supported",
+        "Habitat: Wikipedia 'Tiger': tropical and subtropical forests"
+      ],
+      "habitat": "jungle",
+      "aquatic": false
     },
     "elephant": {
       "name": "Elephant",
@@ -64,8 +72,11 @@
       "uncertain": [],
       "sources": [
         "Wikipedia 'African bush elephant': bulls average approx. 6000 kg",
-        "Hutchinson, Famini, Lair & Kram 2003, Nature 422:493-494: max. approx. 6.8 m/s (~24.5 km/h, Asian elephants)"
-      ]
+        "Hutchinson, Famini, Lair & Kram 2003, Nature 422:493-494: max. approx. 6.8 m/s (~24.5 km/h, Asian elephants)",
+        "Habitat: Wikipedia 'African bush elephant': savannas and grasslands"
+      ],
+      "habitat": "savanna",
+      "aquatic": false
     },
     "bull": {
       "name": "Bull",
@@ -83,8 +94,11 @@
       ],
       "sources": [
         "Wikipedia 'Bull': weight depends strongly on breed (approx. 500-1300 kg); 900 kg is a middle value",
-        "Cattle speed approx. 40 km/h: scattered reports, no study"
-      ]
+        "Cattle speed approx. 40 km/h: scattered reports, no study",
+        "Habitat: Wikipedia 'Cattle': grazing animal of open pasture"
+      ],
+      "habitat": "savanna",
+      "aquatic": false
     },
     "hippo": {
       "name": "Hippo",
@@ -101,8 +115,11 @@
       ],
       "sources": [
         "Wikipedia 'Hippopotamus': males average approx. 1500 kg; up to approx. 30 km/h over short distances",
-        "Bite force: one TV measurement (Brady Barr, 'approx. 1800 psi' -> as force ~8100 N), not peer-reviewed"
-      ]
+        "Bite force: one TV measurement (Brady Barr, 'approx. 1800 psi' -> as force ~8100 N), not peer-reviewed",
+        "Habitat: Wikipedia 'Hippopotamus': semi-aquatic, spends the day in rivers and lakes"
+      ],
+      "habitat": "river",
+      "aquatic": true
     },
     "rhino": {
       "name": "Rhino",
@@ -119,8 +136,11 @@
       ],
       "sources": [
         "Wikipedia 'White rhinoceros': males approx. 2300 kg",
-        "Speed: reported 40-50 km/h, poorly measured"
-      ]
+        "Speed: reported 40-50 km/h, poorly measured",
+        "Habitat: Wikipedia 'White rhinoceros': grassland and savanna"
+      ],
+      "habitat": "savanna",
+      "aquatic": false
     },
     "grizzly": {
       "name": "Grizzly",
@@ -138,8 +158,11 @@
       "sources": [
         "Wikipedia 'Grizzly bear': males approx. 180-360 kg; up to approx. 56 km/h",
         "Wroe, McHenry & Thomason 2005, Proc. R. Soc. B 272:619-625, table 2: BFQ 78 (brown bear)",
-        "bite_N: estimate, no direct measurement"
-      ]
+        "bite_N: estimate, no direct measurement",
+        "Habitat: Wikipedia 'Grizzly bear': forests and mountain meadows"
+      ],
+      "habitat": "forest",
+      "aquatic": false
     },
     "gorilla": {
       "name": "Gorilla",
@@ -157,8 +180,11 @@
       ],
       "sources": [
         "Wikipedia 'Western lowland gorilla': silverbacks approx. 140-200 kg",
-        "Bite force and speed: not scientifically measured; estimates"
-      ]
+        "Bite force and speed: not scientifically measured; estimates",
+        "Habitat: Wikipedia 'Western gorilla': tropical rainforest"
+      ],
+      "habitat": "jungle",
+      "aquatic": false
     },
     "crocodile": {
       "name": "Crocodile",
@@ -177,8 +203,11 @@
       "sources": [
         "Erickson et al. 2012, PLoS ONE 7(3):e31781 (doi:10.1371/journal.pone.0031781): saltwater crocodile ~5 m, measured 3700 lbf ≈ 16,400 N",
         "Wikipedia 'Saltwater crocodile': males usually 400-1000 kg",
-        "Speed on land: short sprints, reports vary; the model assumes a fight on land"
-      ]
+        "Speed on land: short sprints, reports vary; the model assumes a fight on land",
+        "Habitat: Wikipedia 'Nile crocodile': semi-aquatic, rivers, lakes and marshes"
+      ],
+      "habitat": "river",
+      "aquatic": true
     },
     "wolf": {
       "name": "Wolf",
@@ -195,8 +224,11 @@
       ],
       "sources": [
         "Wikipedia 'Wolf': males average approx. 40 kg; 56-64 km/h",
-        "bite_N: estimate; the often quoted '1500 psi' is unsupported"
-      ]
+        "bite_N: estimate; the often quoted '1500 psi' is unsupported",
+        "Habitat: Wikipedia 'Wolf': forests, tundra and mountains"
+      ],
+      "habitat": "forest",
+      "aquatic": false
     }
   }
 }

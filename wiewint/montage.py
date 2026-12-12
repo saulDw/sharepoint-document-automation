@@ -32,6 +32,7 @@ FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 FONT_IT = "/usr/share/fonts/opentype/inter/InterDisplay-BlackItalic.otf"
 OUT = HERE / "out" / "videos"
 GOLD, RED, WHITE, BLACK = (255, 200, 40), (235, 45, 45), (255, 255, 255), (0, 0, 0)
+ARENA_COL = {"savanna": (238, 150, 40), "river": (40, 135, 235), "jungle": (55, 175, 70), "forest": (35, 125, 95)}
 
 ROUNDS = [  # (field, title, unit for the screen, unit spoken)
     ("weight_kg", "WEIGHT", "kg", "kilos"),
@@ -141,7 +142,12 @@ def tournament_script(a, b, result, match, nxt, keys) -> list[voice.Line]:
             continue
         w = round_winner(a, b, f)
         lines.append(L(f"r:{f}", f"{title.capitalize()}: " + ("tie!" if w is None else (a if w == "a" else b)["name"] + "!")))
-    lines += [ln for ln in base if ln.key in ("score", "fight")]
+    sa, sb = score(a, b)
+    lead = a if sa > sb else b
+    lines.append(L("score", f"{SPOKEN_N.get(sa, sa)} all!" if sa == sb else f"{lead['name']} leads {max(sa, sb)} to {min(sa, sb)}!"))
+    if match.arena:
+        lines.append(L("arena", arena_line(a, b, match.arena)))
+    lines += [ln for ln in base if ln.key == "fight"]
     win = (a if match.winner == keys[0] else b)["name"].lower()
     why = because(result)
     close = "Close call! " if result.get("close") else ""
@@ -151,8 +157,27 @@ def tournament_script(a, b, result, match, nxt, keys) -> list[voice.Line]:
     else:
         lines.append(L("result", f"{close}The {win} goes through{', mainly because ' + why if why else ''}!"))
         db = matchup.load_animals()
-        lines.append(L("cta", f"Next up: {db[nxt.a]['name']} versus {db[nxt.b]['name']}. Follow!"))
+        where = f", {ARENA_SPOKEN[nxt.arena]}" if nxt.arena else ""
+        lines.append(L("cta", f"Next up: {db[nxt.a]['name']} versus {db[nxt.b]['name']}{where}. Follow!"))
     return lines
+
+
+ARENA_SPOKEN = {"savanna": "on the savanna", "river": "at the river", "jungle": "in the jungle", "forest": "in the forest"}
+
+
+def home(d: dict, arena: str) -> bool:
+    return matchup.arena_factor(d, arena) > 1
+
+
+def arena_line(a: dict, b: dict, arena: str) -> str:
+    where = ARENA_SPOKEN[arena]
+    ha, hb = home(a, arena), home(b, arena)
+    if ha and hb:
+        return f"And this fight is {where}. Home turf for both!"
+    if ha or hb:
+        h = (a if ha else b)["name"].lower()
+        return f"But this fight is {where}. Home turf for the {h}!"
+    return f"This fight is {where}. Neutral ground!"
 
 
 def score(a, b, upto=None):
@@ -206,6 +231,8 @@ def timeline(lines: list[voice.Line]):
             short = max(1.7, d + 0.35) if "intro" in by else max(2.0, d + 0.25)
             add("round", short, k, 0.05, field=f, index=i, reveal=max(0.75 if "intro" in by else 0.9, 0.05 + d - 0.5))
     add("score", by["score"].duration + 0.15, "score", 0.05)
+    if "arena" in by:
+        add("arena", max(2.4, by["arena"].duration + 0.45), "arena", 0.15)
     add("fight", 6.0, "fight", 0.0)
     add("result", max(3.0, by["result"].duration + 0.8), "result", 0.45)
     add("cta", by["cta"].duration + 1.3, "cta", 0.15)
@@ -378,6 +405,15 @@ def avatar(species: str | None, r: int, grey=False, ring=WHITE) -> Image.Image:
     return im
 
 
+def badge(arena: str, size: int = 44, label: str | None = None) -> Image.Image:
+    """Pill in the arena colour: a habitat 'type' tag."""
+    t = text(label or arena.upper(), size, WHITE, shadow=False)
+    w, h = t.width + int(size * 1.4), int(size * 1.55)
+    im = rounded(w, h, h // 2, ARENA_COL[arena] + (255,), WHITE + (255,), 4)
+    im.alpha_composite(t, ((w - t.width) // 2, (h - t.height) // 2))
+    return im
+
+
 def rounded(w, h, r, fill, outline=None, width=0) -> Image.Image:
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     ImageDraw.Draw(im).rounded_rectangle((0, 0, w - 1, h - 1), r, fill=fill, outline=outline, width=width)
@@ -390,8 +426,9 @@ class Video:
         db = matchup.load_animals()
         self.ka, self.kb = ka, kb
         self.A, self.B = matchup.find(db, ka), matchup.find(db, kb)
-        self.result = matchup.duel(self.A, self.B)
         self.match, self.matches = match, matches
+        self.arena = getattr(match, "arena", None)
+        self.result = matchup.duel(self.A, self.B, self.arena)
         self.next = None
         if match is not None:
             import tournament as T
@@ -501,6 +538,9 @@ class Video:
 
     def flash_at(self, f):
         a = 0.0
+        fs = next(x for x in self.segs if x.kind == "fight")
+        if self.match is not None and 0 <= f - fs.start < 10:
+            return 0.85 if (f - fs.start) in (0, 1, 4, 5) else 0.0     # two quick white blinks
         for s in self.segs[1:]:
             if s.kind in ("round", "fight", "result") and 0 <= f - s.start < 5:
                 a = max(a, 0.55 * (1 - (f - s.start) / 5))
@@ -542,6 +582,8 @@ class Video:
         if self.match is not None:
             paste(canvas, text("ANIMAL WORLD CUP", 92, GOLD, italic=True), W / 2, 270, pop(t - 0.05))
             paste(canvas, text(self.match.title, 70, WHITE, italic=True), W / 2, 385, pop(t - 0.25))
+            if self.arena:
+                paste(canvas, badge(self.arena, 40, self.arena.upper() + " ARENA"), W / 2, 480, pop(t - 0.4))
         elif t > 0.6:
             paste(canvas, text("WHO WINS?", 120, GOLD, italic=True), W / 2, 330, pop(t - 0.6), angle=4)
         if t > 1.2:
@@ -558,12 +600,15 @@ class Video:
             canvas.alpha_composite(tint, (0, y0))
         canvas.alpha_composite(gradient(hh, 0.0, 0.5), (0, 0))
         canvas.alpha_composite(gradient(hh, 0.5, 0.0), (0, hh))
-        for side, y, t0, lab in (("a", hh - 330, 0.0, "RED CORNER"), ("b", hh + 260, blue, "BLUE CORNER")):
+        for side, y, t0, lab in (("a", hh - 390, 0.0, "RED CORNER"), ("b", hh + 260, blue, "BLUE CORNER")):
             sp = self.sp(side)
             nick = T.NICKNAMES[sp].upper()
             paste(canvas, text(lab, 54, (255, 90, 90) if side == "a" else (120, 170, 255), italic=True), W / 2, y - 90, pop(t - t0))
             paste(canvas, text_fit(self.ani(side)["name"].upper(), 140, 900, WHITE, italic=True), W / 2, y + 30, pop(t - t0 - 0.12))
             paste(canvas, text_fit(nick, 64, 940, GOLD, italic=True), W / 2, y + 150, pop(t - t0 - 0.3))
+            hab = self.ani(side).get("habitat")
+            if hab:
+                paste(canvas, badge(hab, 40), W / 2, y + 245, pop(t - t0 - 0.45))
 
     def draw_bracket(self, canvas, s, f):
         """The tournament bracket after this match, with the next match highlighted."""
@@ -614,6 +659,8 @@ class Video:
             paste(canvas, text("NEXT:", 64, WHITE), W / 2, 1530, pop(t - 0.6))
             paste(canvas, text_fit(f"{db[nxt.a]['name'].upper()} VS {db[nxt.b]['name'].upper()}", 96, 960, GOLD, italic=True),
                   W / 2, 1625, pop(t - 0.7))
+            if nxt.arena:
+                paste(canvas, badge(nxt.arena, 40, nxt.arena.upper() + " ARENA"), W / 2, 1735, pop(t - 0.85))
         else:
             paste(canvas, text("CHAMPION!", 110, GOLD, italic=True), W / 2, 1560, pop(t - 0.6), angle=-3)
 
@@ -665,6 +712,31 @@ class Video:
         canvas.alpha_composite(gradient(H, 0.35, 0.35))
         sa, sb = score(self.A, self.B)
         paste(canvas, text(f"{sa} : {sb}", 260, GOLD, italic=True), W / 2, H / 2, pop(t, 0.3))
+
+    def draw_arena(self, canvas, s, f):
+        """The arena reveal: whose home turf is it?"""
+        t, ar = s.t(f), self.arena
+        homes = [sd for sd in "ab" if home(self.ani(sd), ar)]
+        bg_side = homes[0] if homes else self.winner
+        im, (fx, fy), _ = self.img(bg_side, 1)
+        bg = cover(im, W, H, lerp(1.05, 1.12, s.p(f)), fx, fy).filter(ImageFilter.GaussianBlur(6)).convert("RGBA")
+        canvas.alpha_composite(bg)
+        canvas.alpha_composite(Image.new("RGBA", (W, H), ARENA_COL[ar] + (70,)))
+        canvas.alpha_composite(gradient(H, 0.3, 0.3))
+        paste(canvas, text("ARENA", 80, GOLD, italic=True), W / 2, 400, pop(t))
+        paste(canvas, text_fit(ar.upper(), 240, 980, WHITE, italic=True), W / 2, 590, pop(t - 0.1, 0.3), angle=-3)
+        paste(canvas, badge(ar, 50, ar.upper() + " ARENA"), W / 2, 780, pop(t - 0.2))
+        for sd, x in (("a", W / 2 - 250), ("b", W / 2 + 250)):
+            an = self.ani(sd)
+            out = matchup.arena_factor(an, ar) < 1
+            paste(canvas, avatar(self.sp(sd), 205, grey=False, ring=GOLD if sd in homes else WHITE), x, 1130,
+                  pop(t - 0.35) * (1 + (0.05 * math.sin(t * 8) if sd in homes else 0)))
+            paste(canvas, text_fit(an["name"].upper(), 80, 460, WHITE), x, 1400, pop(t - 0.45))
+            paste(canvas, badge(an["habitat"], 42), x, 1500, pop(t - 0.5))
+            if sd in homes and t > 0.8:
+                paste(canvas, text_fit("HOME TURF!", 88, 470, GOLD, italic=True), x, 1640, pop(t - 0.8), angle=-6)
+            elif out and t > 0.8:
+                paste(canvas, text_fit("OUT OF ITS ELEMENT", 56, 470, (200, 200, 210), italic=True), x, 1640, pop(t - 0.8))
 
     def draw_scoreboard(self, canvas, f):
         s = self.seg_at(f)
@@ -751,6 +823,28 @@ class Video:
                 paste(canvas, starburst(26, GOLD, 5, k2), dx + 110 * math.cos(a2) - side_x * 60,
                       gy + dy - 170 + 30 * math.sin(a2), 1)
         self.draw_health(canvas, f)
+        if self.match is not None and -0.45 <= dt < 1.0:
+            import tournament as T
+            moves = T.MOVES.get(self.sp(att), ("Tackle", "Slam"))
+            n_att = sum(1 for x in self.hits[:cur] if x[1] == att)
+            msg = f"{self.ani(att)['name'].upper()} USES {moves[n_att % 2].upper()}!"
+            if dt >= 0.15:
+                msg = "CRITICAL HIT!" if ko else ("HOME TURF BONUS!" if self.arena and home(self.ani(att), self.arena) and n_att == 0 else msg)
+            self.battle_box(canvas, msg)
+
+    def battle_box(self, canvas, msg):
+        """Retro RPG dialogue box at the bottom of the screen."""
+        y0 = H - 400
+        canvas.alpha_composite(rounded(960, 170, 22, (250, 250, 245, 245), (40, 40, 52, 255), 10), (W // 2 - 480, y0))
+        size = 60
+        fnt = ImageFont.truetype(FONT, size)
+        while fnt.getlength(msg) > 840 and size > 30:
+            size -= 2
+            fnt = ImageFont.truetype(FONT, size)
+        d = ImageDraw.Draw(canvas)
+        d.text((W // 2 - 425, y0 + 85), msg, font=fnt, fill=(30, 30, 40, 255), anchor="lm")
+        # the little "more text" arrow
+        d.polygon([(W // 2 + 420, y0 + 120), (W // 2 + 450, y0 + 120), (W // 2 + 435, y0 + 140)], fill=(30, 30, 40, 255))
 
     def draw_health(self, canvas, f):
         y = 250
@@ -758,7 +852,8 @@ class Video:
             wbar = W // 2 - 90
             hp, ghost = self.hp(side, f), self.hp_ghost(side, f)
             canvas.alpha_composite(rounded(wbar + 12, 58, 14, (0, 0, 0, 220), WHITE + (255,), 3), (x0 - 6, y - 29))
-            for v, col in ((ghost, (255, 255, 255)), (hp, (60, 210, 90) if hp > 35 else RED)):
+            hpcol = (60, 210, 90) if hp > 50 else (245, 200, 40) if hp > 20 else RED
+            for v, col in ((ghost, (255, 255, 255)), (hp, hpcol)):
                 bw = int(wbar * v / 100)
                 if bw > 4:
                     bx = x0 if align == "l" else x0 + wbar - bw
@@ -821,7 +916,7 @@ class Video:
     def caption_chunks(self):
         out = []
         for ln in self.lines:
-            if ln.key not in self.voice_at or ln.key.startswith("r:") or ln.key in ("fight", "result", "cta", "hook", "intro"):
+            if ln.key not in self.voice_at or ln.key.startswith("r:") or ln.key in ("fight", "result", "cta", "hook", "intro", "arena"):
                 continue
             t0 = self.voice_at[ln.key] / FPS
             for txt, a, b in voice.chunks(ln.words, 3):
@@ -922,7 +1017,8 @@ def description(v: Video) -> str:
                 f"#{A['name'].lower()}", f"#{B['name'].lower()}", "#shorts", "#fyp"]
         cred = "\n".join(photos.credits([v.ka, v.kb]))
         return (f"🏆 Animal World Cup – {m.title.title()}: {A['name']} vs {B['name']}! "
-                f"Who wins? Watch until the end and drop your pick in the comments 👇 "
+                + (f"Arena: {m.arena.title()} – home turf matters! " if getattr(m, "arena", None) else "")
+                + f"Who wins? Watch until the end and drop your pick in the comments 👇 "
                 f"Match {m.number} of 7 – follow so you don't miss the next fight!\n\n"
                 + " ".join(tags) + "\n\nPhotos (Wikimedia Commons; cropped, cut out and colour-graded):\n" + cred
                 + "\nThis video is licensed CC BY-SA 4.0.\n")
@@ -940,9 +1036,9 @@ def storyboard(v: Video, path: Path):
     for s in v.segs:
         if s.kind == "round" and s.data["index"] not in (0, 2):
             continue
-        frac = {"hook": 0.75, "intro": 0.9, "round": 0.85, "score": 0.6, "result": 0.8, "cta": 0.85}.get(s.kind)
+        frac = {"hook": 0.75, "intro": 0.9, "round": 0.85, "score": 0.6, "arena": 0.85, "result": 0.8, "cta": 0.85}.get(s.kind)
         if s.kind == "fight":
-            picks += [v.hits[0][0] + 3, v.hits[-1][0] + 40]
+            picks += [v.hits[0][0] - 4, v.hits[-1][0] + 12, v.hits[-1][0] + 40]
         else:
             picks.append(int(s.start + frac * (s.end - s.start)))
     thumbs = [v.frame(f).resize((W // 3, H // 3), Image.LANCZOS) for f in picks]

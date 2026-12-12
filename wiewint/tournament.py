@@ -37,6 +37,16 @@ NICKNAMES = {
     "rhino": "the Armored Truck",
     "bull": "the Raging Horns",
 }
+# arena per match number (announced on the bracket): home turf can flip a fight
+ARENA = {1: "forest", 2: "jungle", 3: "jungle", 4: "savanna", 5: "forest", 6: "river", 7: "river"}
+# two signature moves per animal for the battle text box (flavour text)
+MOVES = {
+    "lion": ("Mane Charge", "Paw Smash"), "tiger": ("Pounce", "Stripe Slash"),
+    "elephant": ("Tusk Quake", "Trunk Slam"), "hippo": ("Jaw Crush", "River Rampage"),
+    "grizzly": ("Claw Swipe", "Bear Slam"), "crocodile": ("Ambush Bite", "Death Roll"),
+    "wolf": ("Fang Rush", "Hunt Dash"), "gorilla": ("Chest Pound", "Silverback Smash"),
+    "rhino": ("Horn Ram", "Armor Charge"), "bull": ("Horn Charge", "Stampede"),
+}
 ROUND_NAMES = {0: "QUARTER-FINAL", 1: "SEMI-FINAL", 2: "FINAL"}
 SPOKEN_ROUND = {0: "quarter-final", 1: "semi-final", 2: "final"}
 
@@ -50,6 +60,7 @@ class Match:
     b: str               # blue corner
     winner: str
     result: dict
+    arena: str | None = None
 
     @property
     def title(self) -> str:
@@ -84,9 +95,9 @@ def bracket(animals: list[str] | None = None) -> list[Match]:
     for stage in range(3):
         winners = []
         for i, (a, b) in enumerate(stage_players):
-            r = matchup.duel(db[a], db[b])
+            r = matchup.duel(db[a], db[b], ARENA[number])
             w = a if r["winner"] == db[a]["name"] else b
-            matches.append(Match(number, stage, i, a, b, w, r))
+            matches.append(Match(number, stage, i, a, b, w, r, ARENA[number]))
             winners.append(w)
             number += 1
         stage_players = [(winners[k], winners[k + 1]) for k in range(0, len(winners) - 1, 2)]
@@ -112,7 +123,7 @@ def main(argv=None):
             montage.make_match(ms, ms[n - 1], storyboard_only=bool(args.storyboard), no_voice=args.no_voice)
         return
     for m in ms:
-        print(f"{m.number}. {m.title:<16} {m.a:>9} vs {m.b:<9} -> {m.winner}   ({m.result['reason']})")
+        print(f"{m.number}. {m.title:<16} {m.arena:<8} {m.a:>9} vs {m.b:<9} -> {m.winner}   ({m.result['reason']})")
 
 
 if __name__ == "__main__":

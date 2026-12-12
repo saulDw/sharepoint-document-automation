@@ -24,3 +24,24 @@ def test_tournament_script_has_ring_names_and_next_match():
     assert "Next up:" in text and "goes through" in text
     final = montage.Video(ms[6].a, ms[6].b, match=ms[6], matches=ms)
     assert "champion" in " ".join(ln.text for ln in final.lines)
+
+
+def test_arena_home_turf_and_river():
+    import matchup
+    db = matchup.load_animals()
+    tiger, hippo, elephant = db["tiger"], db["hippo"], db["elephant"]
+    assert matchup.power(tiger, "jungle") > matchup.power(tiger)            # home turf
+    assert matchup.power(elephant, "river") < matchup.power(elephant)       # out of its element
+    assert matchup.power(hippo, "river") > matchup.power(hippo, "savanna")
+    r = matchup.duel(elephant, hippo, "river")
+    assert r["winner"] == "Hippo" and "water" in r["reason"]
+    assert matchup.duel(elephant, hippo)["winner"] == "Elephant"           # no arena: unchanged
+
+
+def test_tournament_script_announces_the_arena():
+    ms = bracket()
+    m = ms[1]                                                                # jungle
+    v = montage.Video(m.a, m.b, match=m, matches=ms)
+    arena = next(ln.text for ln in v.lines if ln.key == "arena")
+    assert "jungle" in arena and "Home turf for the tiger" in arena
+    assert any(s.kind == "arena" for s in v.segs)
