@@ -42,7 +42,7 @@ ROUNDS = [  # (field, title, unit for the screen, unit spoken)
 ]
 SPEED = 1.22          # faster, punchier voice than the default
 # which way the animal looks in each photo (0 portrait, 1 body, 2 action): +1 right, -1 left, 0 camera
-ACTION = {"hippo": 1}   # photo index of the cut-out in the fight and on the winner screen
+ACTION = {"hippo": 1, "grizzly": 1}   # photo index of the cut-out in the fight and on the winner screen
 FACING = {"lion": (0, -1, -1), "tiger": (0, -1, -1), "elephant": (0, -1, 1), "bull": (0, 1, -1),
           "hippo": (0, 1, 0), "rhino": (0, 1, 1), "grizzly": (0, -1, 1), "gorilla": (0, 0, 0),
           "crocodile": (-1, -1, -1), "wolf": (0, 1, 1)}
@@ -122,6 +122,34 @@ def script(a: dict, b: dict, result: dict) -> list[voice.Line]:
 SPOKEN_N = {0: "Zero", 1: "One", 2: "Two", 3: "Three"}
 
 
+def because(result: dict) -> str:
+    """'it's heavier' from 'Close call! The tiger wins, mainly because it's heavier.'"""
+    r = result["reason"]
+    return r.split("mainly because", 1)[1].strip().rstrip(".") if "mainly because" in r else ""
+
+
+def tournament_script(a, b, result, match, nxt, keys) -> list[voice.Line]:
+    """Boxing-gala commentary for one Animal World Cup match (about 30 s)."""
+    import tournament as T
+    L = voice.Line
+    base = script(a, b, result)
+    stage = "The final!" if match.stage == 2 else match.spoken_title.capitalize() + "!"
+    lines = [L("hook", f"Animal World Cup! {stage}"),
+             L("intro", f"In the red corner: {T.NICKNAMES[keys[0]]}! In the blue corner: {T.NICKNAMES[keys[1]]}!")]
+    lines += [ln for ln in base if ln.key.startswith("r:") or ln.key in ("score", "fight")]
+    win = (a if match.winner == keys[0] else b)["name"].lower()
+    why = because(result)
+    close = "Close call! " if result.get("close") else ""
+    if match.stage == 2:
+        lines.append(L("result", f"{close}The {win} is the champion{', mainly because ' + why if why else ''}!"))
+        lines.append(L("cta", "Who should fight in the next World Cup? Comment below!"))
+    else:
+        lines.append(L("result", f"{close}The {win} goes through{', mainly because ' + why if why else ''}!"))
+        db = matchup.load_animals()
+        lines.append(L("cta", f"Next up: {db[nxt.a]['name']} versus {db[nxt.b]['name']}. Follow so you don't miss it!"))
+    return lines
+
+
 def score(a, b, upto=None):
     sa = sb = 0
     for f, *_ in ROUNDS[:upto]:
@@ -161,6 +189,10 @@ def timeline(lines: list[voice.Line]):
         t += sec(dur_s)
 
     add("hook", max(2.0, by["hook"].duration + 0.3), "hook", 0.1)
+    if "intro" in by:
+        ln = by["intro"]
+        blue = 0.05 + ln.duration * ln.text.index("In the blue") / len(ln.text)
+        add("intro", ln.duration + 0.35, "intro", 0.05, blue=blue)
     for i, (f, *_) in enumerate(ROUNDS):
         k = f"r:{f}"
         if k in by:
@@ -317,6 +349,29 @@ def starburst(r: int, color=GOLD, points=14, seed=0) -> Image.Image:
     return im
 
 
+@functools.lru_cache(256)
+def avatar(species: str | None, r: int, grey=False, ring=WHITE) -> Image.Image:
+    """Round portrait with a ring; '?' for a slot that is not decided yet."""
+    size = 2 * r
+    im = Image.new("RGBA", (size + 16, size + 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if species is None:
+        d.ellipse((8, 8, size + 8, size + 8), fill=(20, 20, 24, 230), outline=(255, 255, 255, 160), width=5)
+        q = text("?", int(r * 1.1), WHITE, shadow=False)
+        im.alpha_composite(q, ((im.width - q.width) // 2, (im.height - q.height) // 2))
+        return im
+    p = photo(species, 0)
+    fx, fy = focus(species, 0)
+    face = cover(p, size, size, 1.0, fx, fy, Image.LANCZOS).convert("RGBA")
+    if grey:
+        face = ImageEnhance.Brightness(ImageOps.grayscale(face.convert("RGB")).convert("RGBA")).enhance(0.6)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
+    im.paste(face, (8, 8), mask)
+    d.ellipse((4, 4, size + 12, size + 12), outline=ring + (255,), width=7)
+    return im
+
+
 def rounded(w, h, r, fill, outline=None, width=0) -> Image.Image:
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     ImageDraw.Draw(im).rounded_rectangle((0, 0, w - 1, h - 1), r, fill=fill, outline=outline, width=width)
@@ -325,12 +380,17 @@ def rounded(w, h, r, fill, outline=None, width=0) -> Image.Image:
 
 # ----------------------------------------------------------------------------- the video
 class Video:
-    def __init__(self, ka: str, kb: str, lines: list[voice.Line] | None = None):
+    def __init__(self, ka: str, kb: str, lines: list[voice.Line] | None = None, match=None, matches=None):
         db = matchup.load_animals()
         self.ka, self.kb = ka, kb
         self.A, self.B = matchup.find(db, ka), matchup.find(db, kb)
         self.result = matchup.duel(self.A, self.B)
-        self.lines = lines or script(self.A, self.B, self.result)
+        self.match, self.matches = match, matches
+        self.next = None
+        if match is not None:
+            import tournament as T
+            self.next = T.next_match(matches, match)
+        self.lines = lines or self.make_script()
         for ln in self.lines:          # without audio (storyboard dry-run) estimate durations
             if ln.audio is None:
                 ln.audio = np.zeros(int(len(ln.text) * 0.062 * voice.SR), np.float32)
@@ -339,6 +399,11 @@ class Video:
         self.winner = "a" if self.result["winner"] == self.A["name"] else "b"
         self.rnd = np.random.default_rng(7)
         self.hits = self._fight_plan()
+
+    def make_script(self):
+        if self.match is None:
+            return script(self.A, self.B, self.result)
+        return tournament_script(self.A, self.B, self.result, self.match, self.next, (self.ka, self.kb))
 
     # ---- helpers
     def sp(self, side):
@@ -468,10 +533,83 @@ class Video:
         vs = pop(t - 0.33, 0.25) * (1 + 0.04 * math.sin(t * 9))
         paste(canvas, starburst(150, RED, 12, 3), W / 2, hh, vs * 0.95, angle=t * 25)
         paste(canvas, text("VS", 130, WHITE, italic=True), W / 2, hh, vs)
-        if t > 0.6:
+        if self.match is not None:
+            paste(canvas, text("ANIMAL WORLD CUP", 92, GOLD, italic=True), W / 2, 270, pop(t - 0.05))
+            paste(canvas, text(self.match.title, 70, WHITE, italic=True), W / 2, 385, pop(t - 0.25))
+        elif t > 0.6:
             paste(canvas, text("WHO WINS?", 120, GOLD, italic=True), W / 2, 330, pop(t - 0.6), angle=4)
         if t > 1.2:
             paste(canvas, text("COMMENT YOUR PICK!", 54, WHITE), W / 2, H - 330, pop(t - 1.2))
+
+    def draw_intro(self, canvas, s, f):
+        """'In the red corner…' — ring names, corner colours, a boxing-poster feel."""
+        import tournament as T
+        t, hh = s.t(f), H // 2
+        blue = s.data["blue"]
+        self.split(canvas, f, 0, 0, 1.15, 1.28, s.p(f), dim_b=0.55 * (1 - ease_out((t - blue) / 0.25)))
+        for y0, col in ((0, (200, 20, 20)), (hh, (20, 60, 210))):
+            tint = Image.new("RGBA", (W, hh), col + (70,))
+            canvas.alpha_composite(tint, (0, y0))
+        canvas.alpha_composite(gradient(hh, 0.0, 0.5), (0, 0))
+        canvas.alpha_composite(gradient(hh, 0.5, 0.0), (0, hh))
+        for side, y, t0, lab in (("a", hh - 330, 0.0, "RED CORNER"), ("b", hh + 260, blue, "BLUE CORNER")):
+            sp = self.sp(side)
+            nick = T.NICKNAMES[sp].upper()
+            paste(canvas, text(lab, 54, (255, 90, 90) if side == "a" else (120, 170, 255), italic=True), W / 2, y - 90, pop(t - t0))
+            paste(canvas, text_fit(self.ani(side)["name"].upper(), 140, 900, WHITE, italic=True), W / 2, y + 30, pop(t - t0 - 0.12))
+            paste(canvas, text_fit(nick, 64, 940, GOLD, italic=True), W / 2, y + 150, pop(t - t0 - 0.3))
+
+    def draw_bracket(self, canvas, s, f):
+        """The tournament bracket after this match, with the next match highlighted."""
+        t = s.t(f)
+        m, ms = self.match, self.matches
+        canvas.alpha_composite(self.backdrop(self.winner, 1, 1.0))
+        canvas.alpha_composite(gradient(H, 0.55, 0.55))
+        paste(canvas, text("ANIMAL WORLD CUP", 96, GOLD, italic=True), W / 2, 280, pop(t))
+        played = {x.number for x in ms if x.number <= m.number}
+        slots = {}   # (stage, slot) -> animal or None
+        for x in ms:
+            if x.stage == 0:                 # later rounds fill up only with winners already shown
+                slots[(0, 2 * x.index)] = x.a
+                slots[(0, 2 * x.index + 1)] = x.b
+            if x.number in played:
+                slots[(x.stage + 1, x.index)] = x.winner
+        losers = {(x.a if x.winner == x.b else x.b) for x in ms if x.number in played}
+        # positions: quarter-finals in two outer columns, semis inside, final + champion in the middle
+        ys = [640, 860, 1180, 1400]
+        pos = {}
+        for i in range(8):
+            pos[(0, i)] = (115 if i < 4 else W - 115, ys[i % 4])
+        for i in range(4):
+            pos[(1, i)] = (295 if i < 2 else W - 295, (ys[(2 * i) % 4] + ys[(2 * i + 1) % 4]) / 2)
+        pos[(2, 0)], pos[(2, 1)] = (W / 2 - 105, 1020), (W / 2 + 105, 1020)
+        pos[(3, 0)] = (W / 2, 760)
+        d = ImageDraw.Draw(canvas)
+        links = [((0, i), (1, i // 2)) for i in range(8)] + [((1, i), (2, i // 2)) for i in range(4)] + \
+                [((2, 0), (3, 0)), ((2, 1), (3, 0))]
+        for a_, b_ in links:
+            (x0, y0), (x1, y1) = pos[a_], pos[b_]
+            hot = slots.get(a_) and slots.get(a_) == slots.get(b_)
+            d.line([(x0, y0), ((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1), (x1, y1)],
+                   fill=GOLD + (255,) if hot else (255, 255, 255, 140), width=8 if hot else 4)
+        nxt = self.next
+        for key, (x, y) in pos.items():
+            sp = slots.get(key)
+            r = {0: 66, 1: 74, 2: 80, 3: 105}[key[0]]
+            k = pop(t - 0.1 - 0.04 * (key[0] * 4 + key[1] % 4), 0.25)
+            ring = GOLD if key[0] == 3 and sp else WHITE
+            if nxt is not None and sp in (nxt.a, nxt.b) and key[0] == nxt.stage:
+                ring = GOLD
+                k *= 1 + 0.06 * math.sin(t * 8)
+            out = sp in losers and slots.get((key[0] + 1, key[1] // 2)) != sp   # lost in this round
+            paste(canvas, avatar(sp, r, grey=out, ring=ring), x, y, k)
+        if nxt is not None:
+            db = matchup.load_animals()
+            paste(canvas, text("NEXT:", 64, WHITE), W / 2, 1530, pop(t - 0.6))
+            paste(canvas, text_fit(f"{db[nxt.a]['name'].upper()} VS {db[nxt.b]['name'].upper()}", 96, 960, GOLD, italic=True),
+                  W / 2, 1625, pop(t - 0.7))
+        else:
+            paste(canvas, text("CHAMPION!", 110, GOLD, italic=True), W / 2, 1560, pop(t - 0.6), angle=-3)
 
     def draw_round(self, canvas, s, f):
         t, fld, idx = s.t(f), s.data["field"], s.data["index"]
@@ -632,7 +770,8 @@ class Video:
         canvas.alpha_composite(gradient(H, 0.35, 0.0))
         name = self.ani(win)["name"].upper()
         paste(canvas, text_fit(name, 190, 920, GOLD, italic=True), W / 2, 390, pop(t - 0.1, 0.3), angle=-3)
-        paste(canvas, text("WINS!", 210, WHITE, italic=True), W / 2, 600, pop(t - 0.3, 0.3), angle=-3)
+        word = "WINS!" if self.match is None else ("CHAMPION!" if self.match.stage == 2 else "GOES THROUGH!")
+        paste(canvas, text_fit(word, 210, 980, WHITE, italic=True), W / 2, 600, pop(t - 0.3, 0.3), angle=-3)
         for k in range(14):
             r = np.random.default_rng(k)
             x, y0, sp = r.uniform(80, W - 80), r.uniform(150, 900), r.uniform(0.6, 1.4)
@@ -640,7 +779,9 @@ class Video:
             if t > 0.3:
                 paste(canvas, starburst(18, GOLD, 4, k), x, y0 + 20 * math.sin(t * sp), a * 0.9)
         if t > 0.6:
-            self.text_box(canvas, self.result["reason"], H - 560, clamp((t - 0.6) / 0.3))
+            box = self.result["reason"] if self.match is None else next(
+                ln.text for ln in self.lines if ln.key == "result")
+            self.text_box(canvas, box, H - 560, clamp((t - 0.6) / 0.3))
 
     def text_box(self, canvas, s, y, a):
         f = ImageFont.truetype(FONT, 62)
@@ -659,6 +800,8 @@ class Video:
             paste(canvas, text(ln, 62, WHITE, shadow=False), W / 2, y + 75 + 90 * i, 1, alpha=a)
 
     def draw_cta(self, canvas, s, f):
+        if self.match is not None:
+            return self.draw_bracket(canvas, s, f)
         t = s.t(f)
         self.split(canvas, f, 0, 0, 1.12, 1.2, s.p(f))
         canvas.alpha_composite(gradient(H, 0.45, 0.45))
@@ -672,7 +815,7 @@ class Video:
     def caption_chunks(self):
         out = []
         for ln in self.lines:
-            if ln.key not in self.voice_at or ln.key.startswith("r:") or ln.key in ("fight", "result", "cta", "hook"):
+            if ln.key not in self.voice_at or ln.key.startswith("r:") or ln.key in ("fight", "result", "cta", "hook", "intro"):
                 continue
             t0 = self.voice_at[ln.key] / FPS
             for txt, a, b in voice.chunks(ln.words, 3):
@@ -705,6 +848,9 @@ class Video:
             ev.append((hf / FPS - 0.35, voice.sfx_whoosh(0.35, seed=90 + n), 0.4, "s"))
             ev.append((hf / FPS, voice.sfx_impact(seed=n), 0.9, "s"))
             ev.append((hf / FPS, sfx_boom(0.5), 0.5, "s"))
+        fs = next(x for x in self.segs if x.kind == "fight")
+        ev.append((fs.start / FPS, sfx_bell(), 0.6, "s"))
+        ev.append((fs.start / FPS + 0.28, sfx_bell(), 0.6, "s"))
         res = next(x for x in self.segs if x.kind == "result")
         ev.append((res.start / FPS + 0.1, voice.sfx_ding(), 0.6, "s"))
         total = self.total / FPS
@@ -729,6 +875,14 @@ def sfx_boom(dur=1.0):
     t = np.arange(n) / voice.SR
     f = 55 + 70 * np.exp(-t * 9)
     return (np.sin(2 * np.pi * np.cumsum(f) / voice.SR) * np.exp(-t * 3.5)).astype(np.float32)
+
+
+def sfx_bell(dur=1.2):
+    """Boxing ring bell: inharmonic partials, fast attack, long ring."""
+    n = int(dur * voice.SR)
+    t = np.arange(n) / voice.SR
+    tone = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((830, 1), (1990, 0.5), (3010, 0.3), (4150, 0.15)))
+    return (0.4 * tone * np.exp(-t * 3.2) * np.minimum(t / 0.002, 1)).astype(np.float32)
 
 
 def beat(total_s, bpm=124):
@@ -756,6 +910,16 @@ def beat(total_s, bpm=124):
 # ----------------------------------------------------------------------------- output
 def description(v: Video) -> str:
     A, B = v.A, v.B
+    if v.match is not None:
+        m = v.match
+        tags = ["#animalworldcup", "#whowins", "#animals", "#wildlife", "#animalfight",
+                f"#{A['name'].lower()}", f"#{B['name'].lower()}", "#shorts", "#fyp"]
+        cred = "\n".join(photos.credits([v.ka, v.kb]))
+        return (f"🏆 Animal World Cup – {m.title.title()}: {A['name']} vs {B['name']}! "
+                f"Who wins? Watch until the end and drop your pick in the comments 👇 "
+                f"Match {m.number} of 7 – follow so you don't miss the next fight!\n\n"
+                + " ".join(tags) + "\n\nPhotos (Wikimedia Commons; cropped, cut out and colour-graded):\n" + cred
+                + "\nThis video is licensed CC BY-SA 4.0.\n")
     tags = ["#whowins", "#animals", "#wildlife", "#animalfight", "#versus",
             f"#{A['name'].lower()}", f"#{B['name'].lower()}", "#shorts", "#fyp"]
     cred = "\n".join(photos.credits([v.ka, v.kb]))
@@ -770,7 +934,7 @@ def storyboard(v: Video, path: Path):
     for s in v.segs:
         if s.kind == "round" and s.data["index"] not in (0, 2):
             continue
-        frac = {"hook": 0.75, "round": 0.85, "score": 0.6, "result": 0.8, "cta": 0.8}.get(s.kind)
+        frac = {"hook": 0.75, "intro": 0.9, "round": 0.85, "score": 0.6, "result": 0.8, "cta": 0.85}.get(s.kind)
         if s.kind == "fight":
             picks += [v.hits[0][0] + 3, v.hits[-1][0] + 40]
         else:
@@ -796,6 +960,24 @@ def render(v: Video, path: Path, audio_path: Path):
     p.stdin.close()
     if p.wait():
         raise SystemExit("ffmpeg failed")
+
+
+def make_match(matches, m, storyboard_only=False, no_voice=False):
+    """Render (or storyboard) one Animal World Cup match."""
+    v0 = Video(m.a, m.b, match=m, matches=matches)
+    lines = v0.lines if no_voice else voice.synthesize(v0.make_script(), speed=SPEED)
+    v = Video(m.a, m.b, lines, match=m, matches=matches)
+    OUT.mkdir(parents=True, exist_ok=True)
+    name = f"awc_{m.number:02d}_{m.a}_{m.b}"
+    if storyboard_only:
+        storyboard(v, OUT / f"{name}_storyboard.png")
+        print("storyboard:", OUT / f"{name}_storyboard.png", f"({v.total / FPS:.1f} s)")
+        return v
+    render(v, OUT / f"{name}.mp4", OUT / f"{name}.wav")
+    (OUT / f"{name}.txt").write_text(description(v))
+    (OUT / f"{name}.wav").unlink()
+    print("video:", OUT / f"{name}.mp4", f"({v.total / FPS:.1f} s)")
+    return v
 
 
 def main(argv=None):
