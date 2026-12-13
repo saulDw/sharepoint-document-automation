@@ -123,6 +123,11 @@ def fetch(species: str | None = None) -> None:
             continue
         titles = [titles] if isinstance(titles, str) else titles
         found = {x["title"]: x for x in info(titles)}
+        small = [t for t in titles if t in found and "/thumb/" not in found[t]["url"]]
+        if small:  # smaller than 1920 px: ask for the next standard thumbnail width, never the original
+            os.environ["PHOTO_WIDTH"], width = "1280", os.environ.get("PHOTO_WIDTH")
+            found.update({x["title"]: x for x in info(small)})
+            os.environ.pop("PHOTO_WIDTH") if width is None else os.environ.__setitem__("PHOTO_WIDTH", width)
         for i, title in enumerate(titles):
             x = found[title]  # Commons returns pages in its own order: keep ours
             if not allowed(x["license"]):
