@@ -102,6 +102,7 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - Uploads as private + `publishAt` (one per day); state in `out/videos/uploaded.json`.
   Quota ≈ 6 uploads/day. Unaudited API projects can only make private videos.
 
+## Notes
 - Voice: Kokoro TTS (`voice.py`, Apache 2.0, model files from the kokoro-onnx GitHub release).
   Whisper models are blocked here; caption timing comes from synthesizing each line separately.
 - Blender 5 ignores `keyframe_new_interpolation_type` in scripts: `fight.key()` sets the
