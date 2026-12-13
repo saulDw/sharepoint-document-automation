@@ -75,7 +75,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   CC0/PD/CC BY/CC BY-SA, credits in the description; videos are licensed CC BY-SA 4.0),
   cut-outs with rembg, rounds + scoreboard, health-bar fight, winner screen. Renders in ~4 min.
 - `python3 photos.py search "male lion"` lists candidates; pick by hand in `photos.PHOTOS`
-  (0 portrait, 1 body, 2 action) and set `montage.FACING`; then `python3 photos.py fetch`.
+  (0 portrait, 1 body, 2 action) and set `montage.FACING`; then `python3 photos.py fetch` and
+  `python3 photos.py cut` (rembg cut-outs into `assets/photos/cut/`).
 - `python3 montage.py lion tiger --storyboard` / `python3 montage.py lion tiger`.
 - Wikimedia rate-limits: use standard thumbnail widths (1920) and a descriptive User-Agent.
 

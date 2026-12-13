@@ -140,6 +140,20 @@ def fetch(species: str | None = None) -> None:
             meta_file.write_text(json.dumps(meta, indent=1))   # after every photo: retries resume
 
 
+def cut(species: str | None = None) -> None:
+    """Cut the animal out of each fetched photo with rembg (transparent PNG in DIR/cut/)."""
+    from rembg import new_session, remove
+    session = new_session("isnet-general-use")
+    (DIR / "cut").mkdir(parents=True, exist_ok=True)
+    for src in sorted(DIR.glob("*_[0-9].jpg")):
+        dst = DIR / "cut" / (src.stem + ".png")
+        if (species and not src.stem.startswith(species + "_")) or (dst.exists() and dst.stat().st_mtime > src.stat().st_mtime):
+            continue
+        from PIL import Image
+        remove(Image.open(src).convert("RGB"), session=session).save(dst)
+        print("cut", src.stem)
+
+
 def credits(species: list[str]) -> list[str]:
     meta_file = DIR / "credits.json"
     meta = json.loads(meta_file.read_text()) if meta_file.exists() else {}
@@ -157,5 +171,7 @@ if __name__ == "__main__":
             print(f'{x["width"]}x{x["height"]}  {x["license"]:<14} {x["title"]}')
     elif len(sys.argv) >= 2 and sys.argv[1] == "fetch":
         fetch(sys.argv[2] if len(sys.argv) > 2 else None)
+    elif len(sys.argv) >= 2 and sys.argv[1] == "cut":
+        cut(sys.argv[2] if len(sys.argv) > 2 else None)
     else:
         print(__doc__)
