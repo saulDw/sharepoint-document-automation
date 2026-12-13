@@ -93,7 +93,15 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   green/yellow/red HP bars.
 - `python3 tournament.py --storyboard 2` / `--render all` → `out/videos/awc_NN_a_b.mp4` + `.txt`.
 
-## Notes
+## YouTube upload
+- `wiewint/youtube_upload.py` (YouTube Data API v3, OAuth device flow, plain `requests`).
+  Needs `YT_CLIENT_ID` / `YT_CLIENT_SECRET` (OAuth client "TVs and Limited Input devices") as
+  environment variables, set by the user in the environment settings; never ask for them in chat.
+- `python3 youtube_upload.py auth` (code for google.com/device; refresh token saved in
+  `~/.config/whowins/`, outside the repo) → `plan --start 2026-12-14T18:00` → `upload --start ...`.
+- Uploads as private + `publishAt` (one per day); state in `out/videos/uploaded.json`.
+  Quota ≈ 6 uploads/day. Unaudited API projects can only make private videos.
+
 - Voice: Kokoro TTS (`voice.py`, Apache 2.0, model files from the kokoro-onnx GitHub release).
   Whisper models are blocked here; caption timing comes from synthesizing each line separately.
 - Blender 5 ignores `keyframe_new_interpolation_type` in scripts: `fight.key()` sets the
