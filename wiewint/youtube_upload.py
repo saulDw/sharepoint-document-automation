@@ -1,0 +1,182 @@
+"""Upload rendered Shorts to YouTube (YouTube Data API v3), scheduled one per day.
+
+One-time setup (done by the channel owner, never paste keys in chat):
+  1. Google Cloud Console: create a project, enable "YouTube Data API v3", configure the OAuth
+     consent screen (External, add your own Google account as test user) and create an OAuth
+     client of type "TVs and Limited Input devices".
+  2. Put its client id and secret in the environment as YT_CLIENT_ID and YT_CLIENT_SECRET.
+  3. python3 youtube_upload.py auth        # shows a code: enter it at google.com/device
+
+Then:
+  python3 youtube_upload.py plan            # what would be uploaded, with titles and times
+  python3 youtube_upload.py upload --start 2026-12-14T18:00 --tz Europe/Brussels
+
+Videos are uploaded as private with a publishAt time, so YouTube publishes them by itself
+(one per day by default). Already uploaded files are remembered in out/videos/uploaded.json.
+Note: API projects that Google has not audited can only upload private videos; until the
+audit passes, publish them by hand in YouTube Studio (the metadata is already filled in).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+
+HERE = Path(__file__).resolve().parent
+VIDEOS = HERE / "out" / "videos"
+STATE = VIDEOS / "uploaded.json"
+TOKEN = Path(os.environ.get("YT_TOKEN_FILE", Path.home() / ".config" / "whowins" / "youtube_token.json"))
+SCOPE = "https://www.googleapis.com/auth/youtube"
+DEVICE_URL = "https://oauth2.googleapis.com/device/code"
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
+CATEGORY_PETS_ANIMALS = "15"
+
+
+# ----------------------------------------------------------------------------- metadata
+def video_meta(mp4: Path) -> dict:
+    """Title, description and tags for one rendered video (from its .txt description)."""
+    desc = mp4.with_suffix(".txt").read_text(encoding="utf-8")
+    first = desc.splitlines()[0]
+    tags = [w.lstrip("#") for w in desc.split() if w.startswith("#")]
+    if mp4.name.startswith("awc_"):
+        # "🏆 Animal World Cup – Quarter-Final 3: Hippo vs Gorilla! ..." -> short, searchable title
+        head = first.split("!")[0].replace("🏆 ", "")
+        stage, pair = head.split(": ", 1)
+        stage = stage.replace("Animal World Cup – ", "")
+        title = f"{pair}: who wins? 🏆 Animal World Cup {stage} #shorts"
+    else:
+        title = first.split(":")[0] + ": who wins? #shorts"
+    return {"title": title[:100], "description": desc[:5000], "tags": tags[:30]}
+
+
+def queue() -> list[Path]:
+    """Videos to post, in order: the World Cup first (match order), then the rest."""
+    done = set(load_state())
+    vids = sorted(VIDEOS.glob("awc_*.mp4")) + sorted((VIDEOS / "batch1").glob("*.mp4"))
+    return [v for v in vids if v.with_suffix(".txt").exists() and str(v.relative_to(VIDEOS)) not in done]
+
+
+def schedule(n: int, start: str, tz: str, every_h: float = 24) -> list[str]:
+    """RFC 3339 UTC publish times: start, start + every_h, ..."""
+    t0 = dt.datetime.fromisoformat(start).replace(tzinfo=ZoneInfo(tz))
+    return [(t0 + dt.timedelta(hours=every_h * i)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            for i in range(n)]
+
+
+def body(meta: dict, publish_at: str | None) -> dict:
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False}
+    if publish_at:
+        status["publishAt"] = publish_at
+    return {"snippet": {**meta, "categoryId": CATEGORY_PETS_ANIMALS, "defaultLanguage": "en",
+                        "defaultAudioLanguage": "en"},
+            "status": status}
+
+
+# ----------------------------------------------------------------------------- state
+def load_state() -> dict:
+    return json.loads(STATE.read_text()) if STATE.exists() else {}
+
+
+def save_state(s: dict):
+    STATE.write_text(json.dumps(s, indent=2))
+
+
+# ----------------------------------------------------------------------------- OAuth (device flow)
+def client() -> tuple[str, str]:
+    cid, sec = os.environ.get("YT_CLIENT_ID"), os.environ.get("YT_CLIENT_SECRET")
+    if not cid or not sec:
+        sys.exit("YT_CLIENT_ID / YT_CLIENT_SECRET are not set (add them in the environment settings).")
+    return cid, sec
+
+
+def auth():
+    cid, sec = client()
+    r = requests.post(DEVICE_URL, data={"client_id": cid, "scope": SCOPE}, timeout=30).json()
+    if "device_code" not in r:
+        sys.exit(f"Google refused the device request: {r.get('error')} {r.get('error_description', '')}")
+    print(f"Open {r['verification_url']} and enter the code: {r['user_code']}", flush=True)
+    wait = r.get("interval", 5)
+    deadline = time.time() + r["expires_in"]
+    while time.time() < deadline:
+        time.sleep(wait)
+        t = requests.post(TOKEN_URL, data={"client_id": cid, "client_secret": sec, "device_code": r["device_code"],
+                                           "grant_type": "urn:ietf:params:oauth:grant-type:device_code"},
+                          timeout=30).json()
+        if "refresh_token" in t:
+            TOKEN.parent.mkdir(parents=True, exist_ok=True)
+            TOKEN.write_text(json.dumps({"refresh_token": t["refresh_token"]}))
+            TOKEN.chmod(0o600)
+            print("Linked. Token saved locally (not in the repo).")
+            return
+        if t.get("error") == "slow_down":
+            wait += 5
+        elif t.get("error") != "authorization_pending":
+            sys.exit(f"Authorization failed: {t.get('error')} {t.get('error_description', '')}")
+    sys.exit("The code expired; run auth again.")
+
+
+def access_token() -> str:
+    cid, sec = client()
+    refresh = os.environ.get("YT_REFRESH_TOKEN") or (json.loads(TOKEN.read_text())["refresh_token"]
+                                                      if TOKEN.exists() else None)
+    if not refresh:
+        sys.exit("Not linked yet: run python3 youtube_upload.py auth")
+    t = requests.post(TOKEN_URL, data={"client_id": cid, "client_secret": sec, "refresh_token": refresh,
+                                       "grant_type": "refresh_token"}, timeout=30).json()
+    if "access_token" not in t:
+        sys.exit(f"Token refresh failed: {t.get('error')} {t.get('error_description', '')}")
+    return t["access_token"]
+
+
+# ----------------------------------------------------------------------------- upload
+def upload_one(token: str, mp4: Path, meta_body: dict) -> str:
+    h = {"Authorization": f"Bearer {token}"}
+    r = requests.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
+                      headers={**h, "Content-Type": "application/json; charset=UTF-8",
+                               "X-Upload-Content-Type": "video/mp4",
+                               "X-Upload-Content-Length": str(mp4.stat().st_size)},
+                      data=json.dumps(meta_body), timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"start upload {mp4.name}: {r.status_code} {r.text[:300]}")
+    with open(mp4, "rb") as f:
+        r2 = requests.put(r.headers["Location"], headers={**h, "Content-Type": "video/mp4"}, data=f, timeout=600)
+    if r2.status_code not in (200, 201):
+        raise RuntimeError(f"upload {mp4.name}: {r2.status_code} {r2.text[:300]}")
+    return r2.json()["id"]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=["auth", "plan", "upload"])
+    ap.add_argument("--start", help="first publish time, local, e.g. 2026-12-14T18:00")
+    ap.add_argument("--tz", default="Europe/Brussels")
+    ap.add_argument("--every", type=float, default=24, help="hours between posts")
+    ap.add_argument("--limit", type=int, default=6, help="max videos this run (API quota: ~6 uploads/day)")
+    args = ap.parse_args(argv)
+    if args.cmd == "auth":
+        return auth()
+    vids = queue()[: args.limit]
+    times = schedule(len(vids), args.start, args.tz, args.every) if args.start else [None] * len(vids)
+    if args.cmd == "plan":
+        for v, t in zip(vids, times):
+            print(f"{t or 'private, no date'}  {v.name}  |  {video_meta(v)['title']}")
+        return
+    token = access_token()
+    state = load_state()
+    for v, t in zip(vids, times):
+        vid = upload_one(token, v, body(video_meta(v), t))
+        state[str(v.relative_to(VIDEOS))] = {"id": vid, "publishAt": t}
+        save_state(state)
+        print(f"uploaded {v.name} -> https://youtube.com/shorts/{vid}  (publishes {t or 'never: private'})")
+
+
+if __name__ == "__main__":
+    main()
