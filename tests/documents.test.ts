@@ -4,7 +4,8 @@ import PizZip from 'pizzip';
 import { describe, expect, it } from 'vitest';
 import { COMPUTED, FIELDS, TABLES } from '../src/config/schema';
 import { buildTemplateData } from '../src/documents/data';
-import { documentFileName, EMPTY_MARKER, inspectTemplate, missingSlots, renderDocument } from '../src/documents/engine';
+import { documentFileName } from '../src/documents/fileName';
+import { EMPTY_MARKER, inspectTemplate, missingSlots, renderDocument } from '../src/documents/engine';
 import { createIntervention, nextReference } from '../src/domain/interventions';
 import type { Intervention } from '../src/domain/types';
 

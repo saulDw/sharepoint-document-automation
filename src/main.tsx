@@ -1,12 +1,19 @@
 import { createRoot } from 'react-dom/client';
 import { openBrowserStore } from './storage/browserStore';
 import { App } from './ui/App';
+import { HashRouter } from './ui/router';
+import './ui/font.css';
 import './ui/styles.css';
 
 const root = createRoot(document.getElementById('root')!);
 
 openBrowserStore().then(
-  (store) => root.render(<App store={store} />),
+  (store) =>
+    root.render(
+      <HashRouter>
+        <App store={store} />
+      </HashRouter>,
+    ),
   (error) => {
     console.error(error);
     root.render(

@@ -1,13 +1,16 @@
 import { SECTIONS, type FieldDef, type TableDef } from '../config/schema';
 import { STATUS_LABELS, type Row, type Status } from '../domain/types';
-import type { Store } from '../storage/store';
+import { errorText, type Store } from '../storage/store';
+import { useState } from 'react';
+import { useConfirm } from './confirm';
 import { DocumentPanel } from './DocumentPanel';
+import { Link, useRouter } from './router';
 import { useIntervention, type SaveState } from './useIntervention';
 
 const SAVE_LABELS: Record<SaveState, string> = {
   saved: 'Opgeslagen',
   saving: 'Bezig met opslaan',
-  failed: 'Niet opgeslagen. Controleer of er nog schijfruimte vrij is.',
+  failed: 'Niet opgeslagen',
 };
 
 export const inputId = (key: string) => `veld-${key}`;
@@ -76,23 +79,40 @@ function RowsEditor({ def, rows, onChange }: { def: TableDef; rows: Row[]; onCha
 }
 
 export function InterventionPage({ store, id }: { store: Store; id: string }) {
-  const { item, saveState, change, flush, discard } = useIntervention(store, id);
+  const { item, saveState, error, notice, change, flush, stopSaving, resumeSaving } = useIntervention(store, id);
+  const [deleteError, setDeleteError] = useState('');
+  const { navigate } = useRouter();
+  const confirm = useConfirm();
 
   if (item === undefined) return null;
   if (item === null) {
     return (
       <div className="page">
-        <h1>Interventie niet gevonden</h1>
-        <p>Ze is verwijderd of staat in een andere browser. <a href="#/">Bekijk alle interventies</a></p>
+        <h1>{error ? 'Interventie niet geladen' : 'Interventie niet gevonden'}</h1>
+        <p>
+          {error || (store.kind === 'browser' ? 'Ze is verwijderd of staat in een andere browser.' : 'Ze is verwijderd.')}{' '}
+          <Link to="/">Bekijk alle interventies</Link>
+        </p>
       </div>
     );
   }
 
   async function remove() {
-    if (!window.confirm('Deze interventie en haar documenten verwijderen? Dit kan niet ongedaan gemaakt worden.')) return;
-    discard();
-    await store.deleteIntervention(id);
-    window.location.hash = '#/';
+    const consequence =
+      store.kind === 'sharepoint'
+        ? 'Je vindt alles terug in de prullenbak van SharePoint.'
+        : 'Dit kan niet ongedaan gemaakt worden.';
+    const text = `Deze interventie en haar documenten verwijderen? ${consequence}`;
+    if (!(await confirm({ text, action: 'Verwijderen' }))) return;
+    setDeleteError('');
+    await stopSaving();
+    try {
+      await store.deleteIntervention(id);
+      navigate('/');
+    } catch (reason) {
+      setDeleteError(errorText(reason, 'De interventie kon niet verwijderd worden.'));
+      resumeSaving();
+    }
   }
 
   return (
@@ -116,6 +136,14 @@ export function InterventionPage({ store, id }: { store: Store; id: string }) {
           </select>
         </div>
       </div>
+
+      {saveState === 'failed' && (
+        <p className="error banner" role="alert">
+          Je laatste wijzigingen zijn niet opgeslagen. {error}{' '}
+          <button className="link" onClick={() => void flush()}>Opnieuw proberen</button>
+        </p>
+      )}
+      {notice && <p className="warning banner" role="status">{notice}</p>}
 
       <div className="workspace">
         <div className="form">
@@ -146,7 +174,8 @@ export function InterventionPage({ store, id }: { store: Store; id: string }) {
               </div>
             </section>
           ))}
-          <button className="danger" onClick={remove}>Interventie verwijderen</button>
+          <button className="danger" onClick={() => void remove()}>Interventie verwijderen</button>
+          {deleteError && <p className="error" role="alert">{deleteError}</p>}
         </div>
         <DocumentPanel store={store} item={item} flush={flush} />
       </div>

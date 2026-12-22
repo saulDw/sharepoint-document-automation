@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { buildTemplateData, type TemplateData } from '../documents/data';
 import {
-  documentFileName,
   inspectTemplate,
   isFilled,
   missingSlots,
@@ -9,11 +8,12 @@ import {
   TemplateError,
   type TemplateInfo,
 } from '../documents/engine';
-import { newId } from '../domain/interventions';
 import type { GeneratedDocument, Intervention, Template } from '../domain/types';
-import type { Store } from '../storage/store';
+import { errorText, type Store } from '../storage/store';
+import { useConfirm } from './confirm';
 import { downloadDocx } from './download';
 import { inputId } from './InterventionPage';
+import { Link } from './router';
 
 /** A miniature page: one line per placeholder, inked once it has a value. */
 function Sheet({ info, data }: { info: TemplateInfo; data: TemplateData }) {
@@ -27,6 +27,14 @@ function Sheet({ info, data }: { info: TemplateInfo; data: TemplateData }) {
         />
       ))}
     </span>
+  );
+}
+
+export function WordLink({ url, children }: { url: string; children: ReactNode }) {
+  return (
+    <a href={url} target="_blank" rel="noreferrer" data-interception="off">
+      {children}
+    </a>
   );
 }
 
@@ -51,7 +59,7 @@ function TemplateCard({ template, data, busy, onGenerate }: CardProps) {
       <li className="doc">
         <div>
           <h3>{template.name}</h3>
-          <p className="error">Deze template bevat een fout. <a href="#/templates">Bekijk de templates</a></p>
+          <p className="error">Deze template bevat een fout. <Link to="/templates">Bekijk de templates</Link></p>
         </div>
       </li>
     );
@@ -73,8 +81,10 @@ function TemplateCard({ template, data, busy, onGenerate }: CardProps) {
                 <li key={slot.key}>
                   <button
                     className="link"
-                    onClick={() => {
-                      const target = document.getElementById(inputId(slot.key));
+                    onClick={(event) => {
+                      // The form can be in a shadow root, out of reach of `document`.
+                      const root = event.currentTarget.getRootNode() as Document | ShadowRoot;
+                      const target = root.getElementById(inputId(slot.key));
                       target?.scrollIntoView({ block: 'center' });
                       target?.focus({ preventScroll: true });
                     }}
@@ -104,8 +114,11 @@ export function DocumentPanel({ store, item, flush }: PanelProps) {
   const [templates, setTemplates] = useState<Template[]>();
   const [documents, setDocuments] = useState<GeneratedDocument[]>([]);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<{ text: string; failed?: boolean }>();
+  const [message, setMessage] = useState<{ text: ReactNode; failed?: boolean }>();
+  const confirm = useConfirm();
   const data = useMemo(() => buildTemplateData(item), [item]);
+
+  const fail = (reason: unknown, fallback: string) => setMessage({ text: errorText(reason, fallback), failed: true });
 
   useEffect(() => {
     Promise.all([store.listTemplates(), store.listDocuments(item.id)]).then(
@@ -113,7 +126,7 @@ export function DocumentPanel({ store, item, flush }: PanelProps) {
         setTemplates(loadedTemplates);
         setDocuments(loadedDocuments);
       },
-      () => setMessage({ text: 'De templates konden niet geladen worden. Herlaad de pagina.', failed: true }),
+      (reason) => fail(reason, 'De templates konden niet geladen worden. Herlaad de pagina.'),
     );
   }, [store, item.id]);
 
@@ -122,30 +135,51 @@ export function DocumentPanel({ store, item, flush }: PanelProps) {
     setMessage(undefined);
     try {
       await flush();
-      const existing = await store.listDocuments(item.id);
-      const result: GeneratedDocument = {
-        id: newId(),
+      const content = renderDocument(template.data, data);
+      const result = await store.addDocument({
         interventionId: item.id,
-        fileName: documentFileName(item.values.referentie ?? '', template.name, existing.map((d) => d.fileName)),
-        data: renderDocument(template.data, data),
-        createdAt: new Date().toISOString(),
-      };
-      await store.saveDocument(result);
-      downloadDocx(result.fileName, result.data);
+        reference: item.values.referentie ?? '',
+        templateName: template.name,
+        data: content,
+      });
+      if (result.url) {
+        setMessage({
+          text: (
+            <>
+              {result.fileName} staat in SharePoint. <WordLink url={result.url}>Openen in Word</WordLink>
+            </>
+          ),
+        });
+      } else {
+        downloadDocx(result.fileName, content);
+        setMessage({ text: `${result.fileName} is gemaakt en gedownload.` });
+      }
       setDocuments(await store.listDocuments(item.id));
-      setMessage({ text: `${result.fileName} is gemaakt en gedownload.` });
     } catch (error) {
-      const text = error instanceof TemplateError ? error.message : 'Het document kon niet bewaard worden.';
-      setMessage({ text, failed: true });
+      if (error instanceof TemplateError) setMessage({ text: error.message, failed: true });
+      else fail(error, 'Het document kon niet bewaard worden.');
     } finally {
       setBusy(false);
     }
   }
 
+  async function download(document: GeneratedDocument) {
+    try {
+      downloadDocx(document.fileName, await store.readDocument(document.id));
+    } catch (error) {
+      fail(error, 'Het document kon niet geopend worden.');
+    }
+  }
+
   async function remove(document: GeneratedDocument) {
-    if (!window.confirm(`${document.fileName} verwijderen?`)) return;
-    await store.deleteDocument(document.id);
-    setDocuments(await store.listDocuments(item.id));
+    if (!(await confirm({ text: `${document.fileName} verwijderen?`, action: 'Verwijderen' }))) return;
+    try {
+      await store.deleteDocument(document.id);
+      setMessage(undefined);
+      setDocuments(await store.listDocuments(item.id));
+    } catch (error) {
+      fail(error, 'Het document kon niet verwijderd worden.');
+    }
   }
 
   return (
@@ -153,7 +187,7 @@ export function DocumentPanel({ store, item, flush }: PanelProps) {
       <h2>Documenten</h2>
       <p className="hint">Lege velden krijgen in het document de tekst [in te vullen].</p>
       {templates?.length === 0 && (
-        <p className="empty">Er zijn nog geen templates. <a href="#/templates">Voeg een Word-bestand toe</a></p>
+        <p className="empty">Er zijn nog geen templates. <Link to="/templates">Voeg een Word-bestand toe</Link></p>
       )}
       <ul className="doc-list">
         {templates?.map((template) => (
@@ -167,9 +201,13 @@ export function DocumentPanel({ store, item, flush }: PanelProps) {
           <ul className="files">
             {documents.map((document) => (
               <li key={document.id}>
-                <button className="link" onClick={() => downloadDocx(document.fileName, document.data)}>
-                  {document.fileName}
-                </button>
+                {document.url ? (
+                  <WordLink url={document.url}>{document.fileName}</WordLink>
+                ) : (
+                  <button className="link" onClick={() => void download(document)}>
+                    {document.fileName}
+                  </button>
+                )}
                 <span>
                   {new Date(document.createdAt).toLocaleString('nl-BE', { dateStyle: 'short', timeStyle: 'short' })}
                 </span>

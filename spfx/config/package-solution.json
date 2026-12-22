@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "Interventies",
+    "id": "8da310c5-c5a9-4d6a-b6b9-564f35aa79a4",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Interventies registreren en Word-documenten genereren"
+      },
+      "longDescription": {
+        "default": "Registreert interventies in een SharePoint-lijst en vult Word-templates in. Alle gegevens blijven op de site waar de app staat."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Interventies",
+        "description": "Webonderdeel Interventies",
+        "id": "6781c6b5-1373-4f26-8288-878a76978074",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/interventies.sppkg"
+  }
+}

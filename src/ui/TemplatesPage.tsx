@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { COMPUTED, SECTIONS } from '../config/schema';
 import { inspectTemplate, TemplateError } from '../documents/engine';
-import { newId } from '../domain/interventions';
 import type { Template } from '../domain/types';
-import type { Store } from '../storage/store';
+import { errorText, type Store } from '../storage/store';
+import { useConfirm } from './confirm';
+import { WordLink } from './DocumentPanel';
 import { downloadDocx } from './download';
 
 function TemplateRow({ template, onDelete }: { template: Template; onDelete(): void }) {
@@ -35,9 +36,15 @@ function TemplateRow({ template, onDelete }: { template: Template; onDelete(): v
         )}
       </div>
       <div className="template-actions">
-        <button className="secondary" onClick={() => downloadDocx(`${template.name}.docx`, template.data)}>
-          Downloaden<span className="visually-hidden">: {template.name}</span>
-        </button>
+        {template.url ? (
+          <WordLink url={template.url}>
+            Openen in Word<span className="visually-hidden">: {template.name}</span>
+          </WordLink>
+        ) : (
+          <button className="secondary" onClick={() => downloadDocx(`${template.name}.docx`, template.data)}>
+            Downloaden<span className="visually-hidden">: {template.name}</span>
+          </button>
+        )}
         <button className="danger" onClick={onDelete}>
           Verwijderen<span className="visually-hidden">: {template.name}</span>
         </button>
@@ -58,12 +65,13 @@ function Tag({ tag, label }: { tag: string; label: string }) {
 export function TemplatesPage({ store }: { store: Store }) {
   const [templates, setTemplates] = useState<Template[]>();
   const [errors, setErrors] = useState<string[]>([]);
+  const confirm = useConfirm();
 
   const reload = useCallback(async () => {
     try {
       setTemplates(await store.listTemplates());
-    } catch {
-      setErrors(['De templates konden niet geladen worden. Herlaad de pagina.']);
+    } catch (error) {
+      setErrors([errorText(error, 'De templates konden niet geladen worden. Herlaad de pagina.')]);
     }
   }, [store]);
   useEffect(() => void reload(), [reload]);
@@ -76,10 +84,13 @@ export function TemplatesPage({ store }: { store: Store }) {
         inspectTemplate(data);
         const name = file.name.replace(/\.docx$/i, '');
         const current = (await store.listTemplates()).find((t) => t.name.toLowerCase() === name.toLowerCase());
-        if (current && !window.confirm(`Er is al een template "${current.name}". Vervangen door dit bestand?`)) continue;
-        await store.saveTemplate({ id: current?.id ?? newId(), name, data, updatedAt: new Date().toISOString() });
+        if (current) {
+          const text = `Er is al een template "${current.name}". Vervangen door dit bestand?`;
+          if (!(await confirm({ text, action: 'Vervangen' }))) continue;
+        }
+        await store.saveTemplate(name, data);
       } catch (error) {
-        const reason = error instanceof TemplateError ? error.message : 'Het bestand kon niet bewaard worden.';
+        const reason = error instanceof TemplateError ? error.message : errorText(error, 'Het bestand kon niet bewaard worden.');
         problems.push(`${file.name} is niet toegevoegd. ${reason}`);
       }
     }
@@ -88,9 +99,15 @@ export function TemplatesPage({ store }: { store: Store }) {
   }
 
   async function remove(template: Template) {
-    if (!window.confirm(`Template "${template.name}" verwijderen? Gemaakte documenten blijven bestaan.`)) return;
-    await store.deleteTemplate(template.id);
-    await reload();
+    const text = `Template "${template.name}" verwijderen? Gemaakte documenten blijven bestaan.`;
+    if (!(await confirm({ text, action: 'Verwijderen' }))) return;
+    try {
+      await store.deleteTemplate(template.id);
+      setErrors([]);
+      await reload();
+    } catch (error) {
+      setErrors([errorText(error, 'De template kon niet verwijderd worden.')]);
+    }
   }
 
   return (

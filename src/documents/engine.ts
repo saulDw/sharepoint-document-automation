@@ -166,16 +166,3 @@ export function renderDocument(template: ArrayBuffer, data: TemplateData): Array
     throw toTemplateError(error);
   }
 }
-
-/** Builds a file name that SharePoint and Windows accept and that is not taken yet. */
-export function documentFileName(reference: string, templateName: string, taken: string[]): string {
-  const base = [reference, templateName]
-    .map((part) => part.replace(/["*:<>?/\\|#%\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim())
-    .filter(Boolean)
-    .join(' - ')
-    .slice(0, 120);
-  const used = new Set(taken.map((name) => name.toLowerCase()));
-  let name = `${base}.docx`;
-  for (let n = 2; used.has(name.toLowerCase()); n += 1) name = `${base} (${n}).docx`;
-  return name;
-}

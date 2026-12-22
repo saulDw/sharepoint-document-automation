@@ -1,39 +1,27 @@
-import { useEffect, useState } from 'react';
 import type { Store } from '../storage/store';
+import { ConfirmProvider } from './confirm';
 import { InterventionList } from './InterventionList';
 import { InterventionPage } from './InterventionPage';
+import { Link, useRouter } from './router';
 import { TemplatesPage } from './TemplatesPage';
 
-function useHash(): string {
-  const [hash, setHash] = useState(window.location.hash);
-  useEffect(() => {
-    const update = () => {
-      setHash(window.location.hash);
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener('hashchange', update);
-    return () => window.removeEventListener('hashchange', update);
-  }, []);
-  return hash;
-}
-
 export function App({ store }: { store: Store }) {
-  const hash = useHash();
-  const interventionId = /^#\/interventie\/(.+)$/.exec(hash)?.[1];
-  const onTemplates = hash === '#/templates';
+  const { path } = useRouter();
+  const interventionId = /^\/interventie\/(.+)$/.exec(path)?.[1];
+  const onTemplates = path === '/templates';
 
   return (
-    <>
+    <ConfirmProvider>
       <header className="bar">
-        <nav aria-label="Hoofdmenu">
-          <a href="#/" aria-current={onTemplates ? undefined : 'page'}>
+        <nav aria-label="Interventies">
+          <Link to="/" current={!onTemplates}>
             Interventies
-          </a>
-          <a href="#/templates" aria-current={onTemplates ? 'page' : undefined}>
+          </Link>
+          <Link to="/templates" current={onTemplates}>
             Templates
-          </a>
+          </Link>
         </nav>
-        <p>Testversie: gegevens staan alleen in deze browser</p>
+        {store.kind === 'browser' && <p>Testversie: gegevens staan alleen in deze browser</p>}
       </header>
       <main>
         {onTemplates ? (
@@ -44,6 +32,6 @@ export function App({ store }: { store: Store }) {
           <InterventionList store={store} />
         )}
       </main>
-    </>
+    </ConfirmProvider>
   );
 }

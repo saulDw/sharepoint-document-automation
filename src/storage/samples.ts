@@ -1,8 +1,8 @@
 import handover from '../assets/templates/Overgavedocument.docx?inline';
 import report from '../assets/templates/Verslag.docx?inline';
 import interimReport from '../assets/templates/Voorlopig verslag.docx?inline';
-import { createIntervention, newId } from '../domain/interventions';
-import type { Intervention, Template } from '../domain/types';
+import { createIntervention } from '../domain/interventions';
+import type { Intervention } from '../domain/types';
 
 const SAMPLES: [string, string][] = [
   ['Voorlopig verslag', interimReport],
@@ -15,9 +15,8 @@ function decodeDataUrl(url: string): ArrayBuffer {
   return Uint8Array.from(binary, (c) => c.charCodeAt(0)).buffer;
 }
 
-export async function loadSampleTemplates(): Promise<Template[]> {
-  const updatedAt = new Date().toISOString();
-  return SAMPLES.map(([name, url]) => ({ id: newId(), name, data: decodeDataUrl(url), updatedAt }));
+export function sampleTemplates(): { name: string; data: ArrayBuffer }[] {
+  return SAMPLES.map(([name, url]) => ({ name, data: decodeDataUrl(url) }));
 }
 
 export function sampleIntervention(): Intervention {

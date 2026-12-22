@@ -41,3 +41,9 @@ export function matchesSearch(item: Intervention, query: string): boolean {
     .split(/\s+/)
     .every((word) => haystack.includes(word));
 }
+
+/** Newest date first; interventions without a date come last. */
+export function sortByDate(items: Intervention[]): Intervention[] {
+  const sortKey = (item: Intervention) => `${item.values.datum ?? ''} ${item.createdAt}`;
+  return [...items].sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
+}

@@ -1,26 +1,34 @@
 import { useEffect, useState } from 'react';
 import { formatDate } from '../documents/data';
-import { createIntervention, matchesSearch } from '../domain/interventions';
+import { matchesSearch, sortByDate } from '../domain/interventions';
 import { STATUS_LABELS, type Intervention, type Status } from '../domain/types';
-import type { Store } from '../storage/store';
+import { errorText, type Store } from '../storage/store';
+import { Link, useRouter } from './router';
 
 export function InterventionList({ store }: { store: Store }) {
   const [items, setItems] = useState<Intervention[]>();
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<Status | 'all'>('all');
   const [error, setError] = useState('');
+  const [creating, setCreating] = useState(false);
+  const { navigate } = useRouter();
 
   useEffect(() => {
-    store.listInterventions().then(setItems, () => setError('De interventies konden niet geladen worden. Herlaad de pagina.'));
+    store.listInterventions().then(
+      (loaded) => setItems(sortByDate(loaded)),
+      (reason) => setError(errorText(reason, 'De interventies konden niet geladen worden. Herlaad de pagina.')),
+    );
   }, [store]);
 
   async function create() {
+    setCreating(true);
+    setError('');
     try {
-      const item = createIntervention(await store.listInterventions());
-      await store.saveIntervention(item);
-      window.location.hash = `#/interventie/${item.id}`;
-    } catch {
-      setError('De interventie kon niet aangemaakt worden. Controleer of er nog schijfruimte vrij is.');
+      const item = await store.createIntervention();
+      navigate(`/interventie/${item.id}`);
+    } catch (reason) {
+      setError(errorText(reason, 'De interventie kon niet aangemaakt worden. Controleer of er nog schijfruimte vrij is.'));
+      setCreating(false);
     }
   }
 
@@ -39,7 +47,7 @@ export function InterventionList({ store }: { store: Store }) {
     <div className="page">
       <div className="page-head">
         <h1>Interventies</h1>
-        <button className="primary" onClick={create}>
+        <button className="primary" disabled={creating} onClick={() => void create()}>
           Nieuwe interventie
         </button>
       </div>
@@ -73,7 +81,7 @@ export function InterventionList({ store }: { store: Store }) {
         <ul className="jobs">
           {visible.map((item) => (
             <li key={item.id}>
-              <a href={`#/interventie/${item.id}`}>
+              <Link to={`/interventie/${item.id}`}>
                 <span className="job-ref">{item.values.referentie || 'Zonder referentie'}</span>
                 <span className="job-main">
                   <strong>{item.values.titel || 'Nog geen omschrijving'}</strong>
@@ -81,7 +89,7 @@ export function InterventionList({ store }: { store: Store }) {
                 </span>
                 <span className="job-date">{formatDate(item.values.datum ?? '')}</span>
                 <span className={`status status-${item.status}`}>{STATUS_LABELS[item.status]}</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

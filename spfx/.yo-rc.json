@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "interventies",
+    "environment": "spo",
+    "packageManager": "npm",
+    "useGulp": false,
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "Interventies",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.24.0",
+    "sdksVersions": {},
+    "version": "1.24.1",
+    "libraryName": "interventies",
+    "libraryId": "8da310c5-c5a9-4d6a-b6b9-564f35aa79a4",
+    "solutionShortDescription": "interventies description",
+    "skipFeatureDeployment": true
+  }
+}

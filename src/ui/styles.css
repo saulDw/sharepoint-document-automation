@@ -1,11 +1,4 @@
-@font-face {
-  font-family: 'Atkinson Hyperlegible Next';
-  font-weight: 200 800;
-  font-display: swap;
-  src: url('@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');
-}
-
-:root {
+:root, :host {
   --ground: #e9eff1;
   --paper: #ffffff;
   --ink: #15323d;
@@ -19,8 +12,10 @@
 }
 
 * { box-sizing: border-box; }
-body {
-  margin: 0;
+body { margin: 0; }
+.app { all: initial; display: block; } /* nothing inherited from SharePoint */
+body, .app {
+  container-type: inline-size;
   background: var(--ground);
   color: var(--ink);
   font: 400 1rem/1.5 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
@@ -39,8 +34,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .error { color: var(--red); }
 .success { color: var(--green); }
 .warning { width: fit-content; padding: 0 0.4rem; background: var(--marker); color: var(--ink); }
+.banner { width: 100%; margin-bottom: 1.25rem; padding: 0.7rem 1rem; }
+.error.banner { background: #fbe9e9; }
 .empty { padding: 2.5rem 0; color: var(--muted); }
 .hint { color: var(--muted); font-size: 0.9rem; }
+
+dialog { max-width: min(28rem, calc(100vw - 2rem)); padding: 1.5rem; border: 0; border-radius: 4px; color: inherit; box-shadow: 0 8px 32px rgb(21 50 61 / 0.35); }
+dialog::backdrop { background: rgb(21 50 61 / 0.5); }
+dialog div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
+.setup { display: grid; justify-items: start; gap: 1rem; }
+.setup p { max-width: 65ch; }
 
 /* Header */
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding: 0 2rem; background: var(--ink); color: #fff; }
@@ -150,11 +153,11 @@ textarea { resize: vertical; }
 .reference th { width: 45%; padding-right: 1rem; }
 code { font: inherit; font-weight: 600; color: var(--petrol-deep); overflow-wrap: anywhere; user-select: all; }
 
-@media (max-width: 62rem) {
+@container (max-width: 58rem) {
   .workspace, .template-layout { grid-template-columns: minmax(0, 1fr); }
   .documents { position: static; max-height: none; }
 }
-@media (max-width: 40rem) {
+@container (max-width: 40rem) {
   .bar { padding: 0 1rem; }
   .page { padding: 1.25rem 1rem 3rem; }
   .form section { padding: 1.1rem 1rem; }
