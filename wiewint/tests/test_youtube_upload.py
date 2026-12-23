@@ -16,3 +16,11 @@ def test_title_and_body(tmp_path):
     b = Y.body(m, "2026-12-14T17:00:00Z")
     assert b["status"] == {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "publishAt": "2026-12-14T17:00:00Z"}
     assert b["snippet"]["categoryId"] == "15"
+
+
+def test_population_title(tmp_path):
+    import youtube_upload as yu
+    mp4 = tmp_path / "pop_elephant.mp4"
+    mp4.write_bytes(b"")
+    mp4.with_suffix(".txt").write_text("Which Country Has The Most Elephants? 🌍 Watch until #1 👇\n\n#animals #shorts\n")
+    assert yu.video_meta(mp4)["title"] == "Which Country Has The Most Elephants? 🌍 #shorts"
