@@ -167,6 +167,8 @@ def scene_image(key: str, s: dict, t: float, dur: float) -> np.ndarray:
     pan = 24 * (p - 0.5) * s.get("push", 1)
     img = cv2.warpAffine(bg, affine(W / 2, H / 2, z, dx=pan), (W, H), flags=cv2.INTER_LINEAR,
                          borderMode=cv2.BORDER_REFLECT)
+    if "stars" in fx:                      # stars belong behind the animal
+        img = particles(img, "stars", t)
     if fg.any():
         cam = np.vstack([affine(W / 2, H / 2, z * (1 + 0.03 * p), dx=1.6 * pan), [0, 0, 1]])
         if move == "stand":                  # feet stay put, the chest breathes, a small nod
@@ -185,14 +187,15 @@ def scene_image(key: str, s: dict, t: float, dur: float) -> np.ndarray:
             gx, gy, r = s["glow"][0] * W, s["glow"][1] * H, s["glow"][2] * W
             gx, gy = m @ np.array([gx, gy, 1])
             yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-            g = np.exp(-((xx - gx) ** 2 + (yy - gy) ** 2) / (2 * r * r)) * (0.55 + 0.25 * np.sin(2.4 * t))
-            f[..., :3] += g[..., None] * np.array((255, 170, 60), np.float32) * (f[..., 3:] / 255)
+            g = np.exp(-((xx - gx) ** 2 + (yy - gy) ** 2) / (2 * r * r)) * (0.72 + 0.2 * np.sin(2.4 * t))
+            g = np.clip(g, 0, 1)[..., None]     # blend, not add: white feathers would clip and hide it
+            f[..., :3] = f[..., :3] * (1 - g) + g * np.array((255, 176, 62), np.float32) * (f[..., 3:] / 255)
         img = img * (1 - f[..., 3:] / 255) + f[..., :3]
     for k in fx:
         if k == "lightning":
             b = sum(np.exp(-(t - f0) / 0.12) for f0 in FLASHES if t >= f0)
             img = img + 110 * min(b, 1.0)
-        else:
+        elif k != "stars":
             img = particles(img, k, t)
     return np.clip(img, 0, 255)
 
