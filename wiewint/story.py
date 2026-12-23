@@ -31,7 +31,7 @@ OUT = HERE / "out" / "videos"
 W, H, FPS = 1080, 1920, 30
 MIN_LEN = 62.0          # TikTok's Creator Rewards needs more than one minute
 LEAD, TAIL, FADE = 0.35, 0.55, 0.4
-CTA = 3.0               # closing question, over the last scene
+OUTRO = 1.2             # the last picture holds a moment after the last word
 
 
 def load(key: str) -> dict:
@@ -43,7 +43,7 @@ def pic(key: str, image: str) -> Path:
 
 
 def missing(key: str) -> list[str]:
-    return [s["image"] for s in load(key)["scenes"] if not pic(key, s["image"]).exists()]
+    return [s["image"] for s in load(key)["scenes"] if "src" not in s and not pic(key, s["image"]).exists()]
 
 
 # ----------------------------------------------------------------------------- pictures
@@ -73,8 +73,8 @@ def cut(key: str):
     from rembg import new_session, remove
     ses = new_session("isnet-general-use")
     for s in load(key)["scenes"]:
-        p = pic(key, s["image"])
-        fg, bg = p.with_name(p.stem + "_fg.png"), p.with_name(p.stem + "_bg.png")
+        p = pic(key, s.get("src", s["image"]))        # `src`: another shot (crop) of an earlier picture
+        fg, bg = pic(key, s["image"] + "_fg"), pic(key, s["image"] + "_bg")
         if not p.exists() or (bg.exists() and bg.stat().st_mtime > p.stat().st_mtime):
             continue
         im = Image.open(p).convert("RGB")
@@ -94,12 +94,12 @@ def cut(key: str):
 
 @lru_cache(maxsize=4)
 def layers(key: str, image: str):
-    p = pic(key, image)
+    p = pic(key, image + "_bg")
     if not p.exists():                       # placeholder so the timing can be judged before every picture is there
         bg = np.full((H, W, 3), (38, 40, 56), np.float32)
         return bg, np.zeros((H, W, 4), np.float32), (W / 2, H / 2, H / 2)
-    bg = np.array(Image.open(p.with_name(p.stem + "_bg.png")).convert("RGB")).astype(np.float32)
-    fg = np.array(Image.open(p.with_name(p.stem + "_fg.png"))).astype(np.float32)
+    bg = np.array(Image.open(p).convert("RGB")).astype(np.float32)
+    fg = np.array(Image.open(pic(key, image + "_fg"))).astype(np.float32)
     fg[..., :3] *= fg[..., 3:] / 255.0       # premultiplied: no halo when warped
     ys, xs = np.where(fg[..., 3] > 128)
     return bg, fg, ((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, float(ys.max())) if len(xs) else (0, 0, 0)
@@ -175,6 +175,9 @@ def scene_image(key: str, s: dict, t: float, dur: float) -> np.ndarray:
             own = affine(cx, foot, 1.0, sy=1 + 0.010 * np.sin(2 * np.pi * 0.55 * t), angle=0.7 * np.sin(1.1 * t))
         elif move == "peck":
             own = affine(cx, foot, 1.0, angle=-2.2 * max(0.0, np.sin(2 * np.pi * 0.9 * t)))
+        elif move == "creep":                # slow sneaking towards the camera's left, low and wavy
+            own = affine(cx, foot, 1 + 0.05 * p + 0.008 * np.sin(2 * np.pi * 0.8 * t), angle=0.8 * np.sin(2.1 * t),
+                         dx=40 - 80 * p, dy=5 * np.sin(2 * np.pi * 0.8 * t))
         else:                                # fly
             if "wing" in s:
                 fg = flap(fg, t, s["wing"])
@@ -215,7 +218,7 @@ class Story:
         lines = [voice.Line(s["image"], s["say"]) for s in self.d["scenes"]]
         voice.synthesize(lines, voice=self.d.get("voice", voice.VOICE), speed=self.d.get("speed", 0.95))
         need = [LEAD + ln.duration + TAIL for ln in lines]
-        need[-1] += CTA
+        need[-1] += OUTRO
         extra = max(0.0, MIN_LEN - sum(need)) / len(need)
         self.segs, t = [], 0.0
         for s, ln, n in zip(self.d["scenes"], lines, need):
@@ -255,12 +258,6 @@ class Story:
             box = M.rounded(tag.width + 60, 92, 46, (12, 12, 18, 190))
             M.paste(canvas, box, W / 2, 250, alpha=M.clamp(u / 0.3))
             M.paste(canvas, tag, W / 2, 250, alpha=M.clamp(u / 0.3))
-        left = g.dur - u
-        if i == len(self.segs) - 1 and left < CTA:
-            a = M.clamp((CTA - left) / 0.3)
-            for j, ln in enumerate(self.d["cta"]):
-                M.paste(canvas, M.text_fit(ln, 84, 960, M.GOLD if j else M.WHITE, stroke=6), W / 2, 1440 + 115 * j,
-                        alpha=a)
 
     # ------------------------------------------------------------------ sound
     def audio(self) -> np.ndarray:

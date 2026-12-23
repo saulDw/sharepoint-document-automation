@@ -115,6 +115,9 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - Pictures: Qwen-Image on a free Hugging Face Space, ~5 a day (`--pictures`, rerun next day for the rest; prompts
   in `stories.json`). Animation is local: cut-out + filled background, wing beat (`wing`), rain/snow/stars, glow.
 - `python3 story.py godwit --pictures | --storyboard | --preview 12`, then without flags → `story_<key>.mp4`.
+- The user's brief for new stories: **exciting and engaging first**, based on true events. Telling may be dramatized
+  (tension, thoughts, atmosphere), but never invent the key facts, and say "inspired by a true story" in the
+  description when something is dramatized. No closing question or "which animal next?" text: we pick the stories.
 - Mix formats: stories, "Who wins?"/FFA, towers, quizzes; never the same format two days in a row.
 
 ## YouTube upload

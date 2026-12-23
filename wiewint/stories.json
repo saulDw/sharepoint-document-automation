@@ -42,8 +42,8 @@
      "stars"
     ],
     "glow": [
-     0.52,
-     0.52,
+     0.3,
+     0.5,
      0.13
     ],
     "push": -1,
@@ -98,7 +98,12 @@
      6,
      8
     ],
-    "prompt": "a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, slim, tired half-closed eyes, wings spread wide, gliding alone above a perfectly calm endless ocean at night under a brilliant Milky Way, stars reflected in the water, peaceful."
+    "prompt": "a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, slim, tired half-closed eyes, wings spread wide, gliding alone above a perfectly calm endless ocean at night under a brilliant Milky Way, stars reflected in the water, peaceful.",
+    "wing": [
+     0.42,
+     0.53,
+     0.38
+    ]
    },
    {
     "image": "08_thin",
@@ -113,7 +118,12 @@
      9,
      11
     ],
-    "prompt": "Close-up of a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, now thin and exhausted with ruffled feathers, flying with determination toward a warm orange sunrise, a faint coastline appearing on the horizon."
+    "prompt": "Close-up of a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, now thin and exhausted with ruffled feathers, flying with determination toward a warm orange sunrise, a faint coastline appearing on the horizon.",
+    "wing": [
+     0.42,
+     0.53,
+     0.38
+    ]
    },
    {
     "image": "09_beach",
@@ -134,10 +144,6 @@
    "Live Science: how juveniles navigate on the first trip is not known"
   ],
   "summary": "B6 was a few months old when it flew 13,560 km from Alaska to Tasmania in 11 days, without a single stop.",
-  "cta": [
-   "WHICH ANIMAL'S STORY",
-   "SHOULD WE TELL NEXT?"
-  ],
   "chords": "hope",
   "speed": 0.95,
   "hashtags": [
@@ -148,6 +154,232 @@
    "wildlife",
    "animalstory",
    "shorts"
+  ]
+ },
+ "inky": {
+  "title": "The octopus who broke out",
+  "structure": "heist movie: the target, the plan, the job, the getaway",
+  "summary": "One night in 2016, Inky the octopus escaped from the National Aquarium of New Zealand through a drainpipe to the sea. Inspired by a true story: the route is what staff pieced together from the trail, the rest of the telling is dramatized.",
+  "style": "Storybook 3D animated film still, cinematic heist movie lighting, vertical composition, no text, no letters.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "chords": "mystery",
+  "hashtags": [
+   "octopus",
+   "inky",
+   "animals",
+   "truestory",
+   "escape",
+   "ocean",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_eye",
+    "src": "02_tank",
+    "crop": [
+     0.2,
+     0.25,
+     0.8,
+     0.85
+    ],
+    "say": "The morning staff find the tank. Empty. The prisoner is gone.",
+    "tag": "NEW ZEALAND, 2016",
+    "push": 1
+   },
+   {
+    "image": "02_tank",
+    "say": "His name is Inky. Eight arms. No bones. And a brain built for trouble.",
+    "move": "fly",
+    "amp": 22,
+    "prompt": "Inky, a chubby orange-brown octopus with big clever mischievous eyes and long curling arms with pale suckers, floating inside a large aquarium tank at night, pressing two arms against the glass, blue moody light, dark empty aquarium hall reflected in the glass."
+   },
+   {
+    "image": "03_lid",
+    "say": "Night falls. The lights go out. And above him, somebody has made one tiny mistake. The lid is not quite closed.",
+    "tag": "THE MISTAKE",
+    "push": -1,
+    "prompt": "Looking up from inside a dark aquarium tank through the water at a heavy metal lid left slightly open, a thin beam of bright moonlight shining through the narrow gap, one orange-brown octopus arm with pale suckers reaching up towards the gap, suspense."
+   },
+   {
+    "image": "04_climb",
+    "say": "One arm finds the gap. Then another. An octopus can squeeze through almost any hole its beak can fit through.",
+    "tag": "THE BREAKOUT",
+    "move": "creep",
+    "prompt": "Inky, a chubby orange-brown octopus with big clever mischievous eyes and long curling arms with pale suckers, squeezing out of a narrow gap under the metal lid of a glass aquarium tank at night, arms gripping the rim, water dripping down the glass, dramatic spotlight, tension."
+   },
+   {
+    "image": "05_floor",
+    "say": "He drops to the floor. No water. Every second counts now. He drags himself across the room, metre by metre.",
+    "tag": "NO WATER",
+    "move": "creep",
+    "prompt": "Inky, a chubby orange-brown octopus with big clever mischievous eyes and long curling arms with pale suckers, crawling across the wet shiny floor of a dark empty aquarium hall at night, leaving a trail of water behind, red exit light glow in the background, low camera angle, tension."
+   },
+   {
+    "image": "06_stare",
+    "src": "05_floor",
+    "crop": [
+     0.15,
+     0.2,
+     0.75,
+     0.8
+    ],
+    "say": "A guard? A footstep? Nothing. Keep moving.",
+    "move": "creep"
+   },
+   {
+    "image": "07_drain",
+    "say": "And there it is. A drain. Barely wider than a hand. Behind it, fifty metres of pitch black pipe.",
+    "tag": "THE WAY OUT",
+    "move": "creep",
+    "prompt": "Inky, a chubby orange-brown octopus with big clever mischievous eyes and long curling arms with pale suckers, slipping head first into a small round open drain hole in a wet tiled floor at night, only half of the body still visible, last look back over the shoulder, mischievous, moody blue light."
+   },
+   {
+    "image": "08_track",
+    "src": "05_floor",
+    "crop": [
+     0.0,
+     0.3,
+     0.7,
+     1.0
+    ],
+    "say": "In the morning, all that is left is a wet trail across the floor. It ends at the drain.",
+    "push": -1
+   },
+   {
+    "image": "09_sea",
+    "say": "And that pipe? It leads straight to the Pacific Ocean. They never saw Inky again.",
+    "tag": "FREE",
+    "move": "fly",
+    "amp": 30,
+    "fx": [
+     "motes"
+    ],
+    "prompt": "Inky, a chubby orange-brown octopus with big clever mischievous eyes and long curling arms with pale suckers, swimming happily into the vast open blue ocean out of a dark round pipe opening in a rocky wall behind, rays of sunlight from above, small fish, freedom, joyful."
+   }
+  ],
+  "sources": [
+   "National Geographic 2016: Inky's daring escape shows how smart octopuses are",
+   "NPR 2016: Inky the octopus's great escape",
+   "RNZ and NZ Herald / Hawke's Bay Today, April 2016 (lid left ajar, water trail, 50 m drainpipe to the sea)"
+  ]
+ },
+ "tsavo": {
+  "title": "The lions that stopped a railway",
+  "structure": "night-by-night thriller told by the hunted, ends in a museum",
+  "summary": "In 1898 two lions brought the building of a railway bridge in Kenya to a halt for months. Inspired by a true story: atmosphere and details of the telling are dramatized.",
+  "style": "Storybook 3D animated film still, dark suspense thriller lighting, vertical composition, no blood, no text, no letters.",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "chords": "mystery",
+  "hashtags": [
+   "lions",
+   "tsavo",
+   "truestory",
+   "history",
+   "animals",
+   "thriller",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_eyes",
+    "src": "03_camp",
+    "crop": [
+     0.0,
+     0.35,
+     0.65,
+     1.0
+    ],
+    "say": "Do not leave your tent tonight. They are back.",
+    "tag": "KENYA, 1898",
+    "push": 1
+   },
+   {
+    "image": "02_bridge",
+    "say": "Thousands of men came to East Africa to build a railway. At the Tsavo river, nobody told them who already lived there.",
+    "tag": "TSAVO RIVER",
+    "push": -1,
+    "fx": [
+     "motes"
+    ],
+    "prompt": "An unfinished 1890s iron railway bridge on stone pillars over a wide brown river in the Kenyan savanna at sunset, small white tents on the river bank, no people, long shadows, ominous."
+   },
+   {
+    "image": "03_camp",
+    "say": "Two lions. Both males. Neither had a mane. And they hunted together, in silence, at night.",
+    "move": "creep",
+    "prompt": "a huge maneless male lion with scarred tawny fur and pale glowing eyes, prowling low through tall dry grass at night toward the camera, white canvas tents with faint lantern light far behind, moonlight, suspense."
+   },
+   {
+    "image": "04_thorns",
+    "say": "The men built walls of thorns. They lit fires. They sat awake, listening. The lions came anyway.",
+    "tag": "NIGHT AFTER NIGHT",
+    "fx": [
+     "stars"
+    ],
+    "prompt": "A ring of thorny branches as a fence around white canvas tents at night on the savanna, a big campfire burning, huge shadow of a lion cast on the side of a tent, no people, suspense."
+   },
+   {
+    "image": "05_close",
+    "src": "03_camp",
+    "crop": [
+     0.2,
+     0.15,
+     0.8,
+     0.75
+    ],
+    "say": "Traps failed. Bullets missed. The workers began to whisper. These are not lions. These are demons.",
+    "move": "creep"
+   },
+   {
+    "image": "06_train",
+    "say": "Hundreds of men fled. And the greatest railway project in East Africa simply stopped.",
+    "tag": "WORK STOPS",
+    "push": -1,
+    "prompt": "An old 1890s steam train leaving into the distance through the Kenyan savanna at dusk under heavy dark clouds, smoke trail, abandoned tools and railway sleepers in the foreground, no people, dramatic."
+   },
+   {
+    "image": "07_shadow",
+    "src": "04_thorns",
+    "crop": [
+     0.15,
+     0.1,
+     0.75,
+     0.7
+    ],
+    "say": "One man stayed. The engineer, John Patterson. Night after night he waited in the dark, on a shaky wooden platform. Until he realised. The lion was now hunting him.",
+    "fx": [
+     "stars"
+    ]
+   },
+   {
+    "image": "08_dawn",
+    "src": "02_bridge",
+    "crop": [
+     0.1,
+     0.1,
+     0.8,
+     0.8
+    ],
+    "say": "In December, after nine months of terror, both lions were dead. The bridge was finished.",
+    "tag": "DECEMBER 1898",
+    "fx": [
+     "motes"
+    ]
+   },
+   {
+    "image": "09_museum",
+    "say": "Scientists think they killed around thirty five people. And you can still look them in the eye. They are in a museum in Chicago.",
+    "tag": "CHICAGO, TODAY",
+    "prompt": "Two maneless male lions standing side by side as a museum exhibit on a sandy display with dry grass inside a large dark natural history museum hall, warm spotlights, visitors' empty hall, mysterious."
+   }
+  ],
+  "sources": [
+   "Smithsonian Magazine: Man-Eaters of Tsavo",
+   "National Geographic 2009 / UC Santa Cruz 2009: about 35 people, not 135 (isotope study)",
+   "Field Museum, Chicago: the Tsavo lions",
+   "J. H. Patterson, The Man-eaters of Tsavo (1907)"
   ]
  }
 }

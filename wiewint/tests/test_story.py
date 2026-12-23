@@ -10,11 +10,11 @@ STORIES = json.loads((Path(story.__file__).parent / "stories.json").read_text())
 @pytest.mark.parametrize("key", STORIES)
 def test_story_is_complete(key):
     d = STORIES[key]
-    assert d["sources"] and d["structure"] and d["title"] and d["summary"] and d["cta"]
+    assert d["sources"] and d["structure"] and d["title"] and d["summary"]
     names = [s["image"] for s in d["scenes"]]
     assert len(names) == len(set(names))
     for s in d["scenes"]:
-        assert s["say"] and s["prompt"]
+        assert s["say"] and (s.get("prompt") or s["src"] in names)
         x0, y0, x1, y1 = s.get("crop", [0, 0, 1, 1])
         assert abs((x1 - x0) - (y1 - y0)) < 1e-6      # keeps the 9:16 shape
 
