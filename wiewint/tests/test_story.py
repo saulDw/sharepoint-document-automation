@@ -1,0 +1,35 @@
+import json
+from pathlib import Path
+
+import pytest
+
+story = pytest.importorskip("story")
+STORIES = json.loads((Path(story.__file__).parent / "stories.json").read_text())
+
+
+@pytest.mark.parametrize("key", STORIES)
+def test_story_is_complete(key):
+    d = STORIES[key]
+    assert d["sources"] and d["structure"] and d["title"] and d["summary"] and d["cta"]
+    names = [s["image"] for s in d["scenes"]]
+    assert len(names) == len(set(names))
+    for s in d["scenes"]:
+        assert s["say"] and s["prompt"]
+        x0, y0, x1, y1 = s.get("crop", [0, 0, 1, 1])
+        assert abs((x1 - x0) - (y1 - y0)) < 1e-6      # keeps the 9:16 shape
+
+
+def test_structures_are_not_reused():
+    st = [d["structure"] for d in STORIES.values()]
+    assert len(st) == len(set(st))
+
+
+def test_affine_keeps_the_anchor():
+    m = story.affine(100, 200, 1.3, angle=20)
+    assert m @ [100, 200, 1] == pytest.approx([100, 200])
+
+
+def test_description_has_sources():
+    for d in STORIES.values():
+        txt = story.description(d)
+        assert all(s in txt for s in d["sources"]) and len(txt) < 5000

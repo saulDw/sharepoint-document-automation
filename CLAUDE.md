@@ -108,6 +108,15 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - `python3 population.py elephant --storyboard` / `python3 population.py elephant` → `out/videos/pop_<animal>.mp4`.
 - Web research: only WebSearch works here (ourworldindata.org, iucn.org etc. are blocked for fetching).
 
+## Animal stories (format 4, the main format)
+- `wiewint/story.py` + `wiewint/stories.json`: narrated true stories (evolution, migration, behaviour...).
+  **Every story needs its own `structure`** (survival story, first person, countdown, heist, detective...): never
+  reuse an earlier one. A recurring style or character is fine. Facts only with `sources`; estimates say so.
+- Pictures: Qwen-Image on a free Hugging Face Space, ~5 a day (`--pictures`, rerun next day for the rest; prompts
+  in `stories.json`). Animation is local: cut-out + filled background, wing beat (`wing`), rain/snow/stars, glow.
+- `python3 story.py godwit --pictures | --storyboard | --preview 12`, then without flags → `story_<key>.mp4`.
+- Mix formats: stories, "Who wins?"/FFA, towers, quizzes; never the same format two days in a row.
+
 ## YouTube upload
 - `wiewint/youtube_upload.py` (YouTube Data API v3, OAuth device flow, plain `requests`).
   Needs `YT_CLIENT_ID` / `YT_CLIENT_SECRET` (OAuth client "TVs and Limited Input devices") as

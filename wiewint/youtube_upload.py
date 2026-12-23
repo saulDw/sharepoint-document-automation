@@ -52,6 +52,8 @@ def video_meta(mp4: Path) -> dict:
         stage, pair = head.split(": ", 1)
         stage = stage.replace("Animal World Cup – ", "")
         title = f"{pair}: who wins? 🏆 Animal World Cup {stage} #shorts"
+    elif mp4.name.startswith("story_"):
+        title = first + " #shorts"
     elif mp4.name.startswith("pop_"):
         # "Which Country Has The Most Elephants? 🌍 Watch until #1 ..." -> the question is the title
         title = first.split("?")[0].title() + "? 🌍 #shorts"
@@ -61,9 +63,9 @@ def video_meta(mp4: Path) -> dict:
 
 
 def queue() -> list[Path]:
-    """Videos to post, in order: the World Cup first (match order), then population rankings, then the rest."""
+    """Videos to post, in order: the World Cup first (match order), then stories, population rankings, then the rest."""
     done = set(load_state())
-    vids = (sorted(VIDEOS.glob("awc_*.mp4")) + sorted(VIDEOS.glob("pop_*.mp4"))
+    vids = (sorted(VIDEOS.glob("awc_*.mp4")) + sorted(VIDEOS.glob("story_*.mp4")) + sorted(VIDEOS.glob("pop_*.mp4"))
             + sorted((VIDEOS / "batch1").glob("*.mp4")))
     return [v for v in vids if v.with_suffix(".txt").exists() and str(v.relative_to(VIDEOS)) not in done]
 

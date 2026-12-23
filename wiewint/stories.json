@@ -1,25 +1,153 @@
 {
-  "godwit": {
-    "title": "The bird that did not stop",
-    "structure": "true survival story: opens in the storm, flashes back, ends on an open mystery",
-    "style": "Storybook 3D animated film still, soft painterly cinematic lighting, vertical composition, no text.",
-    "scenes": [
-      {"image": "01_storm", "say": "This bird is only a few months old. And it is about to break a world record."},
-      {"image": "02_alone", "say": "Weeks earlier, in Alaska. The adults have already flown south. Nobody stays behind to show B6 the way."},
-      {"image": "03_fat", "say": "So B6 does one thing. Eat. And eat. And eat."},
-      {"image": "04_xray", "say": "Before the big flight, more than half of a godwit's body can be fat. Its gut even shrinks. Pure fuel, less luggage."},
-      {"image": "05_takeoff", "say": "October 2022. B6 takes off. Ahead lies the largest ocean on Earth."},
-      {"image": "06_ocean", "say": "Day after day, the tracker shows the same thing. Still flying."},
-      {"image": "07_stars", "say": "No stops. No meals. Just wings, night after night."},
-      {"image": "08_thin", "say": "By the end, B6 has probably lost about half its weight."},
-      {"image": "09_beach", "say": "Eleven days. Thirteen thousand five hundred and sixty kilometres. Then, Tasmania. How did a bird that had never made the trip find the way? Scientists still aren't sure."}
+ "godwit": {
+  "title": "The bird that did not stop",
+  "structure": "true survival story: opens in the storm, flashes back, ends on an open mystery",
+  "style": "Storybook 3D animated film still, soft painterly cinematic lighting, vertical composition, no text.",
+  "scenes": [
+   {
+    "image": "01_storm",
+    "say": "This bird is only a few months old. And it is about to break a world record.",
+    "move": "fly",
+    "wing": [
+     0.4,
+     0.545,
+     0.38
     ],
-    "sources": [
-      "USGS Alaska Science Center: Juvenile bar-tailed godwit B6 sets world record (11 days, 8,425 miles)",
-      "BirdLife Australia: 13,560 km over 11 days; weight loss is an estimate by E. Woehler, BirdLife Tasmania",
-      "Piersma & Gill 1998, The Auk: Guts don't fly (fat about 55% of body mass, small digestive organs)",
-      "Conklin et al. 2026, Wader Study: juveniles leave up to six weeks after the adults",
-      "Live Science: how juveniles navigate on the first trip is not known"
-    ]
-  }
+    "fx": [
+     "rain",
+     "lightning"
+    ],
+    "prompt": "a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, tiny, wings spread wide, legs trailing behind, flying through a huge dark storm at night above giant ocean waves, rain, distant lightning, dramatic."
+   },
+   {
+    "image": "02_alone",
+    "say": "Weeks earlier, in Alaska. The adults have already flown south. Nobody stays behind to show B6 the way.",
+    "fx": [
+     "motes"
+    ],
+    "tag": "ALASKA",
+    "push": -1,
+    "prompt": "a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, long thin dark legs, a small metal ring on one leg, standing alone on a vast golden Alaskan tundra mudflat at sunset, looking up at a distant flock of birds flying away. Lonely, emotional."
+   },
+   {
+    "image": "03_fat",
+    "say": "So B6 does one thing. Eat. And eat. And eat.",
+    "move": "peck",
+    "prompt": "a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, very round and chubby like a ball, long thin dark legs, pushing its beak into wet mud on an Alaskan shore, small clams around it, funny and cute, cool morning light."
+   },
+   {
+    "image": "04_belly",
+    "say": "Before the big flight, more than half of a godwit's body can be fat. Its gut even shrinks. Pure fuel, less luggage.",
+    "fx": [
+     "stars"
+    ],
+    "glow": [
+     0.52,
+     0.52,
+     0.13
+    ],
+    "push": -1,
+    "prompt": "Side view of a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, extremely round and chubby like a ball, sleepy and content, standing on a mudflat at night under a big full moon, dark blue night tundra background."
+   },
+   {
+    "image": "05_takeoff",
+    "say": "October 2022. B6 takes off. Ahead lies the largest ocean on Earth.",
+    "move": "fly",
+    "wing": [
+     0.44,
+     0.46,
+     0.38
+    ],
+    "amp": 16,
+    "fx": [
+     "snow"
+    ],
+    "tag": "OCTOBER 2022",
+    "prompt": "a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, wings up, leaping into the air from a snowy Alaskan beach, first snowflakes, grey autumn sea ahead stretching to the horizon, seen from behind, brave mood."
+   },
+   {
+    "image": "06_ocean",
+    "say": "Day after day, the tracker shows the same thing. Still flying.",
+    "move": "fly",
+    "amp": 40,
+    "crop": [
+     0.24,
+     0.0,
+     1,
+     0.76
+    ],
+    "tag": "DAY {}",
+    "count": [
+     1,
+     5
+    ],
+    "push": -1,
+    "prompt": "Extreme aerial view from very high above an endless empty blue Pacific ocean with tiny scattered clouds, one single tiny brown shorebird with a long beak flying far below, enormous sense of scale and loneliness.",
+    "lift": -0.27
+   },
+   {
+    "image": "07_stars",
+    "say": "No stops. No meals. Just wings, night after night.",
+    "move": "fly",
+    "amp": 30,
+    "fx": [
+     "stars"
+    ],
+    "tag": "DAY {}",
+    "count": [
+     6,
+     8
+    ],
+    "prompt": "a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, slim, tired half-closed eyes, wings spread wide, gliding alone above a perfectly calm endless ocean at night under a brilliant Milky Way, stars reflected in the water, peaceful."
+   },
+   {
+    "image": "08_thin",
+    "say": "By the end, B6 has probably lost about half its weight.",
+    "move": "fly",
+    "amp": 20,
+    "fx": [
+     "motes"
+    ],
+    "tag": "DAY {}",
+    "count": [
+     9,
+     11
+    ],
+    "prompt": "Close-up of a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, now thin and exhausted with ruffled feathers, flying with determination toward a warm orange sunrise, a faint coastline appearing on the horizon."
+   },
+   {
+    "image": "09_beach",
+    "say": "Eleven days. Thirteen thousand five hundred and sixty kilometres. Then, Tasmania. How did a bird that had never made the trip find the way? Scientists still aren't sure.",
+    "fx": [
+     "motes"
+    ],
+    "tag": "TASMANIA",
+    "push": 1,
+    "prompt": "a young bar-tailed godwit shorebird with mottled brown and cream feathers, a very long slender slightly upturned beak, pink at the base and black at the tip, big expressive dark eyes, thin, long thin dark legs, a small metal ring on one leg, just landed on a quiet Tasmanian beach with orange lichen covered granite rocks and turquoise water, footprints in wet sand behind it, sunrise, relief and hope."
+   }
+  ],
+  "sources": [
+   "USGS Alaska Science Center: Juvenile bar-tailed godwit B6 sets world record (11 days, 8,425 miles)",
+   "BirdLife Australia: 13,560 km over 11 days; weight loss is an estimate by E. Woehler, BirdLife Tasmania",
+   "Piersma & Gill 1998, The Auk: Guts don't fly (fat about 55% of body mass, small digestive organs)",
+   "Conklin et al. 2026, Wader Study: juveniles leave up to six weeks after the adults",
+   "Live Science: how juveniles navigate on the first trip is not known"
+  ],
+  "summary": "B6 was a few months old when it flew 13,560 km from Alaska to Tasmania in 11 days, without a single stop.",
+  "cta": [
+   "WHICH ANIMAL'S STORY",
+   "SHOULD WE TELL NEXT?"
+  ],
+  "chords": "hope",
+  "speed": 0.95,
+  "hashtags": [
+   "godwit",
+   "birds",
+   "migration",
+   "animals",
+   "wildlife",
+   "animalstory",
+   "shorts"
+  ]
+ }
 }

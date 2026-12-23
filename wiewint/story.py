@@ -1,0 +1,378 @@
+"""Narrated animal stories: still pictures brought to life locally, driven by stories.json.
+
+Every story has its own scenes, structure and effects. A picture is split into a cut-out animal and a filled-in
+background; both move on their own (camera push, breathing, gliding, wing beats) under weather particles.
+
+    python3 story.py godwit --pictures      # generate missing pictures (free daily quota)
+    python3 story.py godwit --cut           # cut-outs + clean backgrounds (once per new picture)
+    python3 story.py godwit --storyboard    # one frame per scene
+    python3 story.py godwit                 # out/videos/story_godwit.mp4 + .txt
+Pictures live in assets/story/<key>/<image>.png (not committed; prompts are in stories.json).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from dataclasses import dataclass
+from functools import lru_cache
+from multiprocessing import Pool
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+
+import montage as M
+import voice
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "out" / "videos"
+W, H, FPS = 1080, 1920, 30
+MIN_LEN = 62.0          # TikTok's Creator Rewards needs more than one minute
+LEAD, TAIL, FADE = 0.35, 0.55, 0.4
+CTA = 3.0               # closing question, over the last scene
+
+
+def load(key: str) -> dict:
+    return json.loads((HERE / "stories.json").read_text())[key]
+
+
+def pic(key: str, image: str) -> Path:
+    return HERE / "assets" / "story" / key / f"{image}.png"
+
+
+def missing(key: str) -> list[str]:
+    return [s["image"] for s in load(key)["scenes"] if not pic(key, s["image"]).exists()]
+
+
+# ----------------------------------------------------------------------------- pictures
+IMAGE_SPACE = "https://mcp-tools-qwen-image-fast.hf.space"   # Qwen-Image (Apache 2.0), free ZeroGPU quota: ~5 a day
+
+
+def generate(key: str, seed: int = 11):
+    """Make the missing pictures; stops when the free daily quota is used up. The proxy adds the token."""
+    import shutil
+    from gradio_client import Client
+    d = load(key)
+    todo = [s for s in d["scenes"] if s["image"] in missing(key)]
+    client = Client(IMAGE_SPACE, verbose=False) if todo else None
+    for s in todo:
+        try:
+            res, _ = client.predict(d["style"] + " " + s["prompt"], seed, False, "9:16", 1.0, 8, api_name="/generate_image")
+        except Exception as e:               # quota or a busy Space: keep what we have, run again later
+            print(f"stopped at {s['image']}: {str(e)[:200]}")
+            return
+        pic(key, s["image"]).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(res["path"] if isinstance(res, dict) else res, pic(key, s["image"]))
+        print("picture", s["image"], flush=True)
+
+
+def cut(key: str):
+    """Write <image>_fg.png (cut-out) and <image>_bg.png (animal painted away) next to each picture."""
+    from rembg import new_session, remove
+    ses = new_session("isnet-general-use")
+    for s in load(key)["scenes"]:
+        p = pic(key, s["image"])
+        fg, bg = p.with_name(p.stem + "_fg.png"), p.with_name(p.stem + "_bg.png")
+        if not p.exists() or (bg.exists() and bg.stat().st_mtime > p.stat().st_mtime):
+            continue
+        im = Image.open(p).convert("RGB")
+        x0, y0, x1, y1 = s.get("crop", [0, 0, 1, 1])
+        im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
+        im = im.resize((W, H), Image.LANCZOS)
+        a = remove(im, session=ses)
+        a.save(fg)
+        mask = (np.array(a)[..., 3] > 20).astype(np.uint8) * 255
+        small = cv2.resize(np.array(im), (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+        m = cv2.dilate(cv2.resize(mask, (W // 4, H // 4)), np.ones((9, 9), np.uint8))
+        fill = cv2.resize(cv2.inpaint(small, m, 5, cv2.INPAINT_TELEA), (W, H), interpolation=cv2.INTER_CUBIC)
+        soft = cv2.GaussianBlur(cv2.dilate(mask, np.ones((25, 25), np.uint8)), (0, 0), 6)[..., None] / 255.0
+        Image.fromarray((np.array(im) * (1 - soft) + fill * soft).astype(np.uint8)).save(bg)
+        print("cut", s["image"], flush=True)
+
+
+@lru_cache(maxsize=4)
+def layers(key: str, image: str):
+    p = pic(key, image)
+    if not p.exists():                       # placeholder so the timing can be judged before every picture is there
+        bg = np.full((H, W, 3), (38, 40, 56), np.float32)
+        return bg, np.zeros((H, W, 4), np.float32), (W / 2, H / 2, H / 2)
+    bg = np.array(Image.open(p.with_name(p.stem + "_bg.png")).convert("RGB")).astype(np.float32)
+    fg = np.array(Image.open(p.with_name(p.stem + "_fg.png"))).astype(np.float32)
+    fg[..., :3] *= fg[..., 3:] / 255.0       # premultiplied: no halo when warped
+    ys, xs = np.where(fg[..., 3] > 128)
+    return bg, fg, ((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, float(ys.max())) if len(xs) else (0, 0, 0)
+
+
+def affine(cx, cy, scale=1.0, sy=None, angle=0.0, dx=0.0, dy=0.0) -> np.ndarray:
+    """Scale/rotate about (cx, cy), then move by (dx, dy)."""
+    r = np.deg2rad(angle)
+    a = np.array([[np.cos(r), -np.sin(r)], [np.sin(r), np.cos(r)]]) @ np.diag([scale, sy or scale])
+    return np.c_[a, np.array([cx + dx, cy + dy]) - a @ np.array([cx, cy])]
+
+
+def flap(fg: np.ndarray, t: float, wing) -> np.ndarray:
+    """Beat the raised wings: squash everything above the shoulder line, right of the neck."""
+    x0, yb, depth = wing[0] * W, wing[1] * H, wing[2]
+    s = 1 - depth * (0.5 - 0.5 * np.cos(2 * np.pi * 1.9 * t))
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    k = np.clip((xx - x0) / 90, 0, 1)
+    k = k * k * (3 - 2 * k)
+    sc = 1 - (1 - s) * k
+    src_y = np.where(yy < yb, yb - (yb - yy) / sc, yy).astype(np.float32)
+    return cv2.remap(fg, xx, src_y, cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+
+
+# ----------------------------------------------------------------------------- effects
+def particles(img: np.ndarray, kind: str, t: float):
+    rnd = np.random.default_rng(5)
+    over = np.zeros((H, W), np.float32)
+    if kind == "rain":
+        for x, y, v in zip(rnd.uniform(-100, W + 300, 170), rnd.uniform(0, H, 170), rnd.uniform(1700, 2600, 170)):
+            yy = (y + v * t) % (H + 200) - 100
+            xx = x - 0.22 * yy
+            cv2.line(over, (int(xx), int(yy)), (int(xx - 14), int(yy + 64)), 0.38, 2, cv2.LINE_AA)
+    elif kind == "snow":
+        for x, y, v, r in zip(rnd.uniform(0, W, 110), rnd.uniform(0, H, 110), rnd.uniform(90, 260, 110),
+                              rnd.uniform(3, 9, 110)):
+            c = (int(x + 40 * np.sin(t * 1.1 + y)), int((y + v * t) % H))
+            cv2.circle(over, c, int(r), 0.85, -1, cv2.LINE_AA)
+        over = cv2.GaussianBlur(over, (0, 0), 1.6)
+    elif kind == "stars":
+        for x, y, f, r in zip(rnd.uniform(0, W, 90), rnd.uniform(0, H * 0.5, 90), rnd.uniform(1, 4, 90),
+                              rnd.uniform(1, 3.4, 90)):
+            cv2.circle(over, (int(x), int(y)), int(np.ceil(r)), float(0.5 + 0.5 * np.sin(f * t + x)), -1, cv2.LINE_AA)
+        over = np.maximum(over, 0) + cv2.GaussianBlur(over, (0, 0), 4)
+    elif kind == "motes":
+        for x, y, v, r in zip(rnd.uniform(0, W, 45), rnd.uniform(0, H, 45), rnd.uniform(15, 50, 45),
+                              rnd.uniform(3, 8, 45)):
+            c = (int(x + 30 * np.sin(t * 0.7 + y)), int((y - v * t) % H))
+            cv2.circle(over, c, int(r), float(0.35 + 0.3 * np.sin(t * 1.5 + x)), -1, cv2.LINE_AA)
+        over = cv2.GaussianBlur(over, (0, 0), 3)
+    colour = np.array((255, 236, 190) if kind == "motes" else (235, 242, 255), np.float32)
+    o = np.clip(over, 0, 1)[..., None]
+    return img * (1 - o) + colour * o
+
+
+FLASHES = (0.5, 0.72, 3.1)      # lightning, seconds into a storm scene
+
+
+def scene_image(key: str, s: dict, t: float, dur: float) -> np.ndarray:
+    """RGB float image of scene s at t seconds."""
+    bg, fg, (cx, cy, foot) = layers(key, s["image"])
+    p = t / dur
+    fx, move = s.get("fx", []), s.get("move", "stand")
+    z = 1.05 + 0.09 * (p if s.get("push", 1) > 0 else 1 - p)
+    pan = 24 * (p - 0.5) * s.get("push", 1)
+    img = cv2.warpAffine(bg, affine(W / 2, H / 2, z, dx=pan), (W, H), flags=cv2.INTER_LINEAR,
+                         borderMode=cv2.BORDER_REFLECT)
+    if fg.any():
+        cam = np.vstack([affine(W / 2, H / 2, z * (1 + 0.03 * p), dx=1.6 * pan), [0, 0, 1]])
+        if move == "stand":                  # feet stay put, the chest breathes, a small nod
+            own = affine(cx, foot, 1.0, sy=1 + 0.010 * np.sin(2 * np.pi * 0.55 * t), angle=0.7 * np.sin(1.1 * t))
+        elif move == "peck":
+            own = affine(cx, foot, 1.0, angle=-2.2 * max(0.0, np.sin(2 * np.pi * 0.9 * t)))
+        else:                                # fly
+            if "wing" in s:
+                fg = flap(fg, t, s["wing"])
+            amp = s.get("amp", 26)
+            own = affine(cx, cy, 1.0, angle=2.4 * np.sin(1.7 * t), dx=0.7 * amp * np.sin(0.9 * t),
+                         dy=amp * np.sin(2 * np.pi * 0.42 * t) + s.get("lift", 0) * H)
+        m = (cam @ np.vstack([own, [0, 0, 1]]))[:2]
+        f = cv2.warpAffine(fg, m, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+        if "glow" in s:                      # a warm light pulsing inside the belly
+            gx, gy, r = s["glow"][0] * W, s["glow"][1] * H, s["glow"][2] * W
+            gx, gy = m @ np.array([gx, gy, 1])
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            g = np.exp(-((xx - gx) ** 2 + (yy - gy) ** 2) / (2 * r * r)) * (0.55 + 0.25 * np.sin(2.4 * t))
+            f[..., :3] += g[..., None] * np.array((255, 170, 60), np.float32) * (f[..., 3:] / 255)
+        img = img * (1 - f[..., 3:] / 255) + f[..., :3]
+    for k in fx:
+        if k == "lightning":
+            b = sum(np.exp(-(t - f0) / 0.12) for f0 in FLASHES if t >= f0)
+            img = img + 110 * min(b, 1.0)
+        else:
+            img = particles(img, k, t)
+    return np.clip(img, 0, 255)
+
+
+# ----------------------------------------------------------------------------- the video
+@dataclass
+class Seg:
+    scene: dict
+    line: voice.Line
+    start: float
+    dur: float
+
+
+class Story:
+    def __init__(self, key: str, speech: bool = True):
+        self.key, self.d = key, load(key)
+        lines = [voice.Line(s["image"], s["say"]) for s in self.d["scenes"]]
+        voice.synthesize(lines, voice=self.d.get("voice", voice.VOICE), speed=self.d.get("speed", 0.95))
+        need = [LEAD + ln.duration + TAIL for ln in lines]
+        need[-1] += CTA
+        extra = max(0.0, MIN_LEN - sum(need)) / len(need)
+        self.segs, t = [], 0.0
+        for s, ln, n in zip(self.d["scenes"], lines, need):
+            self.segs.append(Seg(s, ln, t, n + extra))
+            t += n + extra
+        self.total = t
+
+    def frame(self, n: int) -> np.ndarray:
+        t = n / FPS
+        i = max(k for k, g in enumerate(self.segs) if t >= g.start)
+        g = self.segs[i]
+        u = t - g.start
+        img = scene_image(self.key, g.scene, u, g.dur + FADE)
+        if i and u < FADE:
+            q = self.segs[i - 1]
+            a = u / FADE
+            img = img * a + scene_image(self.key, q.scene, q.dur + u, q.dur + FADE) * (1 - a)
+        shade = np.ones((H, 1, 1), np.float32)
+        shade[1300:, 0, 0] = np.linspace(1, 0.55, H - 1300)
+        canvas = Image.fromarray((img * shade).astype(np.uint8)).convert("RGBA")
+        self.texts(canvas, i, u)
+        return np.array(canvas.convert("RGB"))
+
+    def texts(self, canvas, i, u):
+        g = self.segs[i]
+        for words, a, b in voice.chunks(g.line.words, 4):
+            if a <= u - LEAD < b + 0.12:
+                M.paste(canvas, M.text_fit(words, 84, 960, stroke=6), W / 2, 1500,
+                        scale=0.9 + 0.1 * M.clamp((u - LEAD - a) / 0.12))
+                break
+        if "tag" in g.scene:                 # small label: place, day...
+            t0, t1 = g.scene.get("count", [None, None])
+            label = g.scene["tag"]
+            if t0 is not None:
+                label = label.format(int(round(M.lerp(t0, t1, M.clamp(u / (g.dur * 0.85))))))
+            tag = M.text(label, 50, M.GOLD, shadow=False)
+            box = M.rounded(tag.width + 60, 92, 46, (12, 12, 18, 190))
+            M.paste(canvas, box, W / 2, 250, alpha=M.clamp(u / 0.3))
+            M.paste(canvas, tag, W / 2, 250, alpha=M.clamp(u / 0.3))
+        left = g.dur - u
+        if i == len(self.segs) - 1 and left < CTA:
+            a = M.clamp((CTA - left) / 0.3)
+            for j, ln in enumerate(self.d["cta"]):
+                M.paste(canvas, M.text_fit(ln, 84, 960, M.GOLD if j else M.WHITE, stroke=6), W / 2, 1440 + 115 * j,
+                        alpha=a)
+
+    # ------------------------------------------------------------------ sound
+    def audio(self) -> np.ndarray:
+        ev = [(0, pad(self.total, self.d.get("chords", "hope")), 0.16)]
+        for g in self.segs:
+            ev.append((g.start + LEAD, g.line.audio, 1.0))
+            fx = g.scene.get("fx", [])
+            if "rain" in fx or g.scene.get("move") == "fly":
+                ev.append((g.start, wind(g.dur + FADE, 0.5 if "rain" in fx else 0.12), 0.3))
+            if "lightning" in fx:
+                ev += [(g.start + f0, M.sfx_boom(1.6), 0.4) for f0 in FLASHES[1:]]
+        return voice.mix(self.total, ev)
+
+
+def pad(total: float, mood: str) -> np.ndarray:
+    """Slow, soft chords (self-made, so no music licence is needed)."""
+    prog = {"hope": [(57, 60, 64), (53, 57, 60), (48, 55, 64), (55, 59, 62)],
+            "mystery": [(50, 53, 57), (46, 53, 58), (48, 51, 55), (45, 52, 57)]}[mood]
+    n = int(total * voice.SR)
+    out, L = np.zeros(n + voice.SR, np.float32), int(5.0 * voice.SR)
+    tt = np.arange(L) / voice.SR
+    env = np.minimum(1, np.minimum(tt / 1.4, (5.0 - tt) / 1.4))
+    for k in range(int(total / 3.6) + 1):
+        i = int(k * 3.6 * voice.SR)
+        c = sum(np.sin(2 * np.pi * 440 * 2 ** ((m - 69) / 12) * r * tt) / 3 for m in prog[k % 4] for r in (1, 1.003))
+        j = min(len(out), i + L)
+        if j > i:
+            out[i:j] += (c * env)[: j - i].astype(np.float32)
+    return out[:n]
+
+
+def wind(dur: float, bright: float) -> np.ndarray:
+    n = int(dur * voice.SR)
+    noise = np.random.default_rng(2).standard_normal(n)
+    k = max(3, int(40 * (1 - bright)))
+    x = np.convolve(noise, np.ones(k) / k, "same") * np.sqrt(k) / 3
+    t = np.arange(n) / voice.SR
+    env = np.minimum(1, np.minimum(t / 0.4, (dur - t) / 0.4)) * (0.75 + 0.25 * np.sin(1.3 * t))
+    return (x * env * 0.5).astype(np.float32)
+
+
+# ----------------------------------------------------------------------------- output
+_V: Story | None = None
+
+
+def _frame(n: int) -> bytes:
+    cv2.setNumThreads(1)
+    return _V.frame(n).tobytes()
+
+
+def render(v: Story, path: Path, seconds: float | None = None):
+    global _V
+    seconds = min(v.total, seconds or v.total)
+    _V = v                                   # inherited by the forked workers
+    wav = path.with_suffix(".wav")
+    voice.write_wav(wav, v.audio()[: int(seconds * voice.SR)])
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                           "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-crf", "19", "-preset", "fast",
+                           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags",
+                           "+faststart", str(path)], stdin=subprocess.PIPE)
+    with Pool(4) as pool:
+        for b in pool.imap(_frame, range(int(seconds * FPS)), chunksize=4):
+            ff.stdin.write(b)
+    ff.stdin.close()
+    if ff.wait():
+        raise RuntimeError("ffmpeg failed")
+    wav.unlink()
+    path.with_suffix(".txt").write_text(description(v.d))
+
+
+def description(d: dict) -> str:
+    return (f"{d['title']}\n\n{d['summary']}\n\nSources:\n" + "\n".join(f"- {s}" for s in d["sources"])
+            + "\n\nAnimated illustrations made with AI (Qwen-Image); script, facts and editing by us. "
+              "Voice: Kokoro TTS.\n\n" + " ".join("#" + h for h in d["hashtags"]) + "\n")
+
+
+def storyboard(v: Story, path: Path):
+    th = (270, 480)
+    sheet = Image.new("RGB", (len(v.segs) * (th[0] + 8), th[1]), (20, 20, 24))
+    for i, g in enumerate(v.segs):
+        n = int((g.start + min(g.dur * 0.6, LEAD + g.line.duration * 0.6)) * FPS)
+        sheet.paste(Image.fromarray(v.frame(n)).resize(th), (i * (th[0] + 8), 0))
+    sheet.save(path)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("key")
+    ap.add_argument("--pictures", action="store_true", help="generate the missing pictures")
+    ap.add_argument("--cut", action="store_true")
+    ap.add_argument("--preview", type=float, help="render only the first N seconds")
+    ap.add_argument("--storyboard", action="store_true")
+    a = ap.parse_args(argv)
+    OUT.mkdir(parents=True, exist_ok=True)
+    if a.pictures:
+        generate(a.key)
+        return
+    cut(a.key)
+    if a.cut:
+        return
+    v = Story(a.key)
+    if a.storyboard:
+        p = OUT / f"story_{a.key}_storyboard.png"
+        storyboard(v, p)
+        print(p, f"{v.total:.1f} s")
+        return
+    if a.preview:
+        render(v, OUT / "hold" / f"story_{a.key}_preview.mp4", a.preview)
+        return
+    if missing(a.key):
+        raise SystemExit(f"pictures still missing: {', '.join(missing(a.key))} (use --storyboard until they are there)")
+    p = OUT / f"story_{a.key}.mp4"
+    render(v, p)
+    print(p, f"{v.total:.1f} s")
+
+
+if __name__ == "__main__":
+    main()
