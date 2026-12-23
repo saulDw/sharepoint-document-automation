@@ -129,7 +129,11 @@
         "label": "2021 DNA survey",
         "approx": false,
         "source": "WCS / ANPN nationwide DNA survey 2021 (Laguardia et al.): 95,110 (95% CI 58,872-131,349)",
-        "flag": "File:Flag of Gabon.svg"
+        "flag": "File:Flag of Gabon.svg",
+        "fact": {
+          "text": "Gabon's elephants were counted with DNA from dung – a first for any big African mammal.",
+          "source": "WCS / ANPN nationwide DNA survey 2021"
+        }
       },
       {
         "name": "Botswana",
@@ -139,6 +143,126 @@
         "label": "2022 KAZA survey",
         "approx": false,
         "source": "KAZA Elephant Survey 2022 (KAZA TFCA / WWF), Botswana estimate"
+      }
+    ],
+    "photo_i": 1,
+    "world": {
+      "text": "Gabon alone holds about 95,000 forest elephants – most of the world's forest elephants live there.",
+      "source": "WCS / ANPN DNA survey 2021; IUCN forest elephant assessment"
+    }
+  },
+  "tiger": {
+    "title": "WHICH COUNTRY HAS THE MOST WILD TIGERS?",
+    "plural": "tigers",
+    "photo": "tiger",
+    "photo_i": 1,
+    "note": "Latest estimate per country, mostly from the Global Tiger Forum's 2023 overview; national surveys where newer. Ranges are shown as their midpoint with a ~.",
+    "world": {
+      "text": "About 5,574 wild tigers are left on Earth – up 74% since 2010.",
+      "source": "Global Tiger Forum 2023 estimate, reported by WWF"
+    },
+    "countries": [
+      {
+        "name": "Myanmar",
+        "flag": "File:Flag of Myanmar.svg",
+        "count": 28,
+        "year": "2023",
+        "label": "GTF 2023",
+        "approx": true,
+        "source": "Global Tiger Forum, global wild tiger estimate July 2023 (GTRP 2.0)"
+      },
+      {
+        "name": "China",
+        "flag": "File:Flag of China.svg",
+        "count": 60,
+        "year": "2023",
+        "label": "GTF 2023 (60+)",
+        "approx": true,
+        "source": "Global Tiger Forum, global wild tiger estimate July 2023 (GTRP 2.0): more than 60"
+      },
+      {
+        "name": "Bangladesh",
+        "flag": "File:Flag of Bangladesh.svg",
+        "count": 114,
+        "year": "2023",
+        "label": "GTF 2023",
+        "approx": false,
+        "source": "Global Tiger Forum, global wild tiger estimate July 2023 (GTRP 2.0)"
+      },
+      {
+        "name": "Bhutan",
+        "flag": "File:Flag of Bhutan.svg",
+        "count": 131,
+        "year": "2023",
+        "label": "GTF 2023",
+        "approx": false,
+        "source": "Global Tiger Forum, global wild tiger estimate July 2023 (GTRP 2.0)"
+      },
+      {
+        "name": "Malaysia",
+        "flag": "File:Flag of Malaysia.svg",
+        "count": 150,
+        "year": "2023",
+        "label": "GTF 2023 (<150)",
+        "approx": true,
+        "source": "Global Tiger Forum, global wild tiger estimate July 2023 (GTRP 2.0): fewer than 150"
+      },
+      {
+        "name": "Thailand",
+        "flag": "File:Flag of Thailand.svg",
+        "count": 161,
+        "year": "2023",
+        "label": "GTF 2023",
+        "approx": true,
+        "source": "Global Tiger Forum, global wild tiger estimate July 2023 (GTRP 2.0): 148-189"
+      },
+      {
+        "name": "Nepal",
+        "flag": "File:Flag of Nepal.svg",
+        "count": 355,
+        "year": "2022",
+        "label": "2022 survey",
+        "approx": false,
+        "source": "Nepal National Tiger and Prey Survey 2022 (adult tigers)",
+        "fact": {
+          "text": "Nepal almost TRIPLED its tigers: from about 121 in 2009 to 355 in 2022.",
+          "source": "WWF / NPR on Nepal's 2022 tiger survey"
+        }
+      },
+      {
+        "name": "Indonesia",
+        "flag": "File:Flag of Indonesia.svg",
+        "count": 393,
+        "year": "2023",
+        "label": "GTF 2023",
+        "approx": true,
+        "source": "Global Tiger Forum, global wild tiger estimate July 2023 (GTRP 2.0)"
+      },
+      {
+        "name": "Russia",
+        "flag": "File:Flag of Russia.svg",
+        "count": 750,
+        "year": "2022",
+        "label": "2022 census",
+        "approx": false,
+        "source": "Russian Amur tiger census 2021-22 (at least 750 incl. cubs), announced Sept 2022",
+        "fact": {
+          "text": "Russia's tigers are bouncing back: from about 540 in 2015 to at least 750 in 2022.",
+          "source": "Russian Amur tiger censuses 2015 (523-540) and 2021-22 (750)"
+        }
+      },
+      {
+        "name": "India",
+        "flag": "File:Flag of India.svg",
+        "count": 3682,
+        "year": "2022",
+        "label": "2022 census",
+        "approx": false,
+        "source": "All India Tiger Estimation 2022 (Status of Tigers 2022)",
+        "fact": {
+          "text": "India is home to about 2 out of every 3 wild tigers in the world!",
+          "source": "3,682 of ~5,574 (All India Tiger Estimation 2022; Global Tiger Forum 2023)"
+        }
       }
     ]
   }

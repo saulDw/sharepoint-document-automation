@@ -38,7 +38,8 @@ TOWER_W = 176
 FOCUS_X = 0.60 * W     # where the newest tower stands on screen
 MAX_TOWER = 1020       # the tallest tower so far fills this many pixels
 # timing (seconds)
-HOOK, STEP, LAST, OVERVIEW, CTA = 2.4, 2.35, 4.2, 3.4, 2.6
+HOOK, STEP, LAST, OVERVIEW, CTA, FACT = 2.4, 2.35, 4.2, 3.4, 2.6, 4.2
+MIN_LEN = 62.0         # seconds: TikTok's Creator Rewards needs videos over one minute
 MOVE, RISE = 0.45, 1.0  # within a step: camera slide, then the tower grows
 
 
@@ -157,9 +158,19 @@ class Video:
         self.cs = self.d["countries"]
         self.n = len(self.cs)
         sec = lambda s: int(round(s * FPS))
+        nfact = sum("fact" in c for c in self.cs)
+        overview = OVERVIEW + (1.6 if "world" in self.d else 0)
+        fixed = HOOK + LAST + overview + CTA + nfact * FACT
+        self.step = min(3.6, max(STEP, (MIN_LEN - fixed) / max(1, self.n - 1)))
+        overview = max(overview, MIN_LEN - fixed - self.step * (self.n - 1) + overview)
+        plan = [("hook", HOOK, -1)]
+        for i in range(self.n):
+            plan.append(("last", LAST, i) if i == self.n - 1 else ("tower", self.step, i))
+            if "fact" in self.cs[i]:
+                plan.append(("fact", FACT, i))
+        plan += [("overview", overview, -1), ("cta", CTA, -1)]
         self.segs, t = [], 0
-        for kind, dur, i in ([("hook", HOOK, -1)] + [("tower", STEP, i) for i in range(self.n - 1)]
-                             + [("last", LAST, self.n - 1), ("overview", OVERVIEW, -1), ("cta", CTA, -1)]):
+        for kind, dur, i in plan:
             self.segs.append(Seg(kind, t, t + sec(dur), i))
             t += sec(dur)
         self.total = t
@@ -174,7 +185,10 @@ class Video:
         s = self.seg(f)
         t = (f - s.start) / FPS
         grow = np.zeros(self.n)
-        if s.kind in ("tower", "last"):
+        if s.kind == "fact":
+            grow[: s.i + 1] = 1
+            cam, peak = s.i * SLOT, self.cs[s.i]["count"]
+        elif s.kind in ("tower", "last"):
             grow[: s.i] = 1
             move = MOVE if s.kind == "tower" else 0.6
             rise = RISE if s.kind == "tower" else 2.2
@@ -197,7 +211,7 @@ class Video:
 
     # ------------------------------------------------------------------ drawing
     def _background(self) -> Image.Image:
-        im = M.photo(self.d["photo"], 1)
+        im = M.photo(self.d["photo"], self.d.get("photo_i", 1))
         im = M.cover(im, W + 300, H, fx=0.5, fy=0.45)
         im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(10))).enhance(0.38).convert("RGBA")
         g = Image.new("RGBA", (W + 300, H - GROUND), (52, 40, 26, 255))      # earth
@@ -257,7 +271,7 @@ class Video:
         centre = M.lerp(FOCUS_X - cam, W / 2 - (self.n - 1) * slot / 2, ov)
         if s.kind != "hook":
             self.gridlines(canvas, scale)
-        cur = s.i if s.kind in ("tower", "last") else -1
+        cur = s.i if s.kind in ("tower", "last", "fact") else -1
         if s.kind == "last":
             M.paste(canvas, M.rays(), FOCUS_X, GROUND - grow[cur] * self.cs[cur]["count"] * scale - 60,
                     alpha=M.clamp((t - 2.6) / 0.4) * 0.75, angle=t * 14)
@@ -286,13 +300,15 @@ class Video:
         half = (len(words) + 1) // 2
         lines = (" ".join(words[:half]), " ".join(words[half:]))
         if s.kind == "hook":
-            cut = M.cutout(self.d["photo"], 1)
+            cut = M.cutout(self.d["photo"], self.d.get("photo_i", 1))
             fit = min(0.8, 0.86 * W / cut.width, 900 / cut.height)
             M.paste(canvas, cut, W / 2, GROUND - cut.height * fit / 2 + 30, scale=fit * M.pop(t - 0.2, 0.45))
             for j, part in enumerate(lines):
                 M.paste(canvas, M.text_fit(part, 100, 990, M.GOLD if j else M.WHITE), W / 2, 380 + j * 135,
                         scale=M.pop(t - 0.15 * j))
-        elif s.kind in ("tower", "last"):
+        elif s.kind == "fact":
+            self.fact_card(canvas, self.cs[s.i]["fact"]["text"], t, FACT)
+        if s.kind in ("tower", "last", "fact"):
             for j, part in enumerate(lines):     # small header stays on screen
                 M.paste(canvas, M.text_fit(part, 50, 900, M.GOLD if j else M.WHITE), W / 2, 120 + j * 64)
             if s.kind == "last" and t > 2.6:
@@ -302,12 +318,32 @@ class Video:
                     scale=M.pop(t - 0.2))
             M.paste(canvas, M.text_fit(f"{fmt(self.cs[-1]['count'])} {self.d['plural'].upper()}", 64, 960), W / 2,
                     390, alpha=M.clamp((t - 0.5) / 0.3))
-        else:
+            if "world" in self.d and t > 1.8:
+                self.fact_card(canvas, self.d["world"]["text"], t - 1.8, (s.end - s.start) / FPS - 1.8, y=640,
+                               header="WORLDWIDE")
+        elif s.kind == "cta":
             M.paste(canvas, M.text_fit("IS YOUR COUNTRY", 96, 960), W / 2, 300, scale=M.pop(t))
             M.paste(canvas, M.text_fit("ON THE LIST?", 96, 960, M.GOLD), W / 2, 430, scale=M.pop(t - 0.1))
             M.paste(canvas, M.text_fit("WHICH ANIMAL NEXT? COMMENT!", 54, 940), W / 2, 580,
                     alpha=M.clamp((t - 0.5) / 0.3))
         return canvas.convert("RGB")
+
+    def fact_card(self, canvas, txt, t, dur, y=760, header="DID YOU KNOW?"):
+        """Dark card that slides up with a gold header and the fact, wrapped to fit."""
+        a = M.clamp(t / 0.3) * M.clamp((dur - t) / 0.3)
+        if a <= 0.01:
+            return
+        size, maxw = 58, 860
+        lines = wrap(txt, size, maxw)
+        lh = int(size * 1.25)
+        h = 130 + lh * len(lines) + 40
+        card = M.rounded(960, h, 36, (12, 12, 16, 225), outline=M.GOLD, width=5)
+        img = Image.new("RGBA", card.size, (0, 0, 0, 0))
+        img.alpha_composite(card)
+        M.paste(img, M.text(header, 46, M.GOLD, italic=True, shadow=False), 480, 70)
+        for k, ln in enumerate(lines):
+            M.paste(img, M.text_fit(ln, size, maxw, shadow=False), 480, 150 + k * lh)
+        M.paste(canvas, img, W / 2, y + h / 2 + 60 * (1 - M.ease_out(M.clamp(t / 0.35))), alpha=a)
 
     # ------------------------------------------------------------------ audio (music + effects only)
     def audio(self) -> np.ndarray:
@@ -318,6 +354,8 @@ class Video:
             if s.kind == "tower":
                 ev += [(t0, voice.sfx_whoosh(0.35), 0.35), (t0 + MOVE, riser(RISE, 0.4 + 0.6 * s.i / self.n), 0.4),
                        (t0 + MOVE + RISE, voice.sfx_ding(), 0.5)]
+            elif s.kind == "fact":
+                ev.append((t0, voice.sfx_whoosh(0.5), 0.3))
             elif s.kind == "last":
                 ev += [(t0, M.sfx_bell(), 0.5), (t0 + 0.6, riser(2.2, 1.0), 0.6),
                        (t0 + 2.8, M.sfx_boom(1.4), 0.9), (t0 + 2.8, voice.sfx_ding(), 0.6)]
@@ -326,6 +364,20 @@ class Video:
         out = voice.mix(total, ev)
         bed = M.beat(total, bpm=128)[: len(out)]
         return np.tanh((out * 0.9 + 0.45 * bed[: len(out)]) * 1.05) * 0.9
+
+
+def wrap(txt: str, size: int, maxw: int) -> list[str]:
+    from PIL import ImageFont
+    f = ImageFont.truetype(M.FONT, size)
+    out, cur = [], ""
+    for w in txt.split():
+        nxt = (cur + " " + w).strip()
+        if cur and f.getlength(nxt) > maxw:
+            out.append(cur)
+            cur = w
+        else:
+            cur = nxt
+    return out + [cur] if cur else out
 
 
 def riser(dur: float, height: float) -> np.ndarray:
@@ -343,6 +395,9 @@ def description(v: Video) -> str:
     d = v.d
     names = [c["name"] for c in v.cs]
     src = "\n".join(f"{c['name']}: {c['count']:,} – {c['source']}" for c in v.cs)
+    facts = [c["fact"] for c in v.cs if "fact" in c] + ([d["world"]] if "world" in d else [])
+    if facts:
+        src += "\n\nFacts:\n" + "\n".join(f"{f['text']} ({f['source']})" for f in facts)
     tags = ["#animals", "#wildlife", "#" + d["plural"], "#ranking", "#didyouknow", "#shorts", "#fyp"]
     return (f"{d['title'].title()} 🌍 Watch until #1 and tell us: is your country on the list? 👇\n\n"
             + " ".join(tags) + f"\n\nNumbers: {d['note']}\n" + src
@@ -354,9 +409,9 @@ def description(v: Video) -> str:
 def storyboard(v: Video, path: Path):
     picks = []
     for s in v.segs:
-        if s.kind == "tower" and s.i not in (0, 4, 8, v.n - 2):
+        if s.kind == "tower" and s.i not in (0, v.n // 2, v.n - 2):
             continue
-        frac = {"hook": 0.8, "tower": 0.9, "last": 0.95, "overview": 0.8, "cta": 0.85}[s.kind]
+        frac = {"hook": 0.8, "tower": 0.9, "fact": 0.5, "last": 0.95, "overview": 0.8, "cta": 0.85}[s.kind]
         picks.append(int(s.start + frac * (s.end - s.start)))
     thumbs = [v.frame(f).resize((W // 3, H // 3), Image.LANCZOS) for f in picks]
     sheet = Image.new("RGB", (len(thumbs) * (W // 3 + 12), H // 3), (20, 20, 20))
