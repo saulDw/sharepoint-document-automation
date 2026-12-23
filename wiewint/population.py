@@ -140,6 +140,10 @@ def nice_step(v: float) -> float:
 
 
 def fmt(n: float) -> str:
+    if n >= 999_500_000:
+        return f"{n / 1e9:.2f}B"
+    if n >= 999_500:
+        return f"{n / 1e6:.0f}M" if n >= 99_500_000 or n % 1e6 == 0 else f"{n / 1e6:.1f}M"
     return f"{int(round(n)):,}"
 
 
@@ -162,7 +166,7 @@ class Video:
         overview = OVERVIEW + (1.6 if "world" in self.d else 0)
         fixed = HOOK + LAST + overview + CTA + nfact * FACT
         self.step = min(3.6, max(STEP, (MIN_LEN - fixed) / max(1, self.n - 1)))
-        overview = max(overview, MIN_LEN - fixed - self.step * (self.n - 1) + overview)
+        overview = max(overview, min(9.0, MIN_LEN - fixed - self.step * (self.n - 1) + overview))   # short lists: no endless ending
         plan = [("hook", HOOK, -1)]
         for i in range(self.n):
             plan.append(("last", LAST, i) if i == self.n - 1 else ("tower", self.step, i))
@@ -324,8 +328,6 @@ class Video:
         elif s.kind == "cta":
             M.paste(canvas, M.text_fit("IS YOUR COUNTRY", 96, 960), W / 2, 300, scale=M.pop(t))
             M.paste(canvas, M.text_fit("ON THE LIST?", 96, 960, M.GOLD), W / 2, 430, scale=M.pop(t - 0.1))
-            M.paste(canvas, M.text_fit("WHICH ANIMAL NEXT? COMMENT!", 54, 940), W / 2, 580,
-                    alpha=M.clamp((t - 0.5) / 0.3))
         return canvas.convert("RGB")
 
     def fact_card(self, canvas, txt, t, dur, y=760, header="DID YOU KNOW?"):

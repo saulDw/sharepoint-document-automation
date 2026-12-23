@@ -52,7 +52,7 @@ def video_meta(mp4: Path) -> dict:
         stage, pair = head.split(": ", 1)
         stage = stage.replace("Animal World Cup – ", "")
         title = f"{pair}: who wins? 🏆 Animal World Cup {stage} #shorts"
-    elif mp4.name.startswith("story_"):
+    elif mp4.name.startswith(("story_", "quiz_")):
         title = first + " #shorts"
     elif mp4.name.startswith("pop_"):
         # "Which Country Has The Most Elephants? 🌍 Watch until #1 ..." -> the question is the title
@@ -66,6 +66,7 @@ def queue() -> list[Path]:
     """Videos to post, in order: the World Cup first (match order), then stories, population rankings, then the rest."""
     done = set(load_state())
     vids = (sorted(VIDEOS.glob("awc_*.mp4")) + sorted(VIDEOS.glob("story_*.mp4")) + sorted(VIDEOS.glob("pop_*.mp4"))
+            + sorted(VIDEOS.glob("quiz_*.mp4")) + sorted(VIDEOS.glob("*_photo.mp4"))
             + sorted((VIDEOS / "batch1").glob("*.mp4")))
     return [v for v in vids if v.with_suffix(".txt").exists() and str(v.relative_to(VIDEOS)) not in done]
 
@@ -75,6 +76,60 @@ def schedule(n: int, start: str, tz: str, every_h: float = 24) -> list[str]:
     t0 = dt.datetime.fromisoformat(start).replace(tzinfo=ZoneInfo(tz))
     return [(t0 + dt.timedelta(hours=every_h * i)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             for i in range(n)]
+
+
+def fmt_of(name: str) -> str:
+    """Format of a video file: awc, story, pop, quiz_<game>, fight."""
+    if name.startswith("quiz_"):
+        return "quiz_" + name.removeprefix("quiz_").removesuffix(".mp4").rstrip("0123456789")
+    head = name.split("_")[0]
+    return head if head in ("awc", "story", "pop") else "fight"
+
+
+def free_slots(taken: set[str], start: str, tz: str, every_h: float, n: int) -> list[str]:
+    """The first n publish times from start on, every_h apart, that are not used by an earlier upload."""
+    out, k = [], 0
+    while len(out) < n:
+        batch = schedule(200, start, tz, every_h)[k:]
+        if not batch:
+            raise ValueError("no free slots within 200 steps")
+        t = batch[0]
+        k += 1
+        if t not in taken:
+            out.append(t)
+    return out
+
+
+def arrange(names: list[str], slots: list[str], posted: dict[str, str]) -> list[tuple[str, str]]:
+    """Give every slot the format that has been quiet the longest, so two neighbours rarely share a format.
+
+    World Cup matches keep their order: a match is only placed after the previous one is published.
+    posted: name -> publish time of everything already scheduled.
+    """
+    left, plan = list(names), dict(posted)
+    out = []
+    for t in slots:
+        ok = [n for n in left if fmt_of(n) != "awc" or all(
+            plan.get(m, "") < t for m in plan if fmt_of(m) == "awc" and m < n) and not any(
+            fmt_of(m) == "awc" and m < n for m in left)]
+        if not ok:
+            continue
+
+        def score(n):
+            f = fmt_of(n)
+            near = min((abs(_hours(t, u)) for m, u in plan.items() if u and fmt_of(m) == f), default=1e6)
+            waiting = sum(fmt_of(m) == f for m in left)
+            return (min(near, 48), waiting, near, -names.index(n))
+        best = max(ok, key=score)
+        out.append((best, t))
+        plan[best] = t
+        left.remove(best)
+    return out
+
+
+def _hours(a: str, b: str) -> float:
+    p = lambda x: dt.datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ")
+    return (p(a) - p(b)).total_seconds() / 3600
 
 
 def body(meta: dict, publish_at: str | None) -> dict:
@@ -166,11 +221,21 @@ def main(argv=None):
     ap.add_argument("--tz", default="Europe/Brussels")
     ap.add_argument("--every", type=float, default=24, help="hours between posts")
     ap.add_argument("--limit", type=int, default=6, help="max videos this run (API quota: ~6 uploads/day)")
+    ap.add_argument("--mix", action="store_true", help="fill the free slots from --start on, alternating formats")
     args = ap.parse_args(argv)
     if args.cmd == "auth":
         return auth()
-    vids = queue()[: args.limit]
-    times = schedule(len(vids), args.start, args.tz, args.every) if args.start else [None] * len(vids)
+    if args.mix:
+        state, todo = load_state(), {str(v.relative_to(VIDEOS)): v for v in queue()}
+        posted = {k: x["publishAt"] for k, x in state.items() if x.get("publishAt")}
+        slots = free_slots(set(posted.values()), args.start, args.tz, args.every, len(todo) + 30)
+        order = arrange(list(todo), slots, posted)
+        if args.cmd == "upload":
+            order = order[: args.limit]
+        vids, times = [todo[n] for n, _ in order], [t for _, t in order]
+    else:
+        vids = queue()[: args.limit]
+        times = schedule(len(vids), args.start, args.tz, args.every) if args.start else [None] * len(vids)
     if args.cmd == "plan":
         for v, t in zip(vids, times):
             print(f"{t or 'private, no date'}  {v.name}  |  {video_meta(v)['title']}")

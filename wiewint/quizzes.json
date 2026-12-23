@@ -1,0 +1,434 @@
+{
+ "zoom1": {
+  "mode": "zoom",
+  "title": [
+   "GUESS THE",
+   "ANIMAL!"
+  ],
+  "say": "Can you guess all eight animals? Number eight is brutal.",
+  "rank": "8/8 = LEGEND",
+  "text": "Eight animals, extremely close up. How many do you recognise before the zoom gives it away?",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "rounds": [
+   {
+    "animal": "tiger",
+    "photo": 1,
+    "zoom": 6
+   },
+   {
+    "animal": "elephant",
+    "photo": 1,
+    "zoom": 7
+   },
+   {
+    "animal": "goat",
+    "photo": 0,
+    "zoom": 7
+   },
+   {
+    "animal": "crocodile",
+    "photo": 0,
+    "zoom": 8
+   },
+   {
+    "animal": "camel",
+    "photo": 1,
+    "zoom": 9
+   },
+   {
+    "animal": "wolf",
+    "photo": 0,
+    "zoom": 9
+   },
+   {
+    "animal": "rhino",
+    "photo": 0,
+    "zoom": 10
+   },
+   {
+    "animal": "snowleopard",
+    "photo": 1,
+    "zoom": 11
+   }
+  ]
+ },
+ "zoom2": {
+  "mode": "zoom",
+  "title": [
+   "TOO CLOSE?",
+   "NAME IT!"
+  ],
+  "say": "You see a tiny piece. Name the whole animal. Ready?",
+  "rank": "7+ = EAGLE EYES",
+  "text": "A tiny piece of fur, skin or feather: which animal is it?",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 124,
+  "rounds": [
+   {
+    "animal": "chicken",
+    "photo": 0,
+    "zoom": 7
+   },
+   {
+    "animal": "lion",
+    "photo": 1,
+    "zoom": 7
+   },
+   {
+    "animal": "gorilla",
+    "photo": 0,
+    "zoom": 8
+   },
+   {
+    "animal": "horse",
+    "photo": 1,
+    "zoom": 9
+   },
+   {
+    "animal": "hippo",
+    "photo": 0,
+    "zoom": 9
+   },
+   {
+    "animal": "grizzly",
+    "photo": 1,
+    "zoom": 10
+   },
+   {
+    "animal": "bull",
+    "photo": 1,
+    "zoom": 10
+   },
+   {
+    "animal": "camel",
+    "photo": 0,
+    "zoom": 11
+   }
+  ]
+ },
+ "versus1": {
+  "mode": "versus",
+  "title": [
+   "THIS ONE OR",
+   "THAT ONE?"
+  ],
+  "say": "Two animals. One question. Trust your gut.",
+  "rank": "8/8 = ZOOLOGIST",
+  "text": "Heavier, faster or the harder bite? Pick one before the countdown ends. Values with a ~ are estimates.",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "rounds": [
+   {
+    "pair": [
+     "lion",
+     "tiger"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "grizzly",
+     "bull"
+    ],
+    "field": "speed_kmh"
+   },
+   {
+    "pair": [
+     "hippo",
+     "rhino"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "crocodile",
+     "hippo"
+    ],
+    "field": "bite_N"
+   },
+   {
+    "pair": [
+     "elephant",
+     "hippo"
+    ],
+    "field": "speed_kmh"
+   },
+   {
+    "pair": [
+     "gorilla",
+     "crocodile"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "wolf",
+     "rhino"
+    ],
+    "field": "speed_kmh"
+   },
+   {
+    "pair": [
+     "gorilla",
+     "grizzly"
+    ],
+    "field": "bite_N"
+   }
+  ]
+ },
+ "versus2": {
+  "mode": "versus",
+  "title": [
+   "ONLY 1% GET",
+   "ROUND 8"
+  ],
+  "say": "Everybody gets number one. Almost nobody gets number eight.",
+  "rank": "BE HONEST...",
+  "text": "Eight duels, from easy to nasty. Values with a ~ are estimates.",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 124,
+  "rounds": [
+   {
+    "pair": [
+     "elephant",
+     "rhino"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "wolf",
+     "lion"
+    ],
+    "field": "bite_N"
+   },
+   {
+    "pair": [
+     "lion",
+     "grizzly"
+    ],
+    "field": "speed_kmh"
+   },
+   {
+    "pair": [
+     "bull",
+     "crocodile"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "tiger",
+     "crocodile"
+    ],
+    "field": "bite_N"
+   },
+   {
+    "pair": [
+     "gorilla",
+     "elephant"
+    ],
+    "field": "speed_kmh"
+   },
+   {
+    "pair": [
+     "tiger",
+     "grizzly"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "rhino",
+     "bull"
+    ],
+    "field": "speed_kmh"
+   }
+  ]
+ },
+ "truth1": {
+  "mode": "truefalse",
+  "title": [
+   "TRUE OR",
+   "FALSE?"
+  ],
+  "say": "Seven animal facts. Some of them are lies. Can you spot them?",
+  "rank": "7/7 = GENIUS",
+  "voice": "bm_george",
+  "text": "Seven things people say about animals. Which ones are true?",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "rounds": [
+   {
+    "animal": "hippo",
+    "photo": 0,
+    "claim": "Hippos sweat a red liquid.",
+    "true": true,
+    "why": "It works like sunscreen."
+   },
+   {
+    "animal": "camel",
+    "photo": 1,
+    "claim": "Camels store water in their hump.",
+    "true": false,
+    "why": "The hump is full of fat."
+   },
+   {
+    "animal": "snowleopard",
+    "photo": 2,
+    "claim": "Snow leopards can roar.",
+    "true": false,
+    "why": "They growl, yowl and chuff instead."
+   },
+   {
+    "animal": "tiger",
+    "photo": 1,
+    "claim": "Under its fur, a tiger's skin is striped too.",
+    "true": true,
+    "why": "Shave a tiger, and the stripes stay."
+   },
+   {
+    "animal": "bull",
+    "photo": 0,
+    "claim": "Bulls get angry at the colour red.",
+    "true": false,
+    "why": "They can barely see red. It is the movement."
+   },
+   {
+    "animal": "lion",
+    "photo": 0,
+    "claim": "You can hear a lion roar from eight kilometres away.",
+    "true": true,
+    "why": "Few animals on land are louder."
+   },
+   {
+    "animal": "elephant",
+    "photo": 2,
+    "claim": "Elephants love to jump.",
+    "true": false,
+    "why": "An adult elephant always keeps a foot on the ground."
+   }
+  ],
+  "sources": [
+   "Saikawa et al. 2004, Nature (hippo sweat pigments)",
+   "Encyclopaedia Britannica: camel",
+   "Snow Leopard Trust: vocalisations",
+   "National Geographic: tiger and lion species pages"
+  ]
+ },
+ "truth2": {
+  "mode": "truefalse",
+  "title": [
+   "FACT OR",
+   "FAKE?"
+  ],
+  "say": "Fact or fake? Most people fall for number three.",
+  "rank": "ANY MISTAKES?",
+  "voice": "bf_emma",
+  "text": "Seven animal claims. Fact or fake?",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "rounds": [
+   {
+    "animal": "goat",
+    "photo": 0,
+    "claim": "Goats have rectangular pupils.",
+    "true": true,
+    "why": "They can see almost all the way around."
+   },
+   {
+    "animal": "gorilla",
+    "photo": 0,
+    "claim": "Gorillas build a new nest every single night.",
+    "true": true,
+    "why": "Fresh leaves, fresh bed."
+   },
+   {
+    "animal": "wolf",
+    "photo": 0,
+    "claim": "Wolves howl at the moon.",
+    "true": false,
+    "why": "They howl to talk to other wolves."
+   },
+   {
+    "animal": "horse",
+    "photo": 0,
+    "claim": "Horses can sleep standing up.",
+    "true": true,
+    "why": "Their legs lock in place."
+   },
+   {
+    "animal": "crocodile",
+    "photo": 0,
+    "claim": "A crocodile can stick out its tongue.",
+    "true": false,
+    "why": "The tongue is held down in its mouth."
+   },
+   {
+    "animal": "rhino",
+    "photo": 0,
+    "claim": "Rhino horn is made of bone.",
+    "true": false,
+    "why": "It is keratin, just like your fingernails."
+   },
+   {
+    "animal": "chicken",
+    "photo": 0,
+    "claim": "Chickens are related to T. rex.",
+    "true": true,
+    "why": "Scientists even matched their proteins."
+   }
+  ],
+  "sources": [
+   "Banks et al. 2015, Science Advances (pupil shapes)",
+   "Organ et al. 2008, Science (T. rex proteins)",
+   "WWF: rhino facts",
+   "National Geographic: gorilla and gray wolf species pages"
+  ]
+ }
+}

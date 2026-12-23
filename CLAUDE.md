@@ -120,6 +120,11 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   description when something is dramatized. No closing question or "which animal next?" text: we pick the stories.
 - Mix formats: stories, "Who wins?"/FFA, towers, quizzes; never the same format two days in a row.
 
+## Quizzes (format 5)
+- `wiewint/quiz.py` + `wiewint/quizzes.json`: three games: `zoom` (guess the animal from a close-up), `versus`
+  (heavier/faster/harder bite, numbers from `animals.json`), `truefalse` (spoken claims, with `sources`). > 60 s.
+- `python3 quiz.py zoom1 --storyboard` / `python3 quiz.py zoom1` → `out/videos/quiz_zoom1.mp4`.
+
 ## YouTube upload
 - `wiewint/youtube_upload.py` (YouTube Data API v3, OAuth device flow, plain `requests`).
   Needs `YT_CLIENT_ID` / `YT_CLIENT_SECRET` (OAuth client "TVs and Limited Input devices") as
@@ -128,6 +133,9 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   `~/.config/whowins/`, outside the repo) → `plan --start 2026-12-14T18:00` → `upload --start ...`.
 - Uploads as private + `publishAt` (one per day); state in `out/videos/uploaded.json`.
   Quota ≈ 6 uploads/day. Unaudited API projects can only make private videos.
+- **Posting rhythm (user, 2026-12-23): one video every 12 hours, all genres mixed**, 2-4 weeks queued, to learn what
+  works; then focus on the best formats. `plan|upload --mix --every 12 --start 2026-12-25T06:00` fills the free
+  06:00/18:00 slots, alternating formats and keeping World Cup matches in order.
 
 ## Notes
 - Voice: Kokoro TTS (`voice.py`, Apache 2.0, model files from the kokoro-onnx GitHub release).

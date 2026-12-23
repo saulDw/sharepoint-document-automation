@@ -54,6 +54,19 @@ PHOTOS: dict[str, list[str]] = {
     "wolf": ["File:Loup gris (Canis lupus ).jpg",
              "File:Canis lupus Ernstbrunn.jpg",
              "File:Canis lupus lupus in Alpenzoo, Innsbruck.jpg"],
+    # population rankings and quizzes only (no fight stats)
+    "snowleopard": ["File:Panthera uncia Shynghyz Tama Zoo 2015-09-20.jpg",
+             "File:Panthera uncia - Zoo Karlsruhe.jpg",
+             "File:Panthera uncia (33172899150).jpg"],
+    "camel": ["File:Camelus dromedarius in Saudi Arabia (8400052348).jpg",
+             "File:07. Camel Profile, near Silverton, NSW, 07.07.2007.jpg",
+             "File:Camelus dromedarius - Réserve africaine de Sigean 01.jpg"],
+    "horse": ["File:Biandintz eta zaldiak - modified2.jpg",
+             "File:Equus ferus caballus, Hückeswagen (DE) -- 2022 -- 0066.jpg"],
+    "goat": ["File:Bovidae Capra aegagrus hircus (Westafrikanische Zwergziege) 1.1.jpg",
+             "File:Cabra (Capra aegagrus hircus), Zoo de Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 03.JPG"],
+    "chicken": ["File:Gallus gallus domesticus (Parque Quevedo).006 - Leon.jpg",
+             "File:Gallus gallus domesticus - Lanzarote.jpg"],
 }
 
 

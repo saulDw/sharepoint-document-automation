@@ -24,3 +24,22 @@ def test_population_title(tmp_path):
     mp4.write_bytes(b"")
     mp4.with_suffix(".txt").write_text("Which Country Has The Most Elephants? 🌍 Watch until #1 👇\n\n#animals #shorts\n")
     assert yu.video_meta(mp4)["title"] == "Which Country Has The Most Elephants? 🌍 #shorts"
+
+
+def test_mix_keeps_cup_order_and_alternates():
+    import youtube_upload as y
+    posted = {"awc_05.mp4": "2026-12-28T17:00:00Z", "awc_06.mp4": "2026-12-29T17:00:00Z"}
+    names = ["awc_07.mp4", "story_a.mp4", "story_b.mp4", "pop_a.mp4", "pop_b.mp4", "quiz_zoom1.mp4", "a_b_photo.mp4"]
+    slots = y.free_slots(set(posted.values()), "2026-12-27T06:00", "Europe/Brussels", 12, len(names) + 3)
+    assert not set(slots) & set(posted.values())
+    plan = y.arrange(names, slots, posted)
+    assert sorted(n for n, _ in plan) == sorted(names)
+    assert dict(plan)["awc_07.mp4"] > "2026-12-29T17:00:00Z"
+    f = [y.fmt_of(n) for n, _ in plan]
+    assert all(a != b for a, b in zip(f, f[1:]))
+
+
+def test_format_names():
+    import youtube_upload as y
+    assert [y.fmt_of(n) for n in ("quiz_zoom1.mp4", "quiz_truth2.mp4", "lion_tiger_photo.mp4", "pop_goat.mp4")] == [
+        "quiz_zoom", "quiz_truth", "fight", "pop"]

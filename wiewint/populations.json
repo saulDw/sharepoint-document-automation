@@ -265,5 +265,617 @@
         }
       }
     ]
+  },
+  "rhino": {
+    "title": "WHICH COUNTRY HAS THE MOST RHINOS?",
+    "plural": "rhinos",
+    "photo": "rhino",
+    "photo_i": 1,
+    "note": "Wild rhinos, all species together, end of 2024.",
+    "world": {
+      "text": "A rhino's horn is made of keratin – the same stuff as your fingernails.",
+      "source": "WWF: rhino facts"
+    },
+    "countries": [
+      {
+        "name": "South Africa",
+        "flag": "File:Flag of South Africa.svg",
+        "count": 14389,
+        "year": "2024",
+        "label": "End 2024",
+        "approx": false,
+        "source": "International Rhino Foundation, State of the Rhino 2026 / CITES CoP20 (end 2024)",
+        "fact": {
+          "text": "South Africa has more rhinos than every other country on this list COMBINED.",
+          "source": "Sum of the numbers in this video"
+        }
+      },
+      {
+        "name": "Namibia",
+        "flag": "File:Flag of Namibia.svg",
+        "count": 3598,
+        "year": "2024",
+        "label": "End 2024",
+        "approx": false,
+        "source": "International Rhino Foundation, State of the Rhino 2026 / CITES CoP20 (end 2024)"
+      },
+      {
+        "name": "India",
+        "flag": "File:Flag of India.svg",
+        "count": 3323,
+        "year": "2024",
+        "label": "End 2024",
+        "approx": false,
+        "source": "International Rhino Foundation, State of the Rhino 2026 / CITES CoP20 (end 2024)"
+      },
+      {
+        "name": "Kenya",
+        "flag": "File:Flag of Kenya.svg",
+        "count": 2102,
+        "year": "2024",
+        "label": "End 2024",
+        "approx": false,
+        "source": "International Rhino Foundation, State of the Rhino 2026 / CITES CoP20 (end 2024)"
+      },
+      {
+        "name": "Zimbabwe",
+        "flag": "File:Flag of Zimbabwe.svg",
+        "count": 1406,
+        "year": "2024",
+        "label": "End 2024",
+        "approx": false,
+        "source": "International Rhino Foundation, State of the Rhino 2026 / CITES CoP20 (end 2024)"
+      },
+      {
+        "name": "Nepal",
+        "flag": "File:Flag of Nepal.svg",
+        "count": 752,
+        "year": "2024",
+        "label": "End 2024",
+        "approx": false,
+        "source": "International Rhino Foundation, State of the Rhino 2026 / CITES CoP20 (end 2024)",
+        "fact": {
+          "text": "Nepal's rhinos have just ONE horn – like India's. African rhinos have two.",
+          "source": "IUCN / WWF species pages: greater one-horned rhino"
+        }
+      },
+      {
+        "name": "Botswana",
+        "flag": "File:Flag of Botswana.svg",
+        "count": 345,
+        "year": "2024",
+        "label": "End 2024",
+        "approx": false,
+        "source": "International Rhino Foundation, State of the Rhino 2026 / CITES CoP20 (end 2024)"
+      }
+    ]
+  },
+  "snowleopard": {
+    "title": "WHICH COUNTRY HAS THE MOST SNOW LEOPARDS?",
+    "plural": "snow leopards",
+    "photo": "snowleopard",
+    "photo_i": 1,
+    "note": "Best available estimate per country; years and methods differ a lot.",
+    "world": {
+      "text": "They are so hard to spot that people call them the 'ghosts of the mountains'.",
+      "source": "WWF / Snow Leopard Trust"
+    },
+    "countries": [
+      {
+        "name": "China",
+        "flag": "File:Flag of China.svg",
+        "count": 4500,
+        "year": "2016",
+        "label": "2016 est.",
+        "approx": true,
+        "source": "GSLEP / Snow Leopard Trust country estimates (2016)",
+        "fact": {
+          "text": "China may have more snow leopards than all other countries on this list together.",
+          "source": "Sum of the numbers in this video"
+        }
+      },
+      {
+        "name": "Mongolia",
+        "flag": "File:Flag of Mongolia.svg",
+        "count": 1000,
+        "year": "2016",
+        "label": "2016 est.",
+        "approx": true,
+        "source": "GSLEP / Snow Leopard Trust country estimates (2016)"
+      },
+      {
+        "name": "India",
+        "flag": "File:Flag of India.svg",
+        "count": 718,
+        "year": "2023",
+        "label": "2023 survey",
+        "approx": false,
+        "source": "SPAI, India's first national snow leopard survey (2019-2023)"
+      },
+      {
+        "name": "Nepal",
+        "flag": "File:Flag of Nepal.svg",
+        "count": 397,
+        "year": "2025",
+        "label": "2025 report",
+        "approx": false,
+        "source": "Nepal national snow leopard estimate, 2025"
+      },
+      {
+        "name": "Kyrgyzstan",
+        "flag": "File:Flag of Kyrgyzstan.svg",
+        "count": 350,
+        "year": "2016",
+        "label": "2016 est.",
+        "approx": true,
+        "source": "GSLEP / Snow Leopard Trust country estimates (2016)"
+      },
+      {
+        "name": "Tajikistan",
+        "flag": "File:Flag of Tajikistan.svg",
+        "count": 265,
+        "year": "2016",
+        "label": "2016 est.",
+        "approx": true,
+        "source": "GSLEP / Snow Leopard Trust country estimates (2016)"
+      },
+      {
+        "name": "Afghanistan",
+        "flag": "File:Flag of Afghanistan.svg",
+        "count": 233,
+        "year": "2016",
+        "label": "2016 est.",
+        "approx": true,
+        "source": "GSLEP / Snow Leopard Trust country estimates (2016)"
+      },
+      {
+        "name": "Pakistan",
+        "flag": "File:Flag of Pakistan.svg",
+        "count": 155,
+        "year": "2024",
+        "label": "Partial survey",
+        "approx": true,
+        "source": "Pakistan survey, covers part of the range",
+        "fact": {
+          "text": "Snow leopards cannot roar. They chuff, growl and yowl instead.",
+          "source": "Snow Leopard Trust"
+        }
+      },
+      {
+        "name": "Bhutan",
+        "flag": "File:Flag of Bhutan.svg",
+        "count": 134,
+        "year": "2023",
+        "label": "2022-23 survey",
+        "approx": false,
+        "source": "Bhutan National Snow Leopard Survey 2022-23"
+      }
+    ]
+  },
+  "camel": {
+    "title": "WHICH COUNTRY HAS THE MOST CAMELS?",
+    "plural": "camels",
+    "photo": "camel",
+    "photo_i": 1,
+    "note": "Livestock statistics, 2023.",
+    "world": {
+      "text": "9 of these 10 countries are in Africa or on the Arabian Peninsula.",
+      "source": "Countries in this video"
+    },
+    "countries": [
+      {
+        "name": "Chad",
+        "flag": "File:Flag of Chad.svg",
+        "count": 10700000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": false,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself",
+        "fact": {
+          "text": "Chad has roughly one camel for every two people!",
+          "source": "10.7 million camels; UN population estimate of about 19-20 million"
+        }
+      },
+      {
+        "name": "Somalia",
+        "flag": "File:Flag of Somalia.svg",
+        "count": 7540000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": false,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Sudan",
+        "flag": "File:Flag of Sudan.svg",
+        "count": 4770000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": false,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Kenya",
+        "flag": "File:Flag of Kenya.svg",
+        "count": 4280000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": false,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Saudi Arabia",
+        "flag": "File:Flag of Saudi Arabia.svg",
+        "count": 1980000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": false,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself",
+        "fact": {
+          "text": "A camel's hump holds no water. It is a big lump of FAT.",
+          "source": "Encyclopaedia Britannica: camel"
+        }
+      },
+      {
+        "name": "Niger",
+        "flag": "File:Flag of Niger.svg",
+        "count": 1930000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": false,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Ethiopia",
+        "flag": "File:Flag of Ethiopia.svg",
+        "count": 1760000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": false,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Mauritania",
+        "flag": "File:Flag of Mauritania.svg",
+        "count": 1540000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": false,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Mali",
+        "flag": "File:Flag of Mali.svg",
+        "count": 1340000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": false,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Pakistan",
+        "flag": "File:Flag of Pakistan.svg",
+        "count": 1150000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": false,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      }
+    ]
+  },
+  "goat": {
+    "title": "WHICH COUNTRY HAS THE MOST GOATS?",
+    "plural": "goats",
+    "photo": "goat",
+    "photo_i": 1,
+    "note": "Livestock statistics, 2023.",
+    "world": {
+      "text": "Goats were among the first animals people ever farmed: about 10,000 years ago.",
+      "source": "Zeder & Hesse 2000, Science"
+    },
+    "countries": [
+      {
+        "name": "India",
+        "flag": "File:Flag of India.svg",
+        "count": 154000000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself",
+        "fact": {
+          "text": "India has more goats than Nigeria and Ethiopia COMBINED.",
+          "source": "Sum of the numbers in this video"
+        }
+      },
+      {
+        "name": "China",
+        "flag": "File:Flag of China.svg",
+        "count": 129000000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Nigeria",
+        "flag": "File:Flag of Nigeria.svg",
+        "count": 89300000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Pakistan",
+        "flag": "File:Flag of Pakistan.svg",
+        "count": 84700000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Ethiopia",
+        "flag": "File:Flag of Ethiopia.svg",
+        "count": 53600000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Chad",
+        "flag": "File:Flag of Chad.svg",
+        "count": 49300000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself",
+        "fact": {
+          "text": "Goats have rectangular pupils: they can see almost all the way around them.",
+          "source": "Banks et al. 2015, Science Advances"
+        }
+      },
+      {
+        "name": "Kenya",
+        "flag": "File:Flag of Kenya.svg",
+        "count": 35000000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Mali",
+        "flag": "File:Flag of Mali.svg",
+        "count": 32200000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Sudan",
+        "flag": "File:Flag of Sudan.svg",
+        "count": 31400000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Tanzania",
+        "flag": "File:Flag of Tanzania.svg",
+        "count": 27600000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      }
+    ]
+  },
+  "chicken": {
+    "title": "WHICH COUNTRY HAS THE MOST CHICKENS?",
+    "plural": "chickens",
+    "photo": "chicken",
+    "photo_i": 1,
+    "note": "Livestock statistics, 2023; counting methods differ per country.",
+    "world": {
+      "text": "There are far more chickens on Earth than people.",
+      "source": "FAOSTAT; UN population"
+    },
+    "countries": [
+      {
+        "name": "China",
+        "flag": "File:Flag of China.svg",
+        "count": 5223600000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself",
+        "fact": {
+          "text": "That is more than THREE chickens for every person in China.",
+          "source": "5.2 billion chickens; about 1.4 billion people"
+        }
+      },
+      {
+        "name": "Indonesia",
+        "flag": "File:Flag of Indonesia.svg",
+        "count": 3478100000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Pakistan",
+        "flag": "File:Flag of Pakistan.svg",
+        "count": 1578000000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Brazil",
+        "flag": "File:Flag of Brazil.svg",
+        "count": 1530700000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "United States",
+        "flag": "File:Flag of the United States.svg",
+        "count": 1522000000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Iran",
+        "flag": "File:Flag of Iran.svg",
+        "count": 1030700000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "India",
+        "flag": "File:Flag of India.svg",
+        "count": 807700000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself",
+        "fact": {
+          "text": "Chickens are living relatives of T. rex. Scientists matched proteins from a T. rex bone.",
+          "source": "Organ et al. 2008, Science"
+        }
+      },
+      {
+        "name": "Mexico",
+        "flag": "File:Flag of Mexico.svg",
+        "count": 604700000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Vietnam",
+        "flag": "File:Flag of Vietnam.svg",
+        "count": 526300000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Russia",
+        "flag": "File:Flag of Russia.svg",
+        "count": 472700000,
+        "year": "2023",
+        "label": "FAO 2023",
+        "approx": true,
+        "source": "FAOSTAT live animals 2023, as compiled by secondary sites; not checked in FAOSTAT itself"
+      }
+    ]
+  },
+  "cattle": {
+    "title": "WHICH COUNTRY HAS THE MOST COWS?",
+    "plural": "cattle",
+    "photo": "bull",
+    "photo_i": 1,
+    "note": "Cattle, livestock statistics, 2024.",
+    "world": {
+      "text": "All cows descend from the aurochs – a giant wild ox that died out in 1627.",
+      "source": "Encyclopaedia Britannica: aurochs"
+    },
+    "countries": [
+      {
+        "name": "Brazil",
+        "flag": "File:Flag of Brazil.svg",
+        "count": 238200000,
+        "year": "2024",
+        "label": "FAO 2024",
+        "approx": true,
+        "source": "FAOSTAT live animals 2024, as compiled by secondary sites; not checked in FAOSTAT itself",
+        "fact": {
+          "text": "Brazil has more cattle than people!",
+          "source": "238 million cattle; about 212 million people"
+        }
+      },
+      {
+        "name": "India",
+        "flag": "File:Flag of India.svg",
+        "count": 194800000,
+        "year": "2024",
+        "label": "FAO 2024",
+        "approx": true,
+        "source": "FAOSTAT live animals 2024, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "United States",
+        "flag": "File:Flag of the United States.svg",
+        "count": 87200000,
+        "year": "2024",
+        "label": "FAO 2024",
+        "approx": true,
+        "source": "FAOSTAT live animals 2024, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Ethiopia",
+        "flag": "File:Flag of Ethiopia.svg",
+        "count": 71900000,
+        "year": "2024",
+        "label": "FAO 2024",
+        "approx": true,
+        "source": "FAOSTAT live animals 2024, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "China",
+        "flag": "File:Flag of China.svg",
+        "count": 70300000,
+        "year": "2024",
+        "label": "FAO 2024",
+        "approx": true,
+        "source": "FAOSTAT live animals 2024, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Pakistan",
+        "flag": "File:Flag of Pakistan.svg",
+        "count": 57500000,
+        "year": "2024",
+        "label": "FAO 2024",
+        "approx": true,
+        "source": "FAOSTAT live animals 2024, as compiled by secondary sites; not checked in FAOSTAT itself"
+      },
+      {
+        "name": "Argentina",
+        "flag": "File:Flag of Argentina.svg",
+        "count": 52800000,
+        "year": "2024",
+        "label": "FAO 2024",
+        "approx": true,
+        "source": "FAOSTAT live animals 2024, as compiled by secondary sites; not checked in FAOSTAT itself",
+        "fact": {
+          "text": "Bulls do not hate red. Cattle can barely see it – it is the MOVING cape.",
+          "source": "Studies of dichromatic vision in cattle"
+        }
+      },
+      {
+        "name": "Chad",
+        "flag": "File:Flag of Chad.svg",
+        "count": 39600000,
+        "year": "2024",
+        "label": "FAO 2024",
+        "approx": true,
+        "source": "FAOSTAT live animals 2024, as compiled by secondary sites; not checked in FAOSTAT itself"
+      }
+    ]
   }
 }
