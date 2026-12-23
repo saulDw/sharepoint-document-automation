@@ -227,7 +227,7 @@ def description(v: Video) -> str:
     src = "\n".join(f"{c['name']}: {c['count']:,} – {c['source']}" for c in v.cs)
     tags = ["#animals", "#wildlife", "#" + d["plural"], "#ranking", "#didyouknow", "#shorts", "#fyp"]
     return (f"{d['title'].title()} 🌍 Watch until #1 and tell us: is your country on the list? 👇\n\n"
-            + " ".join(tags) + f"\n\nNumbers (latest survey per country; {d['note'][0].lower() + d['note'][1:]})\n"
+            + " ".join(tags) + f"\n\nNumbers: {d['note']}\n"
             + src + "\n\nPhoto (Wikimedia Commons; blurred and colour-graded):\n"
             + "\n".join(photos.credits([d["photo"]])) + "\nFlags (Wikimedia Commons):\n"
             + "\n".join(flag_credits(names)) + "\nThis video is licensed CC BY-SA 4.0.\n")
