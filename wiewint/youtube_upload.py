@@ -86,6 +86,12 @@ def fmt_of(name: str) -> str:
     return head if head in ("awc", "story", "pop") else "fight"
 
 
+def family(name: str) -> str:
+    """Formats that feel the same to a viewer: all quiz games; cup matches and "who wins" fights."""
+    f = fmt_of(name).split("_")[0]
+    return "fight" if f == "awc" else f
+
+
 def free_slots(taken: set[str], start: str, tz: str, every_h: float, n: int) -> list[str]:
     """The first n publish times from start on, every_h apart, that are not used by an earlier upload."""
     out, k = [], 0
@@ -101,12 +107,13 @@ def free_slots(taken: set[str], start: str, tz: str, every_h: float, n: int) -> 
 
 
 def arrange(names: list[str], slots: list[str], posted: dict[str, str]) -> list[tuple[str, str]]:
-    """Give every slot the format that has been quiet the longest, so two neighbours rarely share a format.
+    """Alternate the formats: no two neighbours of the same family when it can be avoided.
 
     World Cup matches keep their order: a match is only placed after the previous one is published.
     posted: name -> publish time of everything already scheduled.
     """
     left, plan = list(names), dict(posted)
+    every_min = 13                               # hours: more than one 12-hour step
     out = []
     for t in slots:
         ok = [n for n in left if fmt_of(n) != "awc" or all(
@@ -116,10 +123,12 @@ def arrange(names: list[str], slots: list[str], posted: dict[str, str]) -> list[
             continue
 
         def score(n):
-            f = fmt_of(n)
-            near = min((abs(_hours(t, u)) for m, u in plan.items() if u and fmt_of(m) == f), default=1e6)
-            waiting = sum(fmt_of(m) == f for m in left)
-            return (min(near, 48), waiting, near, -names.index(n))
+            fam = family(n)
+            near = min((abs(_hours(t, u)) for m, u in plan.items() if u and family(m) == fam), default=1e6)
+            game = min((abs(_hours(t, u)) for m, u in plan.items() if u and fmt_of(m) == fmt_of(n)), default=1e6)
+            waiting = sum(family(m) == fam for m in left)
+            # never side by side; then the cup and fresh stories first; then the largest pile
+            return (fmt_of(n) == "awc" and game >= 24, near >= every_min, fam == "story" and near >= 48, waiting, game, -names.index(n))
         best = max(ok, key=score)
         out.append((best, t))
         plan[best] = t
