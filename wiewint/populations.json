@@ -3,26 +3,143 @@
     "title": "WHICH COUNTRY HAS THE MOST ELEPHANTS?",
     "plural": "elephants",
     "photo": "elephant",
-    "note": "Latest national survey per country; methods and years differ, so the year is shown on screen.",
+    "note": "Latest national survey per country; methods and years differ, so the year/survey is shown on screen. Ranges are shown as their midpoint with a ~.",
     "countries": [
-      {"name": "Sri Lanka", "flag": "File:Flag of Sri Lanka.svg", "count": 7451, "year": "2024",
-       "label": "2024 survey", "approx": true,
-       "source": "Department of Wildlife Conservation Sri Lanka, national elephant survey Aug 2024 (minimum count), reported by Mongabay and Daily Mirror"},
-      {"name": "India", "flag": "File:Flag of India.svg", "count": 22446, "year": "2025",
-       "label": "2021-25 DNA count", "approx": true,
-       "source": "Wildlife Institute of India, DNA-based Synchronous All India Elephant Estimation 2021-25 (range 18,255-26,645)"},
-      {"name": "Kenya", "flag": "File:Flag of Kenya.svg", "count": 36280, "year": "2021",
-       "label": "2021 census", "approx": false,
-       "source": "Kenya Wildlife Service / WRTI, National Wildlife Census 2021"},
-      {"name": "Tanzania", "flag": "File:Flag of Tanzania.svg", "count": 42871, "year": "2016",
-       "label": "Great Elephant Census", "approx": false,
-       "source": "Great Elephant Census (aerial survey 2014-15, published 2016)"},
-      {"name": "Zimbabwe", "flag": "File:Flag of Zimbabwe.svg", "count": 82304, "year": "2016",
-       "label": "Great Elephant Census", "approx": false,
-       "source": "Great Elephant Census (aerial survey 2014-15, published 2016)"},
-      {"name": "Botswana", "flag": "File:Flag of Botswana.svg", "count": 131909, "year": "2022",
-       "label": "2022 KAZA survey", "approx": false,
-       "source": "KAZA Elephant Survey 2022 (KAZA TFCA / WWF), Botswana estimate"}
+      {
+        "name": "Indonesia",
+        "count": 1000,
+        "year": "2025",
+        "label": "2025 estimate",
+        "approx": true,
+        "source": "EIA, The Status of Asia's Forgotten Elephants (2025): Indonesia ~1,000",
+        "flag": "File:Flag of Indonesia.svg"
+      },
+      {
+        "name": "Myanmar",
+        "count": 1600,
+        "year": "2025",
+        "label": "2025 estimate",
+        "approx": true,
+        "source": "EIA, The Status of Asia's Forgotten Elephants (2025): 1,200-2,000 (midpoint shown)",
+        "flag": "File:Flag of Myanmar.svg"
+      },
+      {
+        "name": "Malaysia",
+        "count": 2700,
+        "year": "2025",
+        "label": "2025 estimate",
+        "approx": true,
+        "source": "EIA, The Status of Asia's Forgotten Elephants (2025): Sabah 1,000-1,500 + Peninsular 1,223-1,677 (sum of midpoints shown)",
+        "flag": "File:Flag of Malaysia.svg"
+      },
+      {
+        "name": "Thailand",
+        "count": 4200,
+        "year": "2025",
+        "label": "2025 estimate",
+        "approx": true,
+        "source": "EIA, The Status of Asia's Forgotten Elephants (2025): 4,013-4,422 (midpoint shown)",
+        "flag": "File:Flag of Thailand.svg"
+      },
+      {
+        "name": "Uganda",
+        "count": 4864,
+        "year": "2016",
+        "label": "Great Elephant Census",
+        "approx": false,
+        "source": "Great Elephant Census (aerial survey 2014-15, published 2016), study sites",
+        "flag": "File:Flag of Uganda.svg"
+      },
+      {
+        "name": "Sri Lanka",
+        "flag": "File:Flag of Sri Lanka.svg",
+        "count": 7451,
+        "year": "2024",
+        "label": "2024 survey",
+        "approx": true,
+        "source": "Department of Wildlife Conservation Sri Lanka, national elephant survey Aug 2024 (minimum count), reported by Mongabay and Daily Mirror"
+      },
+      {
+        "name": "Zambia",
+        "count": 21758,
+        "year": "2016",
+        "label": "Great Elephant Census",
+        "approx": false,
+        "source": "Great Elephant Census (aerial survey 2014-15, published 2016)",
+        "flag": "File:Flag of Zambia.svg"
+      },
+      {
+        "name": "India",
+        "flag": "File:Flag of India.svg",
+        "count": 22446,
+        "year": "2025",
+        "label": "2021-25 DNA count",
+        "approx": true,
+        "source": "Wildlife Institute of India, DNA-based Synchronous All India Elephant Estimation 2021-25 (range 18,255-26,645)"
+      },
+      {
+        "name": "Namibia",
+        "count": 22754,
+        "year": "2016",
+        "label": "IUCN 2016 report",
+        "approx": false,
+        "source": "IUCN AfESG African Elephant Status Report 2016: 22,754 +/- 4,305",
+        "flag": "File:Flag of Namibia.svg"
+      },
+      {
+        "name": "Kenya",
+        "flag": "File:Flag of Kenya.svg",
+        "count": 36280,
+        "year": "2021",
+        "label": "2021 census",
+        "approx": false,
+        "source": "Kenya Wildlife Service / WRTI, National Wildlife Census 2021"
+      },
+      {
+        "name": "Tanzania",
+        "flag": "File:Flag of Tanzania.svg",
+        "count": 42871,
+        "year": "2016",
+        "label": "Great Elephant Census",
+        "approx": false,
+        "source": "Great Elephant Census (aerial survey 2014-15, published 2016)"
+      },
+      {
+        "name": "South Africa",
+        "count": 43681,
+        "year": "2023",
+        "label": "2023 estimate",
+        "approx": false,
+        "source": "SANBI, Loxodonta africana NDF supporting document: national wild population ~43,681 at end of 2023",
+        "flag": "File:Flag of South Africa.svg"
+      },
+      {
+        "name": "Zimbabwe",
+        "flag": "File:Flag of Zimbabwe.svg",
+        "count": 82304,
+        "year": "2016",
+        "label": "Great Elephant Census",
+        "approx": false,
+        "source": "Great Elephant Census (aerial survey 2014-15, published 2016)"
+      },
+      {
+        "name": "Gabon",
+        "count": 95110,
+        "year": "2021",
+        "label": "2021 DNA survey",
+        "approx": false,
+        "source": "WCS / ANPN nationwide DNA survey 2021 (Laguardia et al.): 95,110 (95% CI 58,872-131,349)",
+        "flag": "File:Flag of Gabon.svg"
+      },
+      {
+        "name": "Botswana",
+        "flag": "File:Flag of Botswana.svg",
+        "count": 131909,
+        "year": "2022",
+        "label": "2022 KAZA survey",
+        "approx": false,
+        "source": "KAZA Elephant Survey 2022 (KAZA TFCA / WWF), Botswana estimate"
+      }
     ]
   }
 }

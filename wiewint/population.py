@@ -1,23 +1,26 @@
-"""Population ranking Short: how many of one animal live in each country, counting up to #1.
+"""Population ranking Short: towers that rise per country, counting up to #1 (music only, no voice).
 
     python3 population.py elephant --storyboard   # key frames as one image (for approval)
     python3 population.py elephant                # finished mp4 + description
 
-Data (with a source per country) lives in populations.json. Countries are shown from the
-smallest number to the largest; each gets its flag, a count-up number and the survey year,
-and joins a leaderboard at the bottom. Reuses the drawing helpers and sound of montage.py.
+Data (with a source per country) lives in populations.json. Countries rise one after another,
+from the smallest number to the largest: the camera slides right to an empty slot, a tower in the
+country's colours grows to its number (flag on top, name and survey label at the base), and the
+height scale zooms out so the newest tower always fits, which shrinks the earlier ones. At the end
+the camera pulls back to show every tower, then a comment prompt. Reuses montage.py's helpers.
 """
 from __future__ import annotations
 
 import argparse
 import functools
 import json
+import math
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 import montage as M
 import photos
@@ -27,7 +30,16 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "populations.json"
 FLAGS = photos.DIR / "flags"
 W, H, FPS = M.W, M.H, M.FPS
-GREY = (200, 200, 200)
+GREY = (205, 205, 205)
+
+GROUND = 1560          # screen y of the ground line
+SLOT = 250             # horizontal distance between towers (px)
+TOWER_W = 176
+FOCUS_X = 0.60 * W     # where the newest tower stands on screen
+MAX_TOWER = 1020       # the tallest tower so far fills this many pixels
+# timing (seconds)
+HOOK, STEP, LAST, OVERVIEW, CTA = 2.4, 2.35, 4.2, 3.4, 2.6
+MOVE, RISE = 0.45, 1.0  # within a step: camera slide, then the tower grows
 
 
 def load(animal: str) -> dict:
@@ -59,17 +71,57 @@ def fetch_flags(countries: list[dict]) -> None:
 
 
 @functools.lru_cache(None)
+def flag_raw(name: str) -> Image.Image:
+    return Image.open(FLAGS / f"{name}.png").convert("RGBA")
+
+
+@functools.lru_cache(512)
 def flag(name: str, w: int) -> Image.Image:
-    im = Image.open(FLAGS / f"{name}.png").convert("RGBA")
-    im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
-    b = max(3, w // 60)
+    im = flag_raw(name)
+    im = im.resize((w, max(1, int(im.height * w / im.width))), Image.LANCZOS)
+    b = max(2, w // 50)
     out = Image.new("RGBA", (im.width + 2 * b, im.height + 2 * b), (255, 255, 255, 255))
     out.alpha_composite(im, (b, b))
-    sh = Image.new("RGBA", (out.width + 40, out.height + 40), (0, 0, 0, 0))
-    sh.paste((0, 0, 0, 170), (20, 26, 20 + out.width, 26 + out.height))
-    sh = sh.filter(ImageFilter.GaussianBlur(10))
-    sh.alpha_composite(out, (20, 20))
-    return sh
+    return out
+
+
+@functools.lru_cache(None)
+def colours(name: str) -> tuple[tuple, tuple]:
+    """Two main colours of a flag (most common, then the most different one), skipping near-white."""
+    im = flag_raw(name).convert("RGB").resize((64, 40))
+    pal = im.quantize(6, method=Image.Quantize.MEDIANCUT)
+    counts = sorted(pal.getcolors(), reverse=True)
+    lut = pal.getpalette()
+    cols = [tuple(lut[3 * i:3 * i + 3]) for _, i in counts]
+    cols = [c for c in cols if sum(c) < 690] or cols
+    a = cols[0]
+    b = max(cols[1:] or [a], key=lambda c: sum((x - y) ** 2 for x, y in zip(c, a)))
+    return a, b
+
+
+@functools.lru_cache(256)
+def tower_body(name: str, w: int, h: int) -> Image.Image:
+    """A tower in the flag's colours: main colour with accent edges, shaded like a column,
+    with floors and windows so it reads as a building."""
+    a, b = colours(name)
+    x = np.linspace(-1, 1, w)
+    shade = 0.62 + 0.38 * np.cos(np.clip(x * 1.15 - 0.25, -math.pi / 2, math.pi / 2))
+    edge = (np.abs(x) > 0.78)[None, :, None]
+    arr = np.where(edge, np.array(b, np.float32), np.array(a, np.float32)) * np.ones((h, 1, 1), np.float32)
+    arr *= shade[None, :, None]
+    for y in range(h - 46, 0, -46):          # floors
+        arr[y:y + 4] *= 0.72
+    win = np.zeros((h, w), bool)             # windows
+    for y in range(h - 30, 8, -46):
+        for cx in np.linspace(-0.45, 0.45, 3):
+            x0 = int((cx + 1) / 2 * w) - 7
+            win[max(0, y - 14):y, max(0, x0):x0 + 14] = True
+    arr[win] = arr[win] * 0.55 + 255 * 0.27
+    im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h + 20), radius=min(18, max(1, w // 5)), fill=255)
+    im.putalpha(mask)
+    return im
 
 
 def flag_credits(names: list[str]) -> list[str]:
@@ -79,32 +131,18 @@ def flag_credits(names: list[str]) -> list[str]:
             for n in names if n in meta]
 
 
-# ----------------------------------------------------------------------------- script + timing
-ORDINAL = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight",
-           9: "nine", 10: "ten"}
+def nice_step(v: float) -> float:
+    """A round grid step so that about three lines fit under v."""
+    raw = v / 3.2
+    p = 10 ** math.floor(math.log10(max(raw, 1)))
+    return next(s * p for s in (1, 2, 2.5, 5, 10) if s * p >= raw)
 
 
-def script(d: dict) -> list[voice.Line]:
-    n = len(d["countries"])
-    lines = [voice.Line("hook", f"Which country has the most {d['plural']}? Let's count!")]
-    for i, c in enumerate(d["countries"]):
-        rank = n - i
-        num = f"{c['count']:,}"
-        if rank == 1:
-            lines.append(voice.Line(f"c{i}", f"And number one... {c['name']}! {num} {d['plural']}!"))
-        else:
-            lines.append(voice.Line(f"c{i}", f"Number {ORDINAL[rank]}: {c['name']}. "
-                                             f"{'About ' if c['approx'] else ''}{num}."))
-    lines.append(voice.Line("cta", "Is your country on the list? Which animal should we count next?"))
-    return lines
+def fmt(n: float) -> str:
+    return f"{int(round(n)):,}"
 
 
-def estimate(lines):
-    for ln in lines:   # rough length without TTS, for --no-voice dry runs
-        ln.audio = np.zeros(int(len(ln.text.split()) * 0.36 * voice.SR), np.float32)
-    return lines
-
-
+# ----------------------------------------------------------------------------- video
 @dataclass
 class Seg:
     kind: str
@@ -114,111 +152,191 @@ class Seg:
 
 
 class Video:
-    def __init__(self, animal: str, lines: list[voice.Line]):
+    def __init__(self, animal: str):
         self.d = load(animal)
         self.cs = self.d["countries"]
-        self.lines = {ln.key: ln for ln in lines}
-        self.segs, self.voice_at, t = [], {}, 0
+        self.n = len(self.cs)
         sec = lambda s: int(round(s * FPS))
-
-        def add(kind, dur, key, i=-1, delay=0.1):
-            nonlocal t
-            self.voice_at[key] = t + sec(delay)
+        self.segs, t = [], 0
+        for kind, dur, i in ([("hook", HOOK, -1)] + [("tower", STEP, i) for i in range(self.n - 1)]
+                             + [("last", LAST, self.n - 1), ("overview", OVERVIEW, -1), ("cta", CTA, -1)]):
             self.segs.append(Seg(kind, t, t + sec(dur), i))
             t += sec(dur)
-
-        add("hook", max(2.2, self.lines["hook"].duration + 0.3), "hook")
-        for i in range(len(self.cs)):
-            last = i == len(self.cs) - 1
-            add("final" if last else "country", self.lines[f"c{i}"].duration + (1.4 if last else 0.35), f"c{i}", i,
-                delay=0.15)
-        add("cta", self.lines["cta"].duration + 1.2, "cta")
         self.total = t
-        self.peak = max(c["count"] for c in self.cs)
         self.bg = self._background()
+
+    # ------------------------------------------------------------------ state at frame f
+    def seg(self, f: int) -> Seg:
+        return next((s for s in self.segs if s.start <= f < s.end), self.segs[-1])
+
+    def state(self, f: int):
+        """Segment, time in it, camera x (world px), height scale (px per animal), growth per tower, overview mix."""
+        s = self.seg(f)
+        t = (f - s.start) / FPS
+        grow = np.zeros(self.n)
+        if s.kind in ("tower", "last"):
+            grow[: s.i] = 1
+            move = MOVE if s.kind == "tower" else 0.6
+            rise = RISE if s.kind == "tower" else 2.2
+            grow[s.i] = M.ease_out(M.clamp((t - move) / rise))
+            prev_x = (s.i - 1) * SLOT
+            cam = M.lerp(prev_x, s.i * SLOT, M.ease_out(M.clamp(t / move)))
+            prev_peak = self.cs[max(0, s.i - 1)]["count"]
+            peak = M.lerp(prev_peak, self.cs[s.i]["count"], M.ease_out(M.clamp((t - move * 0.5) / (rise * 0.9))))
+        elif s.kind == "hook":
+            cam, peak = -SLOT, self.cs[0]["count"]
+        else:
+            grow[:] = 1
+            cam, peak = (self.n - 1) * SLOT, self.cs[-1]["count"]
+        ov = 0.0
+        if s.kind == "overview":
+            ov = 0.5 - 0.5 * math.cos(math.pi * M.clamp(t / 1.4))
+        elif s.kind == "cta":
+            ov = 1.0
+        return s, t, cam, MAX_TOWER / peak, grow, ov
 
     # ------------------------------------------------------------------ drawing
     def _background(self) -> Image.Image:
         im = M.photo(self.d["photo"], 1)
-        im = M.cover(im, int(W * 1.15), int(H * 1.15), fx=0.5, fy=0.45)
-        im = im.filter(ImageFilter.GaussianBlur(9))
-        return ImageEnhance.Brightness(im).enhance(0.42).convert("RGBA")
+        im = M.cover(im, W + 300, H, fx=0.5, fy=0.45)
+        im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(10))).enhance(0.38).convert("RGBA")
+        g = Image.new("RGBA", (W + 300, H - GROUND), (52, 40, 26, 255))      # earth
+        ImageDraw.Draw(g).rectangle((0, 0, W + 300, 10), fill=(120, 150, 60, 255))   # grass edge
+        im.alpha_composite(g, (0, GROUND))
+        return im
 
-    def background(self, f: int) -> Image.Image:
-        z = f / max(1, self.total)
-        dx, dy = int(0.15 * W * z * 0.6), int(0.15 * H * z * 0.4)
-        return self.bg.crop((dx, dy, dx + W, dy + H)).copy()
+    def background(self, cam: float) -> Image.Image:
+        dx = int(150 + 150 * math.tanh(cam / (SLOT * self.n)))   # slow parallax
+        return self.bg.crop((dx, 0, dx + W, H)).copy()
 
-    def board(self, canvas, upto: int, grow_t: float):
-        """Leaderboard rows for countries 0..upto (newest on top), bars scaled to the largest count."""
-        row_h = 66
-        for k, i in enumerate(range(upto, -1, -1)):
-            c = self.cs[i]
-            y = 1460 + k * row_h
-            frac = c["count"] / self.peak * (M.ease_out(M.clamp(grow_t / 0.6)) if i == upto else 1)
-            M.paste(canvas, flag(c["name"], 64), 95, y)
-            M.paste(canvas, M.text_fit(c["name"].upper(), 34, 230), 270, y)
-            bar_w = max(6, int(frac * 470))
-            col = M.GOLD if i == upto else (230, 230, 230)
-            canvas.alpha_composite(M.rounded(bar_w, 30, 15, col + (235,)), (400, y - 15))
-            M.paste(canvas, M.text(f"{c['count']:,}", 30, shadow=False), 400 + bar_w + 75, y)
+    def grid(self, scale):
+        peak = MAX_TOWER / scale
+        step = nice_step(peak)
+        return [step * k for k in range(1, int(peak * 1.12 / step) + 1)]
 
-    def country(self, canvas, s: Seg, t: float, final=False):
-        c, n = self.cs[s.i], len(self.cs)
-        rank = n - s.i
-        if final:
-            M.paste(canvas, M.rays(), W // 2, 640, alpha=M.clamp(t / 0.6) * 0.8, angle=t * 12)
-        M.paste(canvas, M.text(f"#{rank}", 150 if final else 120, M.GOLD if final else M.WHITE, italic=True),
-                W // 2, 300, scale=M.pop(t - 0.05))
-        fw = 520 if final else 440
-        slide = 1 - M.ease_out(M.clamp(t / 0.35))
-        M.paste(canvas, flag(c["name"], fw), W // 2 + slide * W, 620)
-        M.paste(canvas, M.text_fit(c["name"].upper(), 120, 900), W // 2, 870, scale=M.pop(t - 0.2))
-        k = M.ease_out(M.clamp((t - 0.35) / (1.6 if final else 1.1)))
-        shown = int(round(c["count"] * k, -1 if k < 1 else 0))
-        num = ("~" if c["approx"] else "") + f"{shown:,}"
-        M.paste(canvas, M.text_fit(num, 180, 960, M.GOLD), W // 2, 1060, alpha=M.clamp((t - 0.3) / 0.15))
-        M.paste(canvas, M.text(self.d["plural"].upper(), 58), W // 2, 1190, alpha=M.clamp((t - 0.4) / 0.2))
-        M.paste(canvas, M.text(c["label"], 34, GREY, shadow=False), W // 2, 1265, alpha=M.clamp((t - 0.5) / 0.2))
-        if not final:
-            self.board(canvas, s.i, t - 0.4)
+    def gridlines(self, canvas, scale):
+        d = ImageDraw.Draw(canvas, "RGBA")
+        for v in self.grid(scale):
+            y = GROUND - v * scale
+            d.line((0, y, W, y), fill=(255, 255, 255, 45), width=2)
+
+    def gridlabels(self, canvas, scale):
+        for v in self.grid(scale):
+            lab = M.text(fmt(v), 28, shadow=False)
+            pill = M.rounded(lab.width + 8, 40, 20, (0, 0, 0, 150))
+            y = GROUND - v * scale - 24
+            canvas.alpha_composite(pill, (14, int(y - 20)))
+            M.paste(canvas, lab, 18 + pill.width / 2, y, alpha=0.85)
+
+    def draw_tower(self, canvas, i, x, w, h, label_alpha=1.0, highlight=False, flag_w=None):
+        c = self.cs[i]
+        if x + w / 2 < -40 or x - w / 2 > W + 40:
+            return
+        hh = min(2400, max(4, int(h)))
+        canvas.alpha_composite(tower_body(c["name"], max(2, int(w)), hh), (int(x - w / 2), int(GROUND - hh)))
+        fl = flag(c["name"], max(8, int(flag_w or w * 0.9)))
+        M.paste(canvas, fl, x, GROUND - hh - fl.height / 2 - 8)
+        if label_alpha > 0.02:
+            M.paste(canvas, M.text_fit(c["name"].upper(), 40, int(SLOT * 0.92)), x, GROUND + 52, alpha=label_alpha)
+            M.paste(canvas, M.text_fit(c["label"], 26, int(SLOT * 0.92), GREY, shadow=False), x, GROUND + 100,
+                    alpha=label_alpha * 0.9)
+            M.paste(canvas, M.text(f"#{self.n - i}", 34, M.GOLD if highlight else M.WHITE, italic=True),
+                    x, GROUND + 148, alpha=label_alpha)
+
+    def number(self, canvas, i, x, y, k, size=78, gold=True):
+        c = self.cs[i]
+        s = ("~" if c["approx"] and k >= 1 else "") + fmt(round(c["count"] * k, -1) if k < 1 else c["count"])
+        M.paste(canvas, M.text_fit(s, size, 460, M.GOLD if gold else M.WHITE), x, y)
 
     def frame(self, f: int) -> Image.Image:
-        canvas = self.background(f)
-        s = next(x for x in self.segs if x.start <= f < x.end) if f < self.total else self.segs[-1]
-        t = (f - s.start) / FPS
+        s, t, cam, scale, grow, ov = self.state(f)
+        canvas = self.background(cam)
+        # overview: towers squeeze together so all of them fit the screen
+        slot = M.lerp(SLOT, (W - 80) / self.n, ov)
+        tw = M.lerp(TOWER_W, slot * 0.78, ov)
+        centre = M.lerp(FOCUS_X - cam, W / 2 - (self.n - 1) * slot / 2, ov)
+        if s.kind != "hook":
+            self.gridlines(canvas, scale)
+        cur = s.i if s.kind in ("tower", "last") else -1
+        if s.kind == "last":
+            M.paste(canvas, M.rays(), FOCUS_X, GROUND - grow[cur] * self.cs[cur]["count"] * scale - 60,
+                    alpha=M.clamp((t - 2.6) / 0.4) * 0.75, angle=t * 14)
+        for i in range(self.n):
+            if grow[i] <= 0 and i != cur:
+                continue
+            self.draw_tower(canvas, i, centre + i * slot, tw, grow[i] * self.cs[i]["count"] * scale,
+                            label_alpha=1 - M.clamp(ov * 1.6), highlight=i == cur,
+                            flag_w=int(M.lerp(tw * 0.9, slot * 0.86, ov)))
+        # numbers: big one above the growing tower, small ones on the finished towers nearby
+        for i in range(self.n):
+            if grow[i] <= 0:
+                continue
+            x = centre + i * slot
+            top = GROUND - grow[i] * self.cs[i]["count"] * scale
+            if i == cur:
+                fh = flag(self.cs[i]["name"], int(TOWER_W * 0.9)).height
+                self.number(canvas, i, x, max(top - fh - 70, 330), grow[i], size=96 if s.kind == "last" else 74)
+            elif ov < 0.3 and -SLOT < x < W + SLOT:
+                fh = flag(self.cs[i]["name"], int(TOWER_W * 0.9)).height
+                self.number(canvas, i, x, max(top - fh - 50, 330), 1, size=40, gold=False)
+        if s.kind != "hook":
+            self.gridlabels(canvas, scale)
+        # titles
+        words = self.d["title"].split()
+        half = (len(words) + 1) // 2
+        lines = (" ".join(words[:half]), " ".join(words[half:]))
         if s.kind == "hook":
             cut = M.cutout(self.d["photo"], 1)
-            fit = min(0.9, 0.92 * W / cut.width, 1050 / cut.height)
-            M.paste(canvas, cut, W // 2, 1300, scale=fit * M.pop(t - 0.1, 0.4))
-            words = self.d["title"].split()
-            half = (len(words) + 1) // 2
-            for j, part in enumerate((" ".join(words[:half]), " ".join(words[half:]))):
-                M.paste(canvas, M.text_fit(part, 96, 980, M.GOLD if j else M.WHITE), W // 2, 360 + j * 130,
+            fit = min(0.8, 0.86 * W / cut.width, 900 / cut.height)
+            M.paste(canvas, cut, W / 2, GROUND - cut.height * fit / 2 + 30, scale=fit * M.pop(t - 0.2, 0.45))
+            for j, part in enumerate(lines):
+                M.paste(canvas, M.text_fit(part, 100, 990, M.GOLD if j else M.WHITE), W / 2, 380 + j * 135,
                         scale=M.pop(t - 0.15 * j))
-        elif s.kind in ("country", "final"):
-            self.country(canvas, s, t, final=s.kind == "final")
-        else:  # cta: full leaderboard + question
-            M.paste(canvas, M.text_fit("IS YOUR COUNTRY", 96, 960), W // 2, 420, scale=M.pop(t))
-            M.paste(canvas, M.text_fit("ON THE LIST?", 96, 960, M.GOLD), W // 2, 550, scale=M.pop(t - 0.1))
-            M.paste(canvas, M.text_fit("WHICH ANIMAL NEXT?", 64, 900), W // 2, 760,
-                    alpha=M.clamp((t - 0.6) / 0.3))
-            self.board(canvas, len(self.cs) - 1, 9)
+        elif s.kind in ("tower", "last"):
+            for j, part in enumerate(lines):     # small header stays on screen
+                M.paste(canvas, M.text_fit(part, 50, 900, M.GOLD if j else M.WHITE), W / 2, 120 + j * 64)
+            if s.kind == "last" and t > 2.6:
+                M.paste(canvas, M.text("#1", 130, M.GOLD, italic=True), W * 0.2, 330, scale=M.pop(t - 2.6))
+        elif s.kind == "overview":
+            M.paste(canvas, M.text_fit(f"#1 {self.cs[-1]['name'].upper()}", 110, 980, M.GOLD), W / 2, 260,
+                    scale=M.pop(t - 0.2))
+            M.paste(canvas, M.text_fit(f"{fmt(self.cs[-1]['count'])} {self.d['plural'].upper()}", 64, 960), W / 2,
+                    390, alpha=M.clamp((t - 0.5) / 0.3))
+        else:
+            M.paste(canvas, M.text_fit("IS YOUR COUNTRY", 96, 960), W / 2, 300, scale=M.pop(t))
+            M.paste(canvas, M.text_fit("ON THE LIST?", 96, 960, M.GOLD), W / 2, 430, scale=M.pop(t - 0.1))
+            M.paste(canvas, M.text_fit("WHICH ANIMAL NEXT? COMMENT!", 54, 940), W / 2, 580,
+                    alpha=M.clamp((t - 0.5) / 0.3))
         return canvas.convert("RGB")
 
-    # ------------------------------------------------------------------ audio
+    # ------------------------------------------------------------------ audio (music + effects only)
     def audio(self) -> np.ndarray:
         total = self.total / FPS
-        ev = [(self.voice_at[k] / FPS, ln.audio, 1.0) for k, ln in self.lines.items()]
+        ev = []
         for s in self.segs:
-            if s.kind in ("country", "final"):
-                ev.append((s.start / FPS, voice.sfx_whoosh(), 0.5))
-                ev.append((s.start / FPS + (1.95 if s.kind == "final" else 1.45), voice.sfx_ding(), 0.45))
-            if s.kind == "final":
-                ev.append((s.start / FPS, M.sfx_boom(1.2), 0.7))
+            t0 = s.start / FPS
+            if s.kind == "tower":
+                ev += [(t0, voice.sfx_whoosh(0.35), 0.35), (t0 + MOVE, riser(RISE, 0.4 + 0.6 * s.i / self.n), 0.4),
+                       (t0 + MOVE + RISE, voice.sfx_ding(), 0.5)]
+            elif s.kind == "last":
+                ev += [(t0, M.sfx_bell(), 0.5), (t0 + 0.6, riser(2.2, 1.0), 0.6),
+                       (t0 + 2.8, M.sfx_boom(1.4), 0.9), (t0 + 2.8, voice.sfx_ding(), 0.6)]
+            elif s.kind == "overview":
+                ev.append((t0, voice.sfx_whoosh(0.6), 0.5))
         out = voice.mix(total, ev)
-        bed = M.beat(total, bpm=124)[: len(out)]
-        return np.tanh((out + 0.16 * bed[: len(out)]) * 1.05) * 0.9
+        bed = M.beat(total, bpm=128)[: len(out)]
+        return np.tanh((out * 0.9 + 0.45 * bed[: len(out)]) * 1.05) * 0.9
+
+
+def riser(dur: float, height: float) -> np.ndarray:
+    """Rising tone while a tower grows; height (0..1) sets how high it climbs."""
+    n = int(dur * voice.SR)
+    t = np.arange(n) / voice.SR
+    f = 220 * 2 ** ((t / dur) * (1 + 1.5 * height))
+    ph = 2 * np.pi * np.cumsum(f) / voice.SR
+    tone = np.sin(ph) + 0.3 * np.sin(2 * ph)
+    env = np.minimum(t / 0.05, 1) * (0.4 + 0.6 * t / dur) * np.exp(-np.maximum(t - dur + 0.08, 0) * 40)
+    return (0.25 * tone * env).astype(np.float32)
 
 
 def description(v: Video) -> str:
@@ -227,32 +345,38 @@ def description(v: Video) -> str:
     src = "\n".join(f"{c['name']}: {c['count']:,} – {c['source']}" for c in v.cs)
     tags = ["#animals", "#wildlife", "#" + d["plural"], "#ranking", "#didyouknow", "#shorts", "#fyp"]
     return (f"{d['title'].title()} 🌍 Watch until #1 and tell us: is your country on the list? 👇\n\n"
-            + " ".join(tags) + f"\n\nNumbers: {d['note']}\n"
-            + src + "\n\nPhoto (Wikimedia Commons; blurred and colour-graded):\n"
+            + " ".join(tags) + f"\n\nNumbers: {d['note']}\n" + src
+            + "\n\nPhoto (Wikimedia Commons; blurred and colour-graded):\n"
             + "\n".join(photos.credits([d["photo"]])) + "\nFlags (Wikimedia Commons):\n"
             + "\n".join(flag_credits(names)) + "\nThis video is licensed CC BY-SA 4.0.\n")
+
+
+def storyboard(v: Video, path: Path):
+    picks = []
+    for s in v.segs:
+        if s.kind == "tower" and s.i not in (0, 4, 8, v.n - 2):
+            continue
+        frac = {"hook": 0.8, "tower": 0.9, "last": 0.95, "overview": 0.8, "cta": 0.85}[s.kind]
+        picks.append(int(s.start + frac * (s.end - s.start)))
+    thumbs = [v.frame(f).resize((W // 3, H // 3), Image.LANCZOS) for f in picks]
+    sheet = Image.new("RGB", (len(thumbs) * (W // 3 + 12), H // 3), (20, 20, 20))
+    for i, im in enumerate(thumbs):
+        sheet.paste(im, (i * (W // 3 + 12), 0))
+    sheet.save(path)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("animal")
     ap.add_argument("--storyboard", action="store_true")
-    ap.add_argument("--no-voice", action="store_true")
     a = ap.parse_args(argv)
     t0 = time.time()
-    d = load(a.animal)
-    fetch_flags(d["countries"])
-    lines = estimate(script(d)) if a.no_voice else voice.synthesize(script(d), speed=M.SPEED)
-    v = Video(a.animal, lines)
+    fetch_flags(load(a.animal)["countries"])
+    v = Video(a.animal)
     M.OUT.mkdir(parents=True, exist_ok=True)
     name = f"pop_{a.animal}"
     if a.storyboard:
-        picks = [int(s.start + 0.8 * (s.end - s.start)) for s in v.segs if s.kind != "country" or s.i in (0, 3)]
-        thumbs = [v.frame(f).resize((W // 3, H // 3), Image.LANCZOS) for f in picks]
-        sheet = Image.new("RGB", (len(thumbs) * (W // 3 + 12), H // 3), (20, 20, 20))
-        for i, im in enumerate(thumbs):
-            sheet.paste(im, (i * (W // 3 + 12), 0))
-        sheet.save(M.OUT / f"{name}_storyboard.png")
+        storyboard(v, M.OUT / f"{name}_storyboard.png")
         print("storyboard:", M.OUT / f"{name}_storyboard.png", f"({v.total / FPS:.1f} s)")
     else:
         M.render(v, M.OUT / f"{name}.mp4", M.OUT / f"{name}.wav")

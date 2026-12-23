@@ -95,10 +95,12 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - `python3 tournament.py --storyboard 2` / `--render all` → `out/videos/awc_NN_a_b.mp4` + `.txt`.
 
 ## Population ranking (format 3)
-- `wiewint/population.py` + `wiewint/populations.json`: "Which country has the most <animal>?" Countries
-  from the smallest number to #1, each with flag (Wikimedia Commons, `assets/photos/flags/`), count-up
-  number, survey year/label, and a leaderboard. Every country needs a `source`; methods and years differ,
-  so the label shows them on screen. `approx: true` shows a "~".
+- `wiewint/population.py` + `wiewint/populations.json`: "Which country has the most <animal>?" Music only, no
+  voice. One tower per country (flag colours, flag on top, name + survey label + rank at the base), rising
+  from the smallest number to #1 (~2.35 s each); the height scale zooms out so the newest tower fits, with
+  gridlines; #1 gets rays, then an overview of all towers and a comment prompt. ~15 countries ≈ 45 s.
+- Every country needs a `source` and `year`; methods and years differ, so the label shows them on screen.
+  `approx: true` shows a "~" (ranges: midpoint). Flags from Wikimedia Commons in `assets/photos/flags/`.
 - `python3 population.py elephant --storyboard` / `python3 population.py elephant` → `out/videos/pop_<animal>.mp4`.
 - Web research: only WebSearch works here (ourworldindata.org, iucn.org etc. are blocked for fetching).
 

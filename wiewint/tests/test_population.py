@@ -16,6 +16,11 @@ def test_countries_count_up_to_number_one():
     d = population.load("elephant")
     counts = [c["count"] for c in d["countries"]]
     assert counts == sorted(counts)
-    lines = population.script(d)
-    assert lines[-2].text.startswith("And number one") and d["countries"][-1]["name"] in lines[-2].text
-    assert len(lines) == len(counts) + 2
+    kinds = [s.kind for s in population.Video("elephant").segs]
+    assert kinds[0] == "hook" and kinds[-3:] == ["last", "overview", "cta"]
+    assert kinds.count("tower") == len(counts) - 1
+
+
+def test_nice_grid_step():
+    assert population.nice_step(1000) == 500
+    assert population.nice_step(131909) == 50000
