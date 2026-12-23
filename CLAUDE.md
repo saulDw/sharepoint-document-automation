@@ -94,6 +94,14 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   green/yellow/red HP bars.
 - `python3 tournament.py --storyboard 2` / `--render all` → `out/videos/awc_NN_a_b.mp4` + `.txt`.
 
+## Population ranking (format 3)
+- `wiewint/population.py` + `wiewint/populations.json`: "Which country has the most <animal>?" Countries
+  from the smallest number to #1, each with flag (Wikimedia Commons, `assets/photos/flags/`), count-up
+  number, survey year/label, and a leaderboard. Every country needs a `source`; methods and years differ,
+  so the label shows them on screen. `approx: true` shows a "~".
+- `python3 population.py elephant --storyboard` / `python3 population.py elephant` → `out/videos/pop_<animal>.mp4`.
+- Web research: only WebSearch works here (ourworldindata.org, iucn.org etc. are blocked for fetching).
+
 ## YouTube upload
 - `wiewint/youtube_upload.py` (YouTube Data API v3, OAuth device flow, plain `requests`).
   Needs `YT_CLIENT_ID` / `YT_CLIENT_SECRET` (OAuth client "TVs and Limited Input devices") as

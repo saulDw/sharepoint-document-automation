@@ -1,0 +1,28 @@
+{
+  "elephant": {
+    "title": "WHICH COUNTRY HAS THE MOST ELEPHANTS?",
+    "plural": "elephants",
+    "photo": "elephant",
+    "note": "Latest national survey per country; methods and years differ, so the year is shown on screen.",
+    "countries": [
+      {"name": "Sri Lanka", "flag": "File:Flag of Sri Lanka.svg", "count": 7451, "year": "2024",
+       "label": "2024 survey", "approx": true,
+       "source": "Department of Wildlife Conservation Sri Lanka, national elephant survey Aug 2024 (minimum count), reported by Mongabay and Daily Mirror"},
+      {"name": "India", "flag": "File:Flag of India.svg", "count": 22446, "year": "2025",
+       "label": "2021-25 DNA count", "approx": true,
+       "source": "Wildlife Institute of India, DNA-based Synchronous All India Elephant Estimation 2021-25 (range 18,255-26,645)"},
+      {"name": "Kenya", "flag": "File:Flag of Kenya.svg", "count": 36280, "year": "2021",
+       "label": "2021 census", "approx": false,
+       "source": "Kenya Wildlife Service / WRTI, National Wildlife Census 2021"},
+      {"name": "Tanzania", "flag": "File:Flag of Tanzania.svg", "count": 42871, "year": "2016",
+       "label": "Great Elephant Census", "approx": false,
+       "source": "Great Elephant Census (aerial survey 2014-15, published 2016)"},
+      {"name": "Zimbabwe", "flag": "File:Flag of Zimbabwe.svg", "count": 82304, "year": "2016",
+       "label": "Great Elephant Census", "approx": false,
+       "source": "Great Elephant Census (aerial survey 2014-15, published 2016)"},
+      {"name": "Botswana", "flag": "File:Flag of Botswana.svg", "count": 131909, "year": "2022",
+       "label": "2022 KAZA survey", "approx": false,
+       "source": "KAZA Elephant Survey 2022 (KAZA TFCA / WWF), Botswana estimate"}
+    ]
+  }
+}
