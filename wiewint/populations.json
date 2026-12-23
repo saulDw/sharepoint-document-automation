@@ -315,7 +315,11 @@
         "year": "2024",
         "label": "End 2024",
         "approx": false,
-        "source": "International Rhino Foundation, State of the Rhino 2026 / CITES CoP20 (end 2024)"
+        "source": "International Rhino Foundation, State of the Rhino 2026 / CITES CoP20 (end 2024)",
+        "fact": {
+          "text": "Black rhinos and white rhinos are both... GREY. The difference is in the lips.",
+          "source": "WWF / International Rhino Foundation species pages"
+        }
       },
       {
         "name": "Zimbabwe",

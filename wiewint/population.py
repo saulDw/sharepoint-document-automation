@@ -165,8 +165,8 @@ class Video:
         nfact = sum("fact" in c for c in self.cs)
         overview = OVERVIEW + (1.6 if "world" in self.d else 0)
         fixed = HOOK + LAST + overview + CTA + nfact * FACT
-        self.step = min(3.6, max(STEP, (MIN_LEN - fixed) / max(1, self.n - 1)))
-        overview = max(overview, min(9.0, MIN_LEN - fixed - self.step * (self.n - 1) + overview))   # short lists: no endless ending
+        self.step = min(4.5, max(STEP, (MIN_LEN - fixed) / max(1, self.n - 1)))
+        overview = max(overview, min(12.5, MIN_LEN - fixed - self.step * (self.n - 1) + overview))   # short lists: no endless ending
         plan = [("hook", HOOK, -1)]
         for i in range(self.n):
             plan.append(("last", LAST, i) if i == self.n - 1 else ("tower", self.step, i))

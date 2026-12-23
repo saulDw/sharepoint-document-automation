@@ -93,10 +93,11 @@ class Quiz:
 
     def title(self, s, u) -> Image.Image:
         """Opening and closing: a wall of the animals in this quiz (hidden behind colour in the zoom game)."""
-        keys = [r.get("animal") or r["pair"][0] for r in self.rounds][:8]
+        rs = (self.rounds + [{**self.rounds[0], "photo": 1}])[:8]          # always 8 tiles
+        keys = [r.get("animal") or r["pair"][0] for r in rs]
         c = Image.new("RGBA", (W, H), (0, 0, 0, 255))
         for j, k in enumerate(keys):
-            i = self.rounds[j].get("photo", 0)
+            i = rs[j].get("photo", 0)
             fx, fy = M.focus(k, i)
             z = 1.1 + 0.05 * u + (6 if self.mode == "zoom" and s.kind == "hook" else 0)
             c.paste(M.cover(M.photo(k, i), W // 2, H // 4, z, fx, fy), ((j % 2) * W // 2, (j // 2) * H // 4))

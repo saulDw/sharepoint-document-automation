@@ -87,7 +87,7 @@
    },
    {
     "animal": "lion",
-    "photo": 1,
+    "photo": 2,
     "zoom": 7
    },
    {
@@ -202,10 +202,10 @@
  "versus2": {
   "mode": "versus",
   "title": [
-   "ONLY 1% GET",
-   "ROUND 8"
+   "CAN YOU SURVIVE",
+   "ROUND 8?"
   ],
-  "say": "Everybody gets number one. Almost nobody gets number eight.",
+  "say": "Number one is easy. Number eight is not.",
   "rank": "BE HONEST...",
   "text": "Eight duels, from easy to nasty. Values with a ~ are estimates.",
   "hashtags": [
@@ -360,7 +360,7 @@
    "FACT OR",
    "FAKE?"
   ],
-  "say": "Fact or fake? Most people fall for number three.",
+  "say": "Fact or fake? Watch out for number three.",
   "rank": "ANY MISTAKES?",
   "voice": "bf_emma",
   "text": "Seven animal claims. Fact or fake?",

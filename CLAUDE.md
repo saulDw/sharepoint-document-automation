@@ -99,7 +99,7 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   voice. One tower per country (flag colours, flag on top, name + survey label + rank at the base), rising
   from the smallest number to #1 (~2.35 s each); the height scale zooms out so the newest tower fits, with
   gridlines; #1 gets rays, then an overview of all towers and a comment prompt.
-- Videos are at least 62 s (TikTok Creator Rewards needs > 1 min): the step per country stretches (max 3.6 s).
+- Videos are at least 62 s (TikTok Creator Rewards needs > 1 min): the step per country stretches (max 4.5 s).
 - Against YouTube's "inauthentic/repetitive content" rule every video needs real added value: sourced
   "DID YOU KNOW?" cards (`fact` per country, `world` for the overview, each with a `source`), its own photo
   (`photo`, `photo_i`), and spacing between posts (mix with other formats, 2-3 rankings a week).
