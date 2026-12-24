@@ -430,5 +430,305 @@
    "WWF: rhino facts",
    "National Geographic: gorilla and gray wolf species pages"
   ]
+ },
+ "truth3": {
+  "mode": "truefalse",
+  "title": [
+   "ANIMAL MYTHS:",
+   "REAL OR NOT?"
+  ],
+  "say": "Movies lied to you about some of these animals. Which ones?",
+  "rank": "FOOLED BY MOVIES?",
+  "voice": "am_michael",
+  "bpm": 120,
+  "text": "Seven claims about famous animals. Which are myths?",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "rounds": [
+   {
+    "animal": "gorilla",
+    "photo": 2,
+    "claim": "Gorillas mostly eat meat.",
+    "true": false,
+    "why": "They live on leaves, stems and fruit."
+   },
+   {
+    "animal": "hippo",
+    "photo": 1,
+    "claim": "Hippos are great swimmers.",
+    "true": false,
+    "why": "They cannot really swim. They walk along the bottom."
+   },
+   {
+    "animal": "elephant",
+    "photo": 1,
+    "claim": "Elephants are afraid of being stung by bees.",
+    "true": true,
+    "why": "Farmers even use beehives as fences."
+   },
+   {
+    "animal": "wolf",
+    "photo": 1,
+    "claim": "Every dog on Earth descends from wolves.",
+    "true": true,
+    "why": "Even the chihuahua."
+   },
+   {
+    "animal": "tiger",
+    "photo": 0,
+    "claim": "Tigers hate water.",
+    "true": false,
+    "why": "They are strong swimmers and love to cool off."
+   },
+   {
+    "animal": "rhino",
+    "photo": 2,
+    "claim": "Rhinos have poor eyesight.",
+    "true": true,
+    "why": "They rely on smell and hearing instead."
+   },
+   {
+    "animal": "crocodile",
+    "photo": 1,
+    "claim": "The first crocodiles lived alongside the dinosaurs.",
+    "true": true,
+    "why": "And their family outlived them."
+   }
+  ],
+  "sources": [
+   "Scientific American: living bee fences protect farmers from elephants",
+   "National Geographic: hippos walking under the water",
+   "San Diego Zoo Wildlife Alliance: surprising swimmers (tiger)",
+   "International Rhino Foundation: rhino eyes",
+   "Scientific Reports / PMC reviews: origin of Crocodylia in the Late Cretaceous",
+   "SeaWorld: gorilla diet"
+  ]
+ },
+ "truth4": {
+  "mode": "truefalse",
+  "title": [
+   "SOUNDS FAKE,",
+   "IS IT TRUE?"
+  ],
+  "say": "These sound completely made up. But some of them are real.",
+  "rank": "7/7? NO WAY.",
+  "voice": "bm_george",
+  "bpm": 104,
+  "text": "Seven strange animal claims that sound invented. Some are true.",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "rounds": [
+   {
+    "animal": "camel",
+    "photo": 0,
+    "claim": "Camels can close their nostrils.",
+    "true": true,
+    "why": "It keeps out the desert sand."
+   },
+   {
+    "animal": "elephant",
+    "photo": 0,
+    "claim": "Elephants can hear with their feet.",
+    "true": true,
+    "why": "They feel deep rumbles through the ground."
+   },
+   {
+    "animal": "chicken",
+    "photo": 1,
+    "claim": "A chicken once lived for eighteen months without a head.",
+    "true": true,
+    "why": "His name was Mike. His brain stem was still intact."
+   },
+   {
+    "animal": "lion",
+    "photo": 2,
+    "claim": "Lions sleep only five hours a day.",
+    "true": false,
+    "why": "More like twenty. Being king is tiring."
+   },
+   {
+    "animal": "grizzly",
+    "photo": 0,
+    "claim": "A bear can outrun the fastest human.",
+    "true": true,
+    "why": "Fifty six kilometres per hour. Do not try it."
+   },
+   {
+    "animal": "horse",
+    "photo": 1,
+    "claim": "Horses can breathe through their mouth.",
+    "true": false,
+    "why": "Only through the nose."
+   },
+   {
+    "animal": "snowleopard",
+    "photo": 1,
+    "claim": "Snow leopards use their tail as a blanket.",
+    "true": true,
+    "why": "It is almost as long as their body."
+   }
+  ],
+  "sources": [
+   "Scientific American: Miracle Mike, the chicken who lived for 18 months without his head",
+   "Natural History Museum: how camels survive in deserts",
+   "KQED: how elephants listen with their feet",
+   "PetMD: why horses can't breathe through their mouths",
+   "WWF Canada: spotlight on the snow leopard",
+   "Discover Magazine: animals that sleep the most (male lions)"
+  ]
+ },
+ "versus3": {
+  "mode": "versus",
+  "title": [
+   "TRUST YOUR",
+   "GUT?"
+  ],
+  "say": "Eight fast choices. Go with your first feeling.",
+  "rank": "GUT FEELING: ?/8",
+  "text": "Eight duels on weight, speed and bite. Values with a ~ are estimates.",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 118,
+  "rounds": [
+   {
+    "pair": [
+     "bull",
+     "gorilla"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "hippo",
+     "crocodile"
+    ],
+    "field": "speed_kmh"
+   },
+   {
+    "pair": [
+     "lion",
+     "wolf"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "grizzly",
+     "crocodile"
+    ],
+    "field": "bite_N"
+   },
+   {
+    "pair": [
+     "rhino",
+     "elephant"
+    ],
+    "field": "speed_kmh"
+   },
+   {
+    "pair": [
+     "tiger",
+     "gorilla"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "tiger",
+     "bull"
+    ],
+    "field": "speed_kmh"
+   },
+   {
+    "pair": [
+     "lion",
+     "hippo"
+    ],
+    "field": "bite_N"
+   }
+  ]
+ },
+ "zoom3": {
+  "mode": "zoom",
+  "title": [
+   "FUR, SKIN OR",
+   "FEATHER?"
+  ],
+  "say": "Eight close-ups. No hints. Let's go.",
+  "rank": "8/8 = IMPOSSIBLE",
+  "text": "Eight extreme close-ups. Which animal is hiding in the picture?",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 104,
+  "rounds": [
+   {
+    "animal": "snowleopard",
+    "photo": 0,
+    "zoom": 7
+   },
+   {
+    "animal": "bull",
+    "photo": 0,
+    "zoom": 8
+   },
+   {
+    "animal": "elephant",
+    "photo": 2,
+    "zoom": 8
+   },
+   {
+    "animal": "chicken",
+    "photo": 1,
+    "zoom": 9
+   },
+   {
+    "animal": "wolf",
+    "photo": 1,
+    "zoom": 9
+   },
+   {
+    "animal": "goat",
+    "photo": 1,
+    "zoom": 10
+   },
+   {
+    "animal": "tiger",
+    "photo": 0,
+    "zoom": 10
+   },
+   {
+    "animal": "gorilla",
+    "photo": 2,
+    "zoom": 11
+   }
+  ]
  }
 }

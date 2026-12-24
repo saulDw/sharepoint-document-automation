@@ -132,7 +132,7 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - `python3 youtube_upload.py auth` (code for google.com/device; refresh token saved in
   `~/.config/whowins/`, outside the repo) → `plan --start 2026-12-14T18:00` → `upload --start ...`.
 - Uploads as private + `publishAt` (one per day); state in `out/videos/uploaded.json`.
-  Quota ≈ 6 uploads/day. Unaudited API projects can only make private videos.
+  Quota: at least 25 uploads in one day worked (2026-12-24), it resets at 09:00 Brussels. Unaudited API projects can only make private videos.
 - **Posting rhythm (user, 2026-12-23): one video every 12 hours, all genres mixed**, 2-4 weeks queued, to learn what
   works; then focus on the best formats. `plan|upload --mix --every 12 --start 2026-12-25T06:00` fills the free
   06:00/18:00 slots, alternating formats and keeping World Cup matches in order.
