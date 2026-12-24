@@ -136,6 +136,31 @@ def arrange(names: list[str], slots: list[str], posted: dict[str, str]) -> list[
     return out
 
 
+def promote(stories: list[str], posted: dict[str, str], slots: list[str], gap_h: float = 48) -> list[tuple]:
+    """Give new stories an early slot: [(story, time, displaced video or None, its new time or None)].
+
+    slots: all publish times from the first allowed one on, reaching past the end of the queue.
+    A story takes the first slot that is empty or held by a ranking or a fight, at least gap_h away from
+    other stories; the displaced video moves to the first empty slot after the whole queue.
+    """
+    plan, out = dict(posted), []
+    for s in stories:
+        for t in slots:
+            held = [n for n, u in plan.items() if u == t]
+            if any(fmt_of(n) not in ("pop", "fight") for n in held):
+                continue
+            if any(fmt_of(n) == "story" and abs(_hours(t, u)) < gap_h for n, u in plan.items()):
+                continue
+            old = held[0] if held else None
+            new = next(u for u in slots if u > max(plan.values())) if old else None
+            if old:
+                plan[old] = new
+            plan[s] = t
+            out.append((s, t, old, new))
+            break
+    return out
+
+
 def _hours(a: str, b: str) -> float:
     p = lambda x: dt.datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ")
     return (p(a) - p(b)).total_seconds() / 3600
@@ -223,17 +248,57 @@ def upload_one(token: str, mp4: Path, meta_body: dict) -> str:
     return r2.json()["id"]
 
 
+def reschedule(token: str, video_id: str, publish_at: str):
+    """Move a scheduled (still private) video to another publish time; other status fields are kept."""
+    url, h = "https://www.googleapis.com/youtube/v3/videos", {"Authorization": f"Bearer {token}"}
+    r = requests.get(url, params={"part": "status", "id": video_id}, headers=h, timeout=30)
+    r.raise_for_status()
+    st = r.json()["items"][0]["status"]
+    if st["privacyStatus"] != "private" or "publishAt" not in st:
+        raise RuntimeError(f"{video_id} is not a scheduled video any more")
+    keep = {k: st[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids") if k in st}
+    r = requests.put(url, params={"part": "status"}, headers=h, timeout=30, json={
+        "id": video_id, "status": {**keep, "privacyStatus": "private", "publishAt": publish_at}})
+    if r.status_code != 200:
+        raise RuntimeError(f"reschedule {video_id}: {r.status_code} {r.text[:300]}")
+
+
+def promote_stories(args):
+    state = load_state()
+    todo = {v.name: v for v in queue() if fmt_of(v.name) == "story"}
+    if not todo:
+        return print("no new stories")
+    posted = {k: x["publishAt"] for k, x in state.items() if x.get("publishAt")}
+    soon = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    slots = [t for t in schedule(400, args.start, args.tz, args.every) if t > soon]
+    moves = promote(list(todo), posted, slots)[: args.limit]
+    token = None if args.dry_run else access_token()
+    for story, t, old, new in moves:
+        if token and old:                        # first free the slot, then fill it; a gap is refilled by a rerun
+            reschedule(token, state[old]["id"], new)
+            state[old]["publishAt"] = new
+            save_state(state)
+        if token:
+            vid = upload_one(token, todo[story], body(video_meta(todo[story]), t))
+            state[story] = {"id": vid, "publishAt": t}
+            save_state(state)
+        print(f"{story} -> {t}" + (f"  ({old} moves to {new})" if old else ""))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["auth", "plan", "upload"])
+    ap.add_argument("cmd", choices=["auth", "plan", "upload", "promote"])
     ap.add_argument("--start", help="first publish time, local, e.g. 2026-12-14T18:00")
     ap.add_argument("--tz", default="Europe/Brussels")
     ap.add_argument("--every", type=float, default=24, help="hours between posts")
     ap.add_argument("--limit", type=int, default=6, help="max videos this run (API quota: ~6 uploads/day)")
     ap.add_argument("--mix", action="store_true", help="fill the free slots from --start on, alternating formats")
+    ap.add_argument("--dry-run", action="store_true", help="promote: only show the moves")
     args = ap.parse_args(argv)
     if args.cmd == "auth":
         return auth()
+    if args.cmd == "promote":
+        return promote_stories(args)
     if args.mix:
         state, todo = load_state(), {str(v.relative_to(VIDEOS)): v for v in queue()}
         posted = {k: x["publishAt"] for k, x in state.items() if x.get("publishAt")}

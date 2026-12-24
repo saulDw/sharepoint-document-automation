@@ -136,6 +136,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - **Posting rhythm (user, 2026-12-23): one video every 12 hours, all genres mixed**, 2-4 weeks queued, to learn what
   works; then focus on the best formats. `plan|upload --mix --every 12 --start 2026-12-25T06:00` fills the free
   06:00/18:00 slots, alternating formats and keeping World Cup matches in order.
+- New stories go first (user left it to us, 2026-12-24): `promote --every 12 --start 2026-12-25T06:00 [--dry-run]` gives
+  each new story an early slot (>= 48 h between stories) and moves that ranking or fight to the end of the queue.
 
 ## Notes
 - Voice: Kokoro TTS (`voice.py`, Apache 2.0, model files from the kokoro-onnx GitHub release).

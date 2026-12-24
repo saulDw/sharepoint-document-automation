@@ -43,3 +43,12 @@ def test_format_names():
     import youtube_upload as y
     assert [y.fmt_of(n) for n in ("quiz_zoom1.mp4", "quiz_truth2.mp4", "lion_tiger_photo.mp4", "pop_goat.mp4")] == [
         "quiz_zoom", "quiz_truth", "fight", "pop"]
+
+
+def test_promote_story_takes_early_slot_and_moves_the_old_video_to_the_end():
+    slots = Y.schedule(12, "2026-12-25T06:00", "Europe/Brussels", 12)
+    names = ["story_a.mp4", "awc_02_x_y.mp4", "pop_a.mp4", "awc_03_x_y.mp4", "pop_b.mp4", "quiz_zoom1.mp4", "a_b_photo.mp4"]
+    posted = dict(zip(names, slots))
+    moves = Y.promote(["story_b.mp4", "story_c.mp4"], posted, slots)
+    assert moves[0] == ("story_b.mp4", slots[4], "pop_b.mp4", slots[7])     # 48 h after story_a, never a cup match
+    assert moves[1] == ("story_c.mp4", slots[8], None, None)                # an empty slot moves nobody
