@@ -14,7 +14,8 @@ def test_story_is_complete(key):
     names = [s["image"] for s in d["scenes"]]
     assert len(names) == len(set(names))
     for s in d["scenes"]:
-        assert s["say"] and (s.get("prompt") or s["src"] in names)
+        retouched = s.get("layer") == "flat" and "src" in s      # hand-made picture without the animal
+        assert s["say"] and (s.get("prompt") or retouched or s["src"] in names)
         x0, y0, x1, y1 = s.get("crop", [0, 0, 1, 1])
         assert abs((x1 - x0) - (y1 - y0)) < 1e-6      # keeps the 9:16 shape
 

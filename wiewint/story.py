@@ -81,6 +81,11 @@ def cut(key: str):
         x0, y0, x1, y1 = s.get("crop", [0, 0, 1, 1])
         im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
         im = im.resize((W, H), Image.LANCZOS)
+        if s.get("layer") == "flat":                  # one camera move over the whole picture, no cut-out
+            im.save(bg)
+            Image.new("RGBA", (W, H)).save(fg)
+            print("flat", s["image"], flush=True)
+            continue
         a = remove(im, session=ses)
         a.save(fg)
         mask = (np.array(a)[..., 3] > 20).astype(np.uint8) * 255
@@ -88,6 +93,8 @@ def cut(key: str):
         m = cv2.dilate(cv2.resize(mask, (W // 4, H // 4)), np.ones((9, 9), np.uint8))
         fill = cv2.resize(cv2.inpaint(small, m, 5, cv2.INPAINT_TELEA), (W, H), interpolation=cv2.INTER_CUBIC)
         soft = cv2.GaussianBlur(cv2.dilate(mask, np.ones((25, 25), np.uint8)), (0, 0), 6)[..., None] / 255.0
+        if s.get("layer") == "empty":                 # the animal has left the picture
+            Image.new("RGBA", (W, H)).save(fg)
         Image.fromarray((np.array(im) * (1 - soft) + fill * soft).astype(np.uint8)).save(bg)
         print("cut", s["image"], flush=True)
 

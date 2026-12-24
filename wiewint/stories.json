@@ -176,16 +176,11 @@
   "scenes": [
    {
     "image": "01_eye",
-    "src": "02_tank",
-    "crop": [
-     0.2,
-     0.25,
-     0.8,
-     0.85
-    ],
+    "src": "01_empty",
     "say": "The morning staff find the tank. Empty. The prisoner is gone.",
     "tag": "NEW ZEALAND, 2016",
-    "push": 1
+    "push": 1,
+    "layer": "flat"
    },
    {
     "image": "02_tank",
@@ -205,8 +200,14 @@
     "image": "04_climb",
     "say": "One arm finds the gap. Then another. An octopus can squeeze through almost any hole its beak can fit through.",
     "tag": "THE BREAKOUT",
-    "move": "creep",
-    "prompt": "Inky, a chubby orange-brown octopus with big clever mischievous eyes and long curling arms with pale suckers, squeezing out of a narrow gap under the metal lid of a glass aquarium tank at night, arms gripping the rim, water dripping down the glass, dramatic spotlight, tension."
+    "prompt": "Inky, a chubby orange-brown octopus with big clever mischievous eyes and long curling arms with pale suckers, squeezing out of a narrow gap under the metal lid of a glass aquarium tank at night, arms gripping the rim, water dripping down the glass, dramatic spotlight, tension.",
+    "layer": "flat",
+    "crop": [
+     0.15,
+     0.07,
+     1.0,
+     0.92
+    ]
    },
    {
     "image": "05_floor",
@@ -236,15 +237,10 @@
    },
    {
     "image": "08_track",
-    "src": "05_floor",
-    "crop": [
-     0.0,
-     0.3,
-     0.7,
-     1.0
-    ],
+    "src": "08_trail",
     "say": "In the morning, all that is left is a wet trail across the floor. It ends at the drain.",
-    "push": -1
+    "push": -1,
+    "layer": "flat"
    },
    {
     "image": "09_sea",
@@ -268,7 +264,7 @@
   "title": "The lions that stopped a railway",
   "structure": "night-by-night thriller told by the hunted, ends in a museum",
   "summary": "In 1898 two lions brought the building of a railway bridge in Kenya to a halt for months. Inspired by a true story: atmosphere and details of the telling are dramatized.",
-  "style": "Storybook 3D animated film still, dark suspense thriller lighting, vertical composition, no blood, no text, no letters.",
+  "style": "Storybook 3D animated film still, clean family friendly suspense lighting, vertical composition.",
   "voice": "bm_george",
   "speed": 0.95,
   "chords": "mystery",
@@ -303,13 +299,13 @@
     "fx": [
      "motes"
     ],
-    "prompt": "An unfinished 1890s iron railway bridge on stone pillars over a wide brown river in the Kenyan savanna at sunset, small white tents on the river bank, no people, long shadows, ominous."
+    "prompt": "An unfinished 1890s iron railway bridge on stone pillars over a wide calm river in the Kenyan savanna at golden sunset, clean new metal, small white tents on the river bank, long shadows, wide empty landscape."
    },
    {
     "image": "03_camp",
     "say": "Two lions. Both males. Neither had a mane. And they hunted together, in silence, at night.",
     "move": "creep",
-    "prompt": "a huge maneless male lion with scarred tawny fur and pale glowing eyes, prowling low through tall dry grass at night toward the camera, white canvas tents with faint lantern light far behind, moonlight, suspense."
+    "prompt": "Two huge big cats, each with a short smooth coat, a bare neck and round ears, looking like a very large muscular lioness, clean fur, pale glowing eyes, prowling side by side low through tall dry grass at night toward the camera, white canvas tents with faint lantern light far behind, moonlight, suspense."
    },
    {
     "image": "04_thorns",
@@ -318,7 +314,7 @@
     "fx": [
      "stars"
     ],
-    "prompt": "A ring of thorny branches as a fence around white canvas tents at night on the savanna, a big campfire burning, huge shadow of a lion cast on the side of a tent, no people, suspense."
+    "prompt": "White canvas tents at night on the savanna behind a high hedge of dry brown acacia branches, a big campfire burning, the dark soft-edged shadow of a prowling lioness falls across the side of the largest tent, starry sky, empty camp, suspense."
    },
    {
     "image": "05_close",
@@ -372,7 +368,7 @@
     "image": "09_museum",
     "say": "Scientists think they killed around thirty five people. And you can still look them in the eye. They are in a museum in Chicago.",
     "tag": "CHICAGO, TODAY",
-    "prompt": "Two maneless male lions standing side by side as a museum exhibit on a sandy display with dry grass inside a large dark natural history museum hall, warm spotlights, visitors' empty hall, mysterious."
+    "prompt": "Two huge big cats, each with a short smooth coat, a bare neck and round ears, looking like very large lionesses, standing side by side as a museum exhibit on a sandy display with dry grass, inside a large dark empty natural history museum hall, warm spotlights, mysterious."
    }
   ],
   "sources": [
@@ -380,6 +376,138 @@
    "National Geographic 2009 / UC Santa Cruz 2009: about 35 people, not 135 (isotope study)",
    "Field Museum, Chicago: the Tsavo lions",
    "J. H. Patterson, The Man-eaters of Tsavo (1907)"
+  ]
+ },
+ "togo": {
+  "title": "The hero nobody thanked",
+  "structure": "stolen glory: opens at the wrong hero's statue, replays the race against time, sets the record straight",
+  "summary": "In 1925 sled dogs raced a medicine across Alaska to save the town of Nome. Balto got the statue. Togo ran the longest and most dangerous leg. Inspired by a true story: atmosphere and thoughts are dramatized.",
+  "style": "Storybook 3D animated film still, epic winter adventure lighting, vertical composition.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "chords": "mystery",
+  "hashtags": [
+   "togo",
+   "balto",
+   "dogs",
+   "husky",
+   "truestory",
+   "alaska",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_statue",
+    "say": "New York. A statue of a hero dog named Balto. But the longest, deadliest part of his story was run by somebody else.",
+    "tag": "CENTRAL PARK",
+    "push": 1,
+    "prompt": "A bronze statue of a husky sled dog standing on a large natural rock in a snowy city park at dusk, bare trees, warm street lamps, soft falling snow, quiet."
+   },
+   {
+    "image": "02_town",
+    "say": "Alaska. January, 1925. A deadly disease is spreading among the children of Nome. The nearest rail station is almost seven hundred miles away.",
+    "tag": "NOME, 1925",
+    "push": -1,
+    "fx": [
+     "snow"
+    ],
+    "prompt": "A tiny remote 1920s wooden town on a frozen arctic coast at night in a snowstorm, a few warm lit windows, deep snow, wide lonely landscape, dramatic."
+   },
+   {
+    "image": "03_team",
+    "say": "No plane can fly. No ship can pass the ice. There is only one way. Dogs. Twenty teams, passing the medicine on like a relay.",
+    "tag": "THE RELAY",
+    "move": "stand",
+    "fx": [
+     "snow"
+    ],
+    "prompt": "A team of husky sled dogs in harness pulling a wooden sled through deep snow straight toward the camera, a fur-clad musher standing on the back of the sled, snowy mountains, low sun."
+   },
+   {
+    "image": "04_togo",
+    "say": "And leading one of those teams is Togo. Twelve years old. Small. Once called too weak to be a sled dog.",
+    "tag": "TOGO",
+    "move": "stand",
+    "fx": [
+     "snow"
+    ],
+    "prompt": "Togo, a small grey, brown and white Siberian husky with pale blue eyes and a wise greying muzzle, wearing a leather sled harness, standing proudly in the snow, looking determined, close portrait, arctic mountains behind, wind in the fur."
+   },
+   {
+    "image": "05_ice",
+    "say": "To save a day, his driver takes a terrible gamble. Straight across the frozen sea. In the dark. In a storm. On ice that could break at any moment.",
+    "tag": "NORTON SOUND",
+    "move": "creep",
+    "fx": [
+     "snow"
+    ],
+    "prompt": "Togo, a small grey, brown and white Siberian husky with pale blue eyes and a wise greying muzzle, wearing a leather sled harness, running at the front across cracked blue sea ice at night in a blizzard, dark water visible in the cracks, moonlight, danger, dynamic low angle."
+   },
+   {
+    "image": "06_blind",
+    "src": "05_ice",
+    "crop": [
+     0.15,
+     0.15,
+     0.8,
+     0.8
+    ],
+    "say": "The driver sees nothing. Not even his own dogs. So he does the only thing left. He trusts Togo's nose.",
+    "move": "creep",
+    "fx": [
+     "snow"
+    ]
+   },
+   {
+    "image": "07_shore",
+    "src": "04_togo",
+    "crop": [
+     0.1,
+     0.05,
+     0.75,
+     0.7
+    ],
+    "say": "Togo finds the shore. Only hours later, the ice behind them breaks apart.",
+    "tag": "HOURS LATER",
+    "move": "stand",
+    "fx": [
+     "snow"
+    ]
+   },
+   {
+    "image": "08_handover",
+    "src": "03_team",
+    "crop": [
+     0.1,
+     0.1,
+     0.9,
+     0.9
+    ],
+    "say": "Exhausted, they pass the medicine on. Another team, led by Balto, runs the last stretch into Nome. The cameras are waiting. For Balto.",
+    "tag": "THE LAST STRETCH",
+    "move": "stand",
+    "fx": [
+     "snow"
+    ]
+   },
+   {
+    "image": "09_record",
+    "src": "04_togo",
+    "say": "Balto's team ran about fifty five miles. Togo's team ran two hundred and sixty. Now you know who to thank.",
+    "tag": "55 VS 260 MILES",
+    "move": "stand",
+    "fx": [
+     "motes"
+    ]
+   }
+  ],
+  "sources": [
+   "Smithsonian Magazine: this heroic dog raced across the frozen Alaskan wilderness (Togo)",
+   "National Park Service: Togo",
+   "American Kennel Club: Togo, sled dog hero of 1925; Balto",
+   "PBS Nature: Sled Dogs, an Alaskan Epic",
+   "NEH Humanities 2013: Dog vs. Airplane",
+   "Distances (about 674 miles in total, 261 and 55 miles per team) as given in published accounts; they differ slightly per source"
   ]
  }
 }

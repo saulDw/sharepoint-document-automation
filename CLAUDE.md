@@ -118,6 +118,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - The user's brief for new stories: **exciting and engaging first**, based on true events. Telling may be dramatized
   (tension, thoughts, atmosphere), but never invent the key facts, and say "inspired by a true story" in the
   description when something is dramatized. No closing question or "which animal next?" text: we pick the stories.
+- Never write "no blood"/"no mane" in a picture prompt: the model draws it. Describe what should be there. `layer: "flat"` = whole
+  picture without cut-out, `layer: "empty"` = animal painted away.
 - Mix formats: stories, "Who wins?"/FFA, towers, quizzes; never the same format two days in a row.
 
 ## Quizzes (format 5)
