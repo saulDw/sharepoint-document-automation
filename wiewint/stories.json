@@ -283,9 +283,9 @@
     "src": "03_camp",
     "crop": [
      0.0,
-     0.35,
-     0.65,
-     1.0
+     0.3,
+     0.55,
+     0.85
     ],
     "say": "Do not leave your tent tonight. They are back.",
     "tag": "KENYA, 1898",
@@ -299,7 +299,8 @@
     "fx": [
      "motes"
     ],
-    "prompt": "An unfinished 1890s iron railway bridge on stone pillars over a wide calm river in the Kenyan savanna at golden sunset, clean new metal, small white tents on the river bank, long shadows, wide empty landscape."
+    "prompt": "An unfinished 1890s iron railway bridge on stone pillars over a wide calm river in the Kenyan savanna at golden sunset, clean new metal, small white tents on the river bank, long shadows, wide empty landscape.",
+    "layer": "flat"
    },
    {
     "image": "03_camp",
@@ -314,16 +315,17 @@
     "fx": [
      "stars"
     ],
-    "prompt": "White canvas tents at night on the savanna behind a high hedge of dry brown acacia branches, a big campfire burning, the dark soft-edged shadow of a prowling lioness falls across the side of the largest tent, starry sky, empty camp, suspense."
+    "prompt": "A quiet empty camp at night on the savanna: large white canvas tents, a big campfire burning, a high dense hedge of dry thorny acacia branches all around the camp, long flickering shadows on the tent canvas, deep darkness beyond the hedge, starry sky, suspense.",
+    "layer": "flat"
    },
    {
     "image": "05_close",
     "src": "03_camp",
     "crop": [
-     0.2,
-     0.15,
-     0.8,
-     0.75
+     0.4,
+     0.35,
+     1.0,
+     0.95
     ],
     "say": "Traps failed. Bullets missed. The workers began to whisper. These are not lions. These are demons.",
     "move": "creep"
@@ -333,21 +335,24 @@
     "say": "Hundreds of men fled. And the greatest railway project in East Africa simply stopped.",
     "tag": "WORK STOPS",
     "push": -1,
-    "prompt": "An old 1890s steam train leaving into the distance through the Kenyan savanna at dusk under heavy dark clouds, smoke trail, abandoned tools and railway sleepers in the foreground, no people, dramatic."
+    "prompt": "An old 1890s steam train leaving into the distance through the Kenyan savanna at dusk under heavy dark clouds, smoke trail, abandoned tools and railway sleepers in the foreground, no people, dramatic.",
+    "layer": "flat"
    },
    {
     "image": "07_shadow",
-    "src": "04_thorns",
+    "src": "07_eyes",
     "crop": [
-     0.15,
-     0.1,
-     0.75,
-     0.7
+     0.36,
+     0.36,
+     0.94,
+     0.94
     ],
     "say": "One man stayed. The engineer, John Patterson. Night after night he waited in the dark, on a shaky wooden platform. Until he realised. The lion was now hunting him.",
     "fx": [
-     "stars"
-    ]
+     "motes"
+    ],
+    "layer": "flat",
+    "push": 1
    },
    {
     "image": "08_dawn",
@@ -362,7 +367,8 @@
     "tag": "DECEMBER 1898",
     "fx": [
      "motes"
-    ]
+    ],
+    "layer": "flat"
    },
    {
     "image": "09_museum",
@@ -508,6 +514,121 @@
    "PBS Nature: Sled Dogs, an Alaskan Epic",
    "NEH Humanities 2013: Dog vs. Airplane",
    "Distances (about 674 miles in total, 261 and 55 miles per team) as given in published accounts; they differ slightly per source"
+  ]
+ },
+ "wojtek": {
+  "title": "The bear who became a soldier",
+  "structure": "military file: a strange soldier's record is opened page by page, the reveal comes after the first page",
+  "summary": "Wojtek, an orphaned bear, was adopted by Polish soldiers in 1942 and officially enlisted so he could sail with them to Italy. Inspired by a true story: that he carried ammunition boxes at Monte Cassino rests on soldiers' accounts; atmosphere and details are dramatized.",
+  "style": "Storybook 3D animated film still, warm 1940s adventure film lighting, vertical composition.",
+  "voice": "bm_george",
+  "speed": 1.0,
+  "chords": "mystery",
+  "hashtags": [
+   "wojtek",
+   "bear",
+   "history",
+   "truestory",
+   "animals",
+   "ww2",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_file",
+    "say": "Private Wojtek. Polish Army. He has a rank, a pay book and a serial number. There is just one thing the file does not mention.",
+    "tag": "THE FILE",
+    "layer": "flat",
+    "push": 1,
+    "prompt": "An old brown leather military folder with a paper clip and a small brass compass lying on a wooden desk in a 1940s army tent, a warm oil lamp, one large muddy bear paw print on the closed cover, close view from above."
+   },
+   {
+    "image": "02_bear",
+    "say": "Private Wojtek is a bear.",
+    "tag": "THE SOLDIER",
+    "move": "stand",
+    "prompt": "Wojtek, a big friendly brown bear with a round face, small round ears, thick chocolate fur and a pale muzzle, sitting upright like a person in front of a khaki army tent, looking straight into the camera, proud and funny, desert camp, golden light."
+   },
+   {
+    "image": "03_cub",
+    "say": "Page one. Nineteen forty two, the mountains of Iran. Polish soldiers, far from home, meet a boy with a hungry orphan cub. They trade some food. And the cub is theirs.",
+    "tag": "PAGE 1: IRAN, 1942",
+    "move": "stand",
+    "prompt": "A tiny fluffy brown bear cub with big curious eyes peeking out of an open canvas army backpack on a dusty mountain road in Iran, warm sunset, old army truck far behind."
+   },
+   {
+    "image": "04_family",
+    "src": "02_bear",
+    "crop": [
+     0.15,
+     0.1,
+     0.85,
+     0.8
+    ],
+    "say": "Page two. He sleeps in their tents. He wrestles with the men. He grows, and grows, until he weighs more than two of them together.",
+    "tag": "PAGE 2: THE CAMP",
+    "move": "stand"
+   },
+   {
+    "image": "05_ship",
+    "say": "Page three. Egypt. The army is shipping out to the war in Italy. And the rule at the harbour is strict. No animals on board.",
+    "tag": "PAGE 3: NO ANIMALS",
+    "layer": "flat",
+    "push": -1,
+    "prompt": "A huge grey 1940s troop ship at a harbour quay in Egypt at dawn, a long gangway, wooden crates stacked on the quay, fog, seen from a low angle, tension."
+   },
+   {
+    "image": "06_stamp",
+    "src": "01_file",
+    "crop": [
+     0.1,
+     0.1,
+     0.85,
+     0.85
+    ],
+    "say": "So the soldiers find a solution. They sign him up. Name, rank, number. The bear is now officially a soldier. And soldiers may board.",
+    "tag": "ENLISTED",
+    "layer": "flat",
+    "push": -1
+   },
+   {
+    "image": "07_crate",
+    "say": "Page four. The battle of Monte Cassino. Shells must go up to the guns, box after heavy box. And soldiers there tell the same story. The bear stood up, held out his arms, and carried.",
+    "tag": "PAGE 4: ITALY, 1944",
+    "move": "creep",
+    "prompt": "Wojtek, a big friendly brown bear with a round face, small round ears, thick chocolate fur and a pale muzzle, walking upright on his hind legs up a rocky mountain path at dusk, carrying a big heavy wooden crate in his front paws, determined face, smoke and glowing sky far behind the hills, heroic."
+   },
+   {
+    "image": "08_badge",
+    "src": "07_crate",
+    "crop": [
+     0.1,
+     0.05,
+     0.85,
+     0.8
+    ],
+    "say": "His company put him on their badge. A bear, carrying a shell. And Private Wojtek was promoted. To corporal.",
+    "tag": "PROMOTED",
+    "move": "stand"
+   },
+   {
+    "image": "09_last",
+    "src": "02_bear",
+    "say": "Last page. Edinburgh, Scotland. He lived out his years in the zoo, a war hero with fur. File closed.",
+    "tag": "LAST PAGE: 1963",
+    "move": "stand",
+    "fx": [
+     "motes"
+    ]
+   }
+  ],
+  "sources": [
+   "TIME: Wojtek the bear, a history",
+   "Snopes: Wojtek the bear, WWII Polish soldier (what is and is not documented)",
+   "Forces News: Wojtek, the ammunition-carrying bear (witness statements)",
+   "Stars and Stripes Europe: Wojtek, the Polish soldier bear",
+   "BBC Wildlife / Discover Wildlife: Wojtek the bear",
+   "PolishHistory.pl: Wojtek, a bear who became a soldier"
   ]
  }
 }
