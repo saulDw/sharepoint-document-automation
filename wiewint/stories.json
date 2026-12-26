@@ -407,7 +407,8 @@
     "say": "New York. A statue of a hero dog named Balto. But the longest, deadliest part of his story was run by somebody else.",
     "tag": "CENTRAL PARK",
     "push": 1,
-    "prompt": "A bronze statue of a husky sled dog standing on a large natural rock in a snowy city park at dusk, bare trees, warm street lamps, soft falling snow, quiet."
+    "prompt": "A bronze statue of a husky sled dog standing on a large natural rock in a snowy city park at dusk, bare trees, warm street lamps, soft falling snow, quiet.",
+    "layer": "flat"
    },
    {
     "image": "02_town",
@@ -417,17 +418,18 @@
     "fx": [
      "snow"
     ],
-    "prompt": "A tiny remote 1920s wooden town on a frozen arctic coast at night in a snowstorm, a few warm lit windows, deep snow, wide lonely landscape, dramatic."
+    "prompt": "A tiny remote 1920s wooden town on a frozen arctic coast at night in a snowstorm, a few warm lit windows, deep snow, wide lonely landscape, dramatic.",
+    "layer": "flat"
    },
    {
     "image": "03_team",
     "say": "No plane can fly. No ship can pass the ice. There is only one way. Dogs. Twenty teams, passing the medicine on like a relay.",
     "tag": "THE RELAY",
-    "move": "stand",
     "fx": [
      "snow"
     ],
-    "prompt": "A team of husky sled dogs in harness pulling a wooden sled through deep snow straight toward the camera, a fur-clad musher standing on the back of the sled, snowy mountains, low sun."
+    "prompt": "A team of husky sled dogs in harness pulling a wooden sled through deep snow straight toward the camera, a fur-clad musher standing on the back of the sled, snowy mountains, low sun.",
+    "layer": "flat"
    },
    {
     "image": "04_togo",
@@ -491,10 +493,10 @@
     ],
     "say": "Exhausted, they pass the medicine on. Another team, led by Balto, runs the last stretch into Nome. The cameras are waiting. For Balto.",
     "tag": "THE LAST STRETCH",
-    "move": "stand",
     "fx": [
      "snow"
-    ]
+    ],
+    "layer": "flat"
    },
    {
     "image": "09_record",

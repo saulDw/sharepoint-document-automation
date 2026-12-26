@@ -112,7 +112,7 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - `wiewint/story.py` + `wiewint/stories.json`: narrated true stories (evolution, migration, behaviour...).
   **Every story needs its own `structure`** (survival story, first person, countdown, heist, detective...): never
   reuse an earlier one. A recurring style or character is fine. Facts only with `sources`; estimates say so.
-- Pictures: Qwen-Image on a free Hugging Face Space, ~5 a day (`--pictures`, rerun next day for the rest; prompts
+- Pictures: Qwen-Image on a free Hugging Face Space, ~8 a day, back 24 h after the last use (`--pictures`, rerun next day for the rest; prompts
   in `stories.json`). Animation is local: cut-out + filled background, wing beat (`wing`), rain/snow/stars, glow.
 - `python3 story.py godwit --pictures | --storyboard | --preview 12`, then without flags → `story_<key>.mp4`.
 - The user's brief for new stories: **exciting and engaging first**, based on true events. Telling may be dramatized
