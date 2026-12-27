@@ -146,11 +146,12 @@ def promote(stories: list[str], posted: dict[str, str], slots: list[str], gap_h:
     """
     plan, out = dict(posted), []
     for s in stories:
+        gap = max(gap_h, 120) if fmt_of(s) == "diff" else gap_h      # only a few of these: spread them out
         for t in slots:
             held = [n for n, u in plan.items() if u == t]
             if any(fmt_of(n) not in ("pop", "fight") for n in held):
                 continue
-            if any(abs(_hours(t, u)) < (gap_h if fmt_of(n) == fmt_of(s) else 24 if family(n) == family(s) else 0)
+            if any(abs(_hours(t, u)) < (gap if fmt_of(n) == fmt_of(s) else 24 if family(n) == family(s) else 0)
                    for n, u in plan.items()):
                 continue
             old = held[0] if held else None
