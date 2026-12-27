@@ -66,6 +66,7 @@ def queue() -> list[Path]:
     """Videos to post, in order: the World Cup first (match order), then stories, population rankings, then the rest."""
     done = set(load_state())
     vids = (sorted(VIDEOS.glob("awc_*.mp4")) + sorted(VIDEOS.glob("story_*.mp4")) + sorted(VIDEOS.glob("pop_*.mp4"))
+            + sorted(VIDEOS.glob("diff_*.mp4"))
             + sorted(VIDEOS.glob("quiz_*.mp4")) + sorted(VIDEOS.glob("*_photo.mp4"))
             + sorted((VIDEOS / "batch1").glob("*.mp4")))
     return [v for v in vids if v.with_suffix(".txt").exists() and str(v.relative_to(VIDEOS)) not in done]
@@ -79,11 +80,11 @@ def schedule(n: int, start: str, tz: str, every_h: float = 24) -> list[str]:
 
 
 def fmt_of(name: str) -> str:
-    """Format of a video file: awc, story, pop, quiz_<game>, fight."""
+    """Format of a video file: awc, story, pop, diff, quiz_<game>, fight."""
     if name.startswith("quiz_"):
         return "quiz_" + name.removeprefix("quiz_").removesuffix(".mp4").rstrip("0123456789")
     head = name.split("_")[0]
-    return head if head in ("awc", "story", "pop") else "fight"
+    return head if head in ("awc", "story", "pop", "diff") else "fight"
 
 
 def family(name: str) -> str:

@@ -14,6 +14,10 @@ def test_story_is_complete(key):
     names = [s["image"] for s in d["scenes"]]
     assert len(names) == len(set(names))
     for s in d["scenes"]:
+        if "duo" in s:                                # two real photos, one above the other
+            assert s["say"] and len(s["duo"]) == 2
+            assert all(p["photo"] in d["photos"] and p["label"] and len(p["cam"]) == 2 for p in s["duo"])
+            continue
         if "photo" in s:                              # real photo with a camera path
             assert s["say"] and s["photo"] in d["photos"] and len(s["cam"]) == 2
             assert all(0 <= v <= 1 for box in s["cam"] for v in box)

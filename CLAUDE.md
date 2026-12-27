@@ -126,6 +126,12 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   camera moves between two [centre x, centre y, height] boxes) and has a question as title. Compare its views with the AI-picture stories.
 - Mix formats: stories, "Who wins?"/FFA, towers, quizzes; never the same format two days in a row.
 
+## Difference videos (format 6)
+- "Jaguar or leopard: can you tell the difference?" (user, 2026-12-27, after a WildFacts short with 500k views). An entry in
+  `stories.json` with `"format": "diff"`; `duo` scenes show two real photos with a label (and a value), captions in between.
+  `python3 story.py jaguar_leopard` → `out/videos/diff_jaguar_leopard.mp4`. The user also likes "Why X are more dangerous than Y"
+  with moving footage: only with freely licensed clips (Commons has few; Pexels gives no new API keys now; Pixabay needs a free key).
+
 ## Quizzes (format 5)
 - `wiewint/quiz.py` + `wiewint/quizzes.json`: three games: `zoom` (guess the animal from a close-up), `versus`
   (heavier/faster/harder bite, numbers from `animals.json`), `truefalse` (spoken claims, with `sources`). > 60 s.

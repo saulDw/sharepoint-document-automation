@@ -875,5 +875,354 @@
    "Capturing the Killer Croc (documentary, 2004)",
    "Wikipedia: Gustave (crocodile), incl. Travel Africa Magazine 2019 (reported killed, unverified)"
   ]
+ },
+ "jaguar_leopard": {
+  "format": "diff",
+  "title": "Jaguar or leopard: can you tell the difference?",
+  "structure": "side-by-side comparison: test yourself, learn the trick, then the powers of each, back to the test",
+  "summary": "They look almost the same, but there is one easy trick to tell a jaguar from a leopard.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "jaguar",
+   "leopard",
+   "bigcats",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "photos": {
+   "jwalk": "File:015 Jaguar walking in Encontro das Águas State Park Photo by Giles Laurent.jpg",
+   "jriver": "File:131 Jaguar crossing the river in Encontro das Águas State Park Photo by Giles Laurent.jpg",
+   "jswim": "File:188 Jaguar swimming in Encontro das Águas State Park Photo by Giles Laurent.jpg",
+   "jhead": "File:Jaguar head shot-edit2.jpg",
+   "jside": "File:Jaguar portrait, Tiergarten Schönbrunn.jpg",
+   "jlie": "File:Jaguar (Panthera onca palustris) male Three Brothers River 4.jpg",
+   "jdark": "File:Onça do Pantanal.jpg",
+   "ltail": "File:African Leopard (Panthera pardus ssp. pardus) 01.jpg",
+   "ltree": "File:Leopard (Panthera pardus) (52731299932).jpg",
+   "lsit": "File:Leopard (Panthera pardus) female in a tree (16457443325).jpg",
+   "lhead": "File:Leopard Sunrise (27799453).jpeg"
+  },
+  "scenes": [
+   {
+    "image": "01_test",
+    "duo": [
+     {
+      "photo": "jhead",
+      "cam": [
+       [
+        0.35,
+        0.38,
+        0.85
+       ],
+       [
+        0.33,
+        0.4,
+        0.7
+       ]
+      ],
+      "label": "A ?"
+     },
+     {
+      "photo": "lhead",
+      "cam": [
+       [
+        0.32,
+        0.42,
+        0.9
+       ],
+       [
+        0.35,
+        0.42,
+        0.75
+       ]
+      ],
+      "label": "B ?"
+     }
+    ],
+    "say": "One of these is a jaguar. The other one is a leopard. Can you tell which is which?"
+   },
+   {
+    "image": "02_reveal",
+    "duo": [
+     {
+      "photo": "jhead",
+      "cam": [
+       [
+        0.33,
+        0.4,
+        0.7
+       ],
+       [
+        0.4,
+        0.45,
+        1
+       ]
+      ],
+      "label": "JAGUAR"
+     },
+     {
+      "photo": "lhead",
+      "cam": [
+       [
+        0.35,
+        0.42,
+        0.75
+       ],
+       [
+        0.35,
+        0.5,
+        1
+       ]
+      ],
+      "label": "LEOPARD"
+     }
+    ],
+    "say": "Jaguar on top. Leopard below. And there is one easy trick to tell them apart."
+   },
+   {
+    "image": "03_spots",
+    "duo": [
+     {
+      "photo": "jwalk",
+      "cam": [
+       [
+        0.5,
+        0.42,
+        0.6
+       ],
+       [
+        0.62,
+        0.4,
+        0.34
+       ]
+      ],
+      "label": "JAGUAR",
+      "value": "DOTS INSIDE"
+     },
+     {
+      "photo": "ltree",
+      "cam": [
+       [
+        0.55,
+        0.4,
+        0.6
+       ],
+       [
+        0.52,
+        0.33,
+        0.34
+       ]
+      ],
+      "label": "LEOPARD",
+      "value": "NO DOTS"
+     }
+    ],
+    "say": "Look at the spots. Both cats have rosettes. But a jaguar usually has small dots inside them. A leopard usually does not."
+   },
+   {
+    "image": "04_home",
+    "duo": [
+     {
+      "photo": "jriver",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.55,
+        0.8
+       ]
+      ],
+      "label": "JAGUAR",
+      "value": "THE AMERICAS"
+     },
+     {
+      "photo": "ltree",
+      "cam": [
+       [
+        0.5,
+        0.42,
+        0.95
+       ],
+       [
+        0.45,
+        0.32,
+        0.8
+       ]
+      ],
+      "label": "LEOPARD",
+      "value": "AFRICA + ASIA"
+     }
+    ],
+    "say": "They never meet in the wild. The jaguar lives in the Americas. The leopard lives in Africa and Asia."
+   },
+   {
+    "image": "05_build",
+    "duo": [
+     {
+      "photo": "jlie",
+      "cam": [
+       [
+        0.4,
+        0.55,
+        1
+       ],
+       [
+        0.36,
+        0.5,
+        0.75
+       ]
+      ],
+      "label": "JAGUAR",
+      "value": "THE TANK"
+     },
+     {
+      "photo": "ltail",
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.4,
+        0.85
+       ]
+      ],
+      "label": "LEOPARD",
+      "value": "THE CLIMBER"
+     }
+    ],
+    "say": "The jaguar is the tank. Stocky, with a big, broad head. The leopard is the climber. Slimmer, with a longer tail for balance."
+   },
+   {
+    "image": "06_bite",
+    "photo": "jside",
+    "cam": [
+     [
+      0.6,
+      0.5,
+      1
+     ],
+     [
+      0.55,
+      0.5,
+      0.88
+     ]
+    ],
+    "say": "Then the bite. For its size, the jaguar bites harder than any other big cat. It can bite right through a skull.",
+    "tag": "JAGUAR"
+   },
+   {
+    "image": "07_tree",
+    "photo": "lsit",
+    "cam": [
+     [
+      0.44,
+      0.5,
+      1
+     ],
+     [
+      0.44,
+      0.42,
+      0.65
+     ]
+    ],
+    "say": "The leopard has another trick. It drags its meal up into a tree, and eats up there in peace.",
+    "tag": "LEOPARD"
+   },
+   {
+    "image": "08_water",
+    "photo": "jswim",
+    "cam": [
+     [
+      0.5,
+      0.55,
+      1
+     ],
+     [
+      0.45,
+      0.55,
+      0.7
+     ]
+    ],
+    "say": "And the jaguar? It goes the other way. Into the water. It even hunts caimans.",
+    "tag": "JAGUAR"
+   },
+   {
+    "image": "09_black",
+    "photo": "jdark",
+    "cam": [
+     [
+      0.5,
+      0.45,
+      1
+     ],
+     [
+      0.5,
+      0.4,
+      0.6
+     ]
+    ],
+    "grade": "night",
+    "say": "What about the black panther? That is not a third animal. It is just a very dark leopard, or a very dark jaguar.",
+    "tag": "BLACK PANTHER?"
+   },
+   {
+    "image": "10_again",
+    "duo": [
+     {
+      "photo": "jhead",
+      "cam": [
+       [
+        0.4,
+        0.45,
+        1
+       ],
+       [
+        0.35,
+        0.38,
+        0.85
+       ]
+      ],
+      "label": "JAGUAR",
+      "value": "DOTS"
+     },
+     {
+      "photo": "lhead",
+      "cam": [
+       [
+        0.35,
+        0.5,
+        1
+       ],
+       [
+        0.32,
+        0.42,
+        0.9
+       ]
+      ],
+      "label": "LEOPARD",
+      "value": "NO DOTS"
+     }
+    ],
+    "say": "So. Dots inside? Jaguar. No dots? Leopard. Now test your friends."
+   }
+  ],
+  "sources": [
+   "National Geographic: What's the difference between jaguars and leopards?",
+   "Live Science: What's the difference between a leopard and a jaguar?",
+   "Mental Floss: What's the difference between a jaguar and a leopard?",
+   "BBC Discover Wildlife: Which big cat has the strongest bite? (Hartstone-Rose et al.; relative to body size)",
+   "Natural Habitat Adventures: Jaguars, leopards and black panthers"
+  ]
  }
 }

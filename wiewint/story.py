@@ -46,7 +46,7 @@ def pic(key: str, image: str) -> Path:
 
 
 def missing(key: str) -> list[str]:
-    return [s["image"] for s in load(key)["scenes"] if "src" not in s and "photo" not in s and not pic(key, s["image"]).exists()]
+    return [s["image"] for s in load(key)["scenes"] if "src" not in s and not {"photo", "duo"} & set(s) and not pic(key, s["image"]).exists()]
 
 
 # ----------------------------------------------------------------------------- pictures
@@ -105,7 +105,7 @@ def cut(key: str):
     from rembg import new_session, remove
     ses = new_session("isnet-general-use")
     for s in load(key)["scenes"]:
-        if "photo" in s:
+        if "photo" in s or "duo" in s:
             continue
         p = pic(key, s.get("src", s["image"]))        # `src`: another shot (crop) of an earlier picture
         fg, bg = pic(key, s["image"] + "_fg"), pic(key, s["image"] + "_bg")
@@ -201,18 +201,28 @@ def photo_pixels(key: str, name: str) -> np.ndarray:
     return np.array(Image.open(photo(key, name)).convert("RGB"))
 
 
-def cam_box(cam, p: float, w: int, h: int) -> tuple[float, float, float]:
-    """Centre x, centre y and height (pixels) of the 9:16 camera box, eased, kept inside the photo."""
+def cam_box(cam, p: float, w: int, h: int, ratio: float = W / H) -> tuple[float, float, float]:
+    """Centre x, centre y and height (pixels) of the camera box, eased, kept inside the photo."""
     p = p * p * (3 - 2 * p)
     x, y, k = (a + (b - a) * p for a, b in zip(*cam))
-    bh = min(k * h, h, w * H / W)
-    bw = bh * W / H
+    bh = min(k * h, h, w / ratio)
+    bw = bh * ratio
     return min(max(x * w, bw / 2), w - bw / 2), min(max(y * h, bh / 2), h - bh / 2), bh
 
 
-def photo_view(key: str, s: dict, t: float, dur: float) -> np.ndarray:
+DUO = ((0, 900), (1060, 860))       # difference videos: top and bottom photo (y, height); the captions go between them
+
+
+def duo_view(key: str, s: dict, t: float, dur: float) -> np.ndarray:
+    img = np.full((H, W, 3), 14, np.float32)
+    for part, (y, h) in zip(s["duo"], DUO):
+        img[y:y + h] = photo_view(key, part, t, dur, h)
+    return img
+
+
+def photo_view(key: str, s: dict, t: float, dur: float, H: int = H) -> np.ndarray:
     im = photo_pixels(key, s["photo"])
-    x, y, bh = cam_box(s["cam"], min(t / dur, 1), im.shape[1], im.shape[0])
+    x, y, bh = cam_box(s["cam"], min(t / dur, 1), im.shape[1], im.shape[0], W / H)
     z = H / bh
     m = np.array([[z, 0, W / 2 - z * x], [0, z, H / 2 - z * y]])
     img = cv2.warpAffine(im, m, (W, H), flags=cv2.INTER_CUBIC if z > 1 else cv2.INTER_AREA,
@@ -230,6 +240,8 @@ FLASHES = (0.5, 0.72, 3.1)      # lightning, seconds into a storm scene
 
 def scene_image(key: str, s: dict, t: float, dur: float) -> np.ndarray:
     """RGB float image of scene s at t seconds."""
+    if "duo" in s:
+        return duo_view(key, s, t, dur)
     if "photo" in s:
         return add_fx(photo_view(key, s, t, dur), s.get("fx", []), t)
     bg, fg, (cx, cy, foot) = layers(key, s["image"])
@@ -322,9 +334,17 @@ class Story:
         g = self.segs[i]
         for words, a, b in voice.chunks(g.line.words, 4):
             if a <= u - LEAD < b + 0.12:
-                M.paste(canvas, M.text_fit(words, 84, 960, stroke=6), W / 2, 1500,
+                M.paste(canvas, M.text_fit(words, 84, 960, stroke=6), W / 2, 980 if "duo" in g.scene else 1500,
                         scale=0.9 + 0.1 * M.clamp((u - LEAD - a) / 0.12))
                 break
+        for part, y in zip(g.scene.get("duo", []), (790, 1170)):       # name (and a number) next to the divider
+            lab = M.text(part["label"], 64, M.GOLD, shadow=False)
+            val = M.text(part["value"], 64, shadow=False) if "value" in part else None
+            w = lab.width + (val.width + 40 if val else 0)
+            M.paste(canvas, M.rounded(w + 70, 112, 56, (12, 12, 18, 215)), W / 2, y, alpha=M.clamp(u / 0.3))
+            M.paste(canvas, lab, W / 2 - w / 2 + lab.width / 2, y, alpha=M.clamp(u / 0.3))
+            if val:
+                M.paste(canvas, val, W / 2 + w / 2 - val.width / 2, y, scale=M.pop(u - 0.4))
         if "tag" in g.scene:                 # small label: place, day...
             t0, t1 = g.scene.get("count", [None, None])
             label = g.scene["tag"]
@@ -410,7 +430,8 @@ def description(d: dict, key: str | None = None) -> str:
     how = "Animated illustrations made with AI (Qwen-Image); script, facts and editing by us. Voice: Kokoro TTS."
     if d.get("photos"):
         cred = json.loads(photo(key, "x").with_name("credits.json").read_text()) if key else {}
-        how = ("Real photos (they show other animals of the same species); script and editing by us. "
+        same = "" if d.get("format") else " (they show other animals of the same species)"
+        how = (f"Real photos{same}; script and editing by us. "
                "Voice: Kokoro TTS.\n\nPhotos (cropped, colours changed):\n"
                + "\n".join(f'- "{x["title"].removeprefix("File:")}" by {x["author"] or "unknown"} ({x["page"]}), {x["license"]}'
                            for x in cred.values()) + "\nThis video is licensed CC BY-SA 4.0.")
@@ -454,7 +475,7 @@ def main(argv=None):
         return
     if missing(a.key):
         raise SystemExit(f"pictures still missing: {', '.join(missing(a.key))} (use --storyboard until they are there)")
-    p = OUT / f"story_{a.key}.mp4"
+    p = OUT / f"{v.d.get('format', 'story')}_{a.key}.mp4"        # "diff": what is the difference between A and B?
     render(v, p)
     print(p, f"{v.total:.1f} s")
 
