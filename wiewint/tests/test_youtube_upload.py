@@ -52,3 +52,16 @@ def test_promote_story_takes_early_slot_and_moves_the_old_video_to_the_end():
     moves = Y.promote(["story_b.mp4", "story_c.mp4"], posted, slots)
     assert moves[0] == ("story_b.mp4", slots[4], "pop_b.mp4", slots[7])     # 48 h after story_a, never a cup match
     assert moves[1] == ("story_c.mp4", slots[8], None, None)                # an empty slot moves nobody
+
+
+def test_replace_swaps_without_two_scheduled(monkeypatch, tmp_path):
+    log = []
+    monkeypatch.setattr(yt, "STATE", tmp_path / "s.json")
+    monkeypatch.setattr(yt, "video_meta", lambda p: {"title": p.name})
+    monkeypatch.setattr(yt, "upload_one", lambda t, p, b: log.append(("up", b["status"].get("publishAt"))) or "NEW")
+    monkeypatch.setattr(yt, "set_publish", lambda t, v, at, scheduled=True: log.append((v, at)))
+    st = {"a.mp4": {"id": "OLD", "publishAt": "2099-01-01T05:00:00Z"}, "b.mp4": {"id": "PUB", "publishAt": "2020-01-01T05:00:00Z"}}
+    yt.replace("tok", "a.mp4", st)
+    yt.replace("tok", "b.mp4", st)
+    assert log == [("up", None), ("OLD", None), ("NEW", "2099-01-01T05:00:00Z")]
+    assert st["a.mp4"]["id"] == "NEW" and st["a.mp4"]["old"] == ["OLD"] and st["b.mp4"]["id"] == "PUB"

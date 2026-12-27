@@ -7,12 +7,15 @@ background; both move on their own (camera push, breathing, gliding, wing beats)
     python3 story.py godwit --cut           # cut-outs + clean backgrounds (once per new picture)
     python3 story.py godwit --storyboard    # one frame per scene
     python3 story.py godwit                 # out/videos/story_godwit.mp4 + .txt
+Stories with real photos instead (`photos` in stories.json: name -> Wikimedia Commons title) use `photo` + `cam` per
+scene: the camera moves from one [centre x, centre y, height] box (fractions of the photo) to another.
 Pictures live in assets/story/<key>/<image>.png (not committed; prompts are in stories.json).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from dataclasses import dataclass
 from functools import lru_cache
@@ -43,11 +46,40 @@ def pic(key: str, image: str) -> Path:
 
 
 def missing(key: str) -> list[str]:
-    return [s["image"] for s in load(key)["scenes"] if "src" not in s and not pic(key, s["image"]).exists()]
+    return [s["image"] for s in load(key)["scenes"] if "src" not in s and "photo" not in s and not pic(key, s["image"]).exists()]
 
 
 # ----------------------------------------------------------------------------- pictures
 IMAGE_SPACE = "https://mcp-tools-qwen-image-fast.hf.space"   # Qwen-Image (Apache 2.0), free ZeroGPU quota: ~5 a day
+
+
+def photo(key: str, name: str) -> Path:
+    return HERE / "assets" / "story" / key / f"photo_{name}.jpg"
+
+
+def fetch_photos(key: str):
+    """Download the story's Commons photos (free licences only) and keep their credits next to them."""
+    import time
+    import photos as P
+    want = load(key).get("photos", {})
+    if not want:
+        return
+    photo(key, "x").parent.mkdir(parents=True, exist_ok=True)
+    cred = photo(key, "x").with_name("credits.json")
+    meta = json.loads(cred.read_text()) if cred.exists() else {}
+    if any(meta.get(n, {}).get("title") != t for n, t in want.items()):
+        found = {x["title"]: x for x in P.info(list(want.values()))}
+        meta = {n: found[t] for n, t in want.items()}
+        cred.write_text(json.dumps(meta, indent=1))
+    for n, x in meta.items():
+        if not P.allowed(x["license"]):
+            raise SystemExit(f"{x['title']}: license {x['license']!r} not allowed")
+        if photo(key, n).exists():
+            continue
+        w = next((w for w in (3840, 1920, 1280, 960) if x["width"] > w), 960)      # standard thumbnail widths only
+        photo(key, n).write_bytes(P._open(re.sub(r"/\d+px-", f"/{w}px-", x["url"]), 60))
+        print("photo", n, w, flush=True)
+        time.sleep(6)
 
 
 def generate(key: str, seed: int = 11):
@@ -73,6 +105,8 @@ def cut(key: str):
     from rembg import new_session, remove
     ses = new_session("isnet-general-use")
     for s in load(key)["scenes"]:
+        if "photo" in s:
+            continue
         p = pic(key, s.get("src", s["image"]))        # `src`: another shot (crop) of an earlier picture
         fg, bg = pic(key, s["image"] + "_fg"), pic(key, s["image"] + "_bg")
         if not p.exists() or (bg.exists() and bg.stat().st_mtime > p.stat().st_mtime):
@@ -162,11 +196,42 @@ def particles(img: np.ndarray, kind: str, t: float):
     return img * (1 - o) + colour * o
 
 
+@lru_cache(maxsize=4)
+def photo_pixels(key: str, name: str) -> np.ndarray:
+    return np.array(Image.open(photo(key, name)).convert("RGB"))
+
+
+def cam_box(cam, p: float, w: int, h: int) -> tuple[float, float, float]:
+    """Centre x, centre y and height (pixels) of the 9:16 camera box, eased, kept inside the photo."""
+    p = p * p * (3 - 2 * p)
+    x, y, k = (a + (b - a) * p for a, b in zip(*cam))
+    bh = min(k * h, h, w * H / W)
+    bw = bh * W / H
+    return min(max(x * w, bw / 2), w - bw / 2), min(max(y * h, bh / 2), h - bh / 2), bh
+
+
+def photo_view(key: str, s: dict, t: float, dur: float) -> np.ndarray:
+    im = photo_pixels(key, s["photo"])
+    x, y, bh = cam_box(s["cam"], min(t / dur, 1), im.shape[1], im.shape[0])
+    z = H / bh
+    m = np.array([[z, 0, W / 2 - z * x], [0, z, H / 2 - z * y]])
+    img = cv2.warpAffine(im, m, (W, H), flags=cv2.INTER_CUBIC if z > 1 else cv2.INTER_AREA,
+                         borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    if s.get("grade") == "night":
+        grey = img.mean(axis=2, keepdims=True)
+        img = (0.45 * img + 0.55 * grey) * np.array((0.44, 0.58, 0.80), np.float32)
+    elif s.get("grade") == "dawn":
+        img = img * np.array((0.86, 0.72, 0.66), np.float32)
+    return img
+
+
 FLASHES = (0.5, 0.72, 3.1)      # lightning, seconds into a storm scene
 
 
 def scene_image(key: str, s: dict, t: float, dur: float) -> np.ndarray:
     """RGB float image of scene s at t seconds."""
+    if "photo" in s:
+        return add_fx(photo_view(key, s, t, dur), s.get("fx", []), t)
     bg, fg, (cx, cy, foot) = layers(key, s["image"])
     p = t / dur
     fx, move = s.get("fx", []), s.get("move", "stand")
@@ -201,11 +266,15 @@ def scene_image(key: str, s: dict, t: float, dur: float) -> np.ndarray:
             g = np.clip(g, 0, 1)[..., None]     # blend, not add: white feathers would clip and hide it
             f[..., :3] = f[..., :3] * (1 - g) + g * np.array((255, 176, 62), np.float32) * (f[..., 3:] / 255)
         img = img * (1 - f[..., 3:] / 255) + f[..., :3]
+    return add_fx(img, [k for k in fx if k != "stars"], t)
+
+
+def add_fx(img: np.ndarray, fx: list[str], t: float) -> np.ndarray:
     for k in fx:
         if k == "lightning":
             b = sum(np.exp(-(t - f0) / 0.12) for f0 in FLASHES if t >= f0)
             img = img + 110 * min(b, 1.0)
-        elif k != "stars":
+        else:
             img = particles(img, k, t)
     return np.clip(img, 0, 255)
 
@@ -265,6 +334,8 @@ class Story:
             box = M.rounded(tag.width + 60, 92, 46, (12, 12, 18, 190))
             M.paste(canvas, box, W / 2, 250, alpha=M.clamp(u / 0.3))
             M.paste(canvas, tag, W / 2, 250, alpha=M.clamp(u / 0.3))
+        if "note" in g.scene:                # small print, e.g. that the photo shows another animal
+            M.paste(canvas, M.text(g.scene["note"], 34, shadow=True), W / 2, 335, alpha=M.clamp(u / 0.3))
 
     # ------------------------------------------------------------------ sound
     def audio(self) -> np.ndarray:
@@ -332,13 +403,19 @@ def render(v: Story, path: Path, seconds: float | None = None):
     if ff.wait():
         raise RuntimeError("ffmpeg failed")
     wav.unlink()
-    path.with_suffix(".txt").write_text(description(v.d))
+    path.with_suffix(".txt").write_text(description(v.d, v.key))
 
 
-def description(d: dict) -> str:
+def description(d: dict, key: str | None = None) -> str:
+    how = "Animated illustrations made with AI (Qwen-Image); script, facts and editing by us. Voice: Kokoro TTS."
+    if d.get("photos"):
+        cred = json.loads(photo(key, "x").with_name("credits.json").read_text()) if key else {}
+        how = ("Real photos (they show other animals of the same species); script and editing by us. "
+               "Voice: Kokoro TTS.\n\nPhotos (cropped, colours changed):\n"
+               + "\n".join(f'- "{x["title"].removeprefix("File:")}" by {x["author"] or "unknown"} ({x["page"]}), {x["license"]}'
+                           for x in cred.values()) + "\nThis video is licensed CC BY-SA 4.0.")
     return (f"{d['title']}\n\n{d['summary']}\n\nSources:\n" + "\n".join(f"- {s}" for s in d["sources"])
-            + "\n\nAnimated illustrations made with AI (Qwen-Image); script, facts and editing by us. "
-              "Voice: Kokoro TTS.\n\n" + " ".join("#" + h for h in d["hashtags"]) + "\n")
+            + f"\n\n{how}\n\n" + " ".join("#" + h for h in d["hashtags"]) + "\n")
 
 
 def storyboard(v: Story, path: Path):
@@ -359,6 +436,7 @@ def main(argv=None):
     ap.add_argument("--storyboard", action="store_true")
     a = ap.parse_args(argv)
     OUT.mkdir(parents=True, exist_ok=True)
+    fetch_photos(a.key)
     if a.pictures:
         generate(a.key)
         return

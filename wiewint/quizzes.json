@@ -21,42 +21,74 @@
    {
     "animal": "tiger",
     "photo": 1,
-    "zoom": 6
+    "zoom": 6,
+    "at": [
+     0.45,
+     0.5
+    ]
    },
    {
     "animal": "elephant",
     "photo": 1,
-    "zoom": 7
+    "zoom": 7,
+    "at": [
+     0.42,
+     0.3
+    ]
    },
    {
     "animal": "goat",
     "photo": 0,
-    "zoom": 7
+    "zoom": 7,
+    "at": [
+     0.6,
+     0.37
+    ]
    },
    {
     "animal": "crocodile",
     "photo": 0,
-    "zoom": 8
+    "zoom": 7,
+    "at": [
+     0.62,
+     0.35
+    ]
    },
    {
     "animal": "camel",
     "photo": 1,
-    "zoom": 9
+    "zoom": 7,
+    "at": [
+     0.45,
+     0.5
+    ]
    },
    {
     "animal": "wolf",
     "photo": 0,
-    "zoom": 9
+    "zoom": 7,
+    "at": [
+     0.37,
+     0.48
+    ]
    },
    {
     "animal": "rhino",
     "photo": 0,
-    "zoom": 10
+    "zoom": 7,
+    "at": [
+     0.515,
+     0.45
+    ]
    },
    {
     "animal": "snowleopard",
     "photo": 1,
-    "zoom": 11
+    "zoom": 7,
+    "at": [
+     0.55,
+     0.5
+    ]
    }
   ]
  },
@@ -83,42 +115,74 @@
    {
     "animal": "chicken",
     "photo": 0,
-    "zoom": 7
+    "zoom": 7,
+    "at": [
+     0.57,
+     0.3
+    ]
    },
    {
     "animal": "lion",
     "photo": 2,
-    "zoom": 7
+    "zoom": 7,
+    "at": [
+     0.42,
+     0.42
+    ]
    },
    {
     "animal": "gorilla",
     "photo": 0,
-    "zoom": 8
+    "zoom": 7,
+    "at": [
+     0.56,
+     0.53
+    ]
    },
    {
     "animal": "horse",
     "photo": 1,
-    "zoom": 9
+    "zoom": 7,
+    "at": [
+     0.37,
+     0.32
+    ]
    },
    {
     "animal": "hippo",
     "photo": 0,
-    "zoom": 9
+    "zoom": 7,
+    "at": [
+     0.34,
+     0.45
+    ]
    },
    {
     "animal": "grizzly",
     "photo": 1,
-    "zoom": 10
+    "zoom": 7,
+    "at": [
+     0.45,
+     0.42
+    ]
    },
    {
     "animal": "bull",
     "photo": 1,
-    "zoom": 10
+    "zoom": 7,
+    "at": [
+     0.85,
+     0.36
+    ]
    },
    {
     "animal": "camel",
     "photo": 0,
-    "zoom": 11
+    "zoom": 7,
+    "at": [
+     0.55,
+     0.5
+    ]
    }
   ]
  },
@@ -692,42 +756,74 @@
    {
     "animal": "snowleopard",
     "photo": 0,
-    "zoom": 7
+    "zoom": 7,
+    "at": [
+     0.47,
+     0.32
+    ]
    },
    {
     "animal": "bull",
     "photo": 0,
-    "zoom": 8
+    "zoom": 7,
+    "at": [
+     0.37,
+     0.42
+    ]
    },
    {
     "animal": "elephant",
     "photo": 2,
-    "zoom": 8
+    "zoom": 7,
+    "at": [
+     0.6,
+     0.35
+    ]
    },
    {
     "animal": "chicken",
     "photo": 1,
-    "zoom": 9
+    "zoom": 7,
+    "at": [
+     0.66,
+     0.2
+    ]
    },
    {
     "animal": "wolf",
     "photo": 1,
-    "zoom": 9
+    "zoom": 7,
+    "at": [
+     0.78,
+     0.3
+    ]
    },
    {
     "animal": "goat",
     "photo": 1,
-    "zoom": 10
+    "zoom": 7,
+    "at": [
+     0.77,
+     0.3
+    ]
    },
    {
     "animal": "tiger",
     "photo": 0,
-    "zoom": 10
+    "zoom": 7,
+    "at": [
+     0.26,
+     0.22
+    ]
    },
    {
     "animal": "gorilla",
     "photo": 2,
-    "zoom": 11
+    "zoom": 7,
+    "at": [
+     0.62,
+     0.5
+    ]
    }
   ]
  }

@@ -248,19 +248,39 @@ def upload_one(token: str, mp4: Path, meta_body: dict) -> str:
     return r2.json()["id"]
 
 
-def reschedule(token: str, video_id: str, publish_at: str):
-    """Move a scheduled (still private) video to another publish time; other status fields are kept."""
+def set_publish(token: str, video_id: str, publish_at: str | None, scheduled: bool = True):
+    """Give a private video a publish time, or none (it then stays private); other status fields are kept."""
     url, h = "https://www.googleapis.com/youtube/v3/videos", {"Authorization": f"Bearer {token}"}
     r = requests.get(url, params={"part": "status", "id": video_id}, headers=h, timeout=30)
     r.raise_for_status()
     st = r.json()["items"][0]["status"]
-    if st["privacyStatus"] != "private" or "publishAt" not in st:
+    if st["privacyStatus"] != "private" or (scheduled and "publishAt" not in st):
         raise RuntimeError(f"{video_id} is not a scheduled video any more")
     keep = {k: st[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids") if k in st}
+    when = {"publishAt": publish_at} if publish_at else {}
     r = requests.put(url, params={"part": "status"}, headers=h, timeout=30, json={
-        "id": video_id, "status": {**keep, "privacyStatus": "private", "publishAt": publish_at}})
+        "id": video_id, "status": {**keep, "privacyStatus": "private", **when}})
     if r.status_code != 200:
-        raise RuntimeError(f"reschedule {video_id}: {r.status_code} {r.text[:300]}")
+        raise RuntimeError(f"set_publish {video_id}: {r.status_code} {r.text[:300]}")
+
+
+def replace(token: str, name: str, state: dict):
+    """Swap a scheduled video for its newly rendered file, same publish time. The old upload stays, private and undated."""
+    x = state[name]
+    left = _hours(x["publishAt"], dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    if left < 0.5:
+        return print(f"skipped {name}: already public or about to be")
+    if "new" not in x:                           # kept in the state, so a rerun never uploads twice
+        x["new"] = upload_one(token, VIDEOS / name, body(video_meta(VIDEOS / name), None))
+        save_state(state)
+    if x["id"] not in x.setdefault("old", []):
+        set_publish(token, x["id"], None)        # first the old one out, so they never both go public
+        x["old"].append(x["id"])
+        save_state(state)
+    set_publish(token, x["new"], x["publishAt"], scheduled=False)
+    x["id"] = x.pop("new")
+    save_state(state)
+    print(f"replaced {name} -> {x['id']}  ({x['publishAt']})", flush=True)
 
 
 def promote_stories(args):
@@ -275,7 +295,7 @@ def promote_stories(args):
     token = None if args.dry_run else access_token()
     for story, t, old, new in moves:
         if token and old:                        # first free the slot, then fill it; a gap is refilled by a rerun
-            reschedule(token, state[old]["id"], new)
+            set_publish(token, state[old]["id"], new)
             state[old]["publishAt"] = new
             save_state(state)
         if token:
@@ -287,7 +307,8 @@ def promote_stories(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["auth", "plan", "upload", "promote"])
+    ap.add_argument("cmd", choices=["auth", "plan", "upload", "promote", "replace"])
+    ap.add_argument("names", nargs="*", help="replace: re-rendered videos, e.g. quiz_truth1.mp4")
     ap.add_argument("--start", help="first publish time, local, e.g. 2026-12-14T18:00")
     ap.add_argument("--tz", default="Europe/Brussels")
     ap.add_argument("--every", type=float, default=24, help="hours between posts")
@@ -297,6 +318,11 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.cmd == "auth":
         return auth()
+    if args.cmd == "replace":
+        token, state = access_token(), load_state()
+        for n in args.names:
+            replace(token, n, state)
+        return
     if args.cmd == "promote":
         return promote_stories(args)
     if args.mix:

@@ -14,6 +14,10 @@ def test_story_is_complete(key):
     names = [s["image"] for s in d["scenes"]]
     assert len(names) == len(set(names))
     for s in d["scenes"]:
+        if "photo" in s:                              # real photo with a camera path
+            assert s["say"] and s["photo"] in d["photos"] and len(s["cam"]) == 2
+            assert all(0 <= v <= 1 for box in s["cam"] for v in box)
+            continue
         retouched = s.get("layer") == "flat" and "src" in s      # hand-made picture without the animal
         assert s["say"] and (s.get("prompt") or retouched or s["src"] in names)
         x0, y0, x1, y1 = s.get("crop", [0, 0, 1, 1])
@@ -34,3 +38,15 @@ def test_description_has_sources():
     for d in STORIES.values():
         txt = story.description(d)
         assert all(s in txt for s in d["sources"]) and len(txt) < 5000
+
+
+def test_camera_box_stays_inside_the_photo():
+    for p in (0, 0.5, 1):
+        x, y, h = story.cam_box([[0, 0, 1], [1, 1, 0.4]], p, 1920, 1280)
+        w = h * story.W / story.H
+        assert w / 2 - 1e-6 <= x <= 1920 - w / 2 + 1e-6 and h / 2 - 1e-6 <= y <= 1280 - h / 2 + 1e-6
+
+
+def test_photo_story_does_not_claim_ai_pictures():
+    txt = story.description(STORIES["gustave"])
+    assert "AI" not in txt and "Real photos" in txt

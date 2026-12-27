@@ -215,17 +215,15 @@ class Video:
 
     # ------------------------------------------------------------------ drawing
     def _background(self) -> Image.Image:
-        im = M.photo(self.d["photo"], self.d.get("photo_i", 1))
-        im = M.cover(im, W + 300, H, fx=0.5, fy=0.45)
-        im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(10))).enhance(0.38).convert("RGBA")
-        g = Image.new("RGBA", (W + 300, H - GROUND), (52, 40, 26, 255))      # earth
-        ImageDraw.Draw(g).rectangle((0, 0, W + 300, 10), fill=(120, 150, 60, 255))   # grass edge
+        im = M.shot(self.d["photo"], self.d.get("photo_i", 1), W, H)
+        im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(5))).enhance(0.45).convert("RGBA")
+        g = Image.new("RGBA", (W, H - GROUND), (52, 40, 26, 255))      # earth
+        ImageDraw.Draw(g).rectangle((0, 0, W, 10), fill=(120, 150, 60, 255))   # grass edge
         im.alpha_composite(g, (0, GROUND))
         return im
 
-    def background(self, cam: float) -> Image.Image:
-        dx = int(150 + 150 * math.tanh(cam / (SLOT * self.n)))   # slow parallax
-        return self.bg.crop((dx, 0, dx + W, H)).copy()
+    def background(self) -> Image.Image:
+        return self.bg.copy()                # it stands still: a pan would push the head out of view
 
     def grid(self, scale):
         peak = MAX_TOWER / scale
@@ -268,7 +266,7 @@ class Video:
 
     def frame(self, f: int) -> Image.Image:
         s, t, cam, scale, grow, ov = self.state(f)
-        canvas = self.background(cam)
+        canvas = self.background()
         # overview: towers squeeze together so all of them fit the screen
         slot = M.lerp(SLOT, (W - 80) / self.n, ov)
         tw = M.lerp(TOWER_W, slot * 0.78, ov)

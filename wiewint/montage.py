@@ -278,6 +278,78 @@ def cover(im: Image.Image, w: int, h: int, zoom=1.0, fx=0.5, fy=0.5, resample=Im
     return im.resize((w, h), resample, box=(x0, y0, x0 + cw, y0 + ch))
 
 
+# Where the head is in every photo: x0, y0, x1, y1 as fractions, read off by hand. A new photo needs a box here.
+HEADS = {
+    "bull": [(.21, .21, .53, .52), (.71, .13, .95, .40), (.23, .58, .37, .80)],
+    "camel": [(.26, .11, .61, .62), (.06, .16, .26, .32), (.08, .16, .72, .78)],
+    "chicken": [(.38, .04, .62, .56), (.58, .10, .80, .28)],
+    "crocodile": [(.12, .23, .80, .80), (.01, .42, .18, .59), (.12, .22, .72, .80)],
+    "elephant": [(.10, .11, .87, .50), (.14, .13, .50, .60), (.51, .15, .92, .80)],
+    "goat": [(.31, .06, 1.0, .78), (.69, .16, .88, .58)],
+    "gorilla": [(.20, .11, .80, .70), (.50, .13, .75, .45), (.45, .16, .73, .58)],
+    "grizzly": [(.29, .12, .68, .76), (.36, .32, .52, .66), (.65, .28, .83, .60)],
+    "hippo": [(.19, .24, .80, .82), (.67, .48, .86, .85), (.16, .10, .64, .76)],
+    "horse": [(.52, .15, .76, .51), (.58, .10, .80, .43)],
+    "lion": [(.18, .08, .84, .66), (.13, .30, .40, .66), (.28, .26, .50, .60)],
+    "rhino": [(.28, .29, .72, .62), (.66, .29, .91, .69), (.64, .30, .92, .85)],
+    "snowleopard": [(.18, .06, .70, .70), (.58, .15, .81, .36), (.18, .14, .72, 1.0)],
+    "tiger": [(.15, .0, .73, 1.0), (.17, .38, .31, .60), (.18, .28, .38, .75)],
+    "wolf": [(.17, .07, .80, .80), (.71, .08, .89, .42), (.38, .28, .53, .60)],
+}
+
+
+def head(species: str, i: int, flip: bool = False) -> tuple[float, float, float, float]:
+    x0, y0, x1, y1 = HEADS[species][i]
+    return (1 - x1, y0, 1 - x0, y1) if flip else (x0, y0, x1, y1)
+
+
+def view(species: str, i: int, w: int, h: int, zoom=1.0, flip=False, at=None):
+    """Scale and top-left corner (photo pixels) of a w x h view that always holds the whole head.
+
+    Fills the screen when it can; a head too wide for that makes the photo smaller (shot() blurs the rest).
+    at: (x, y, weight) looks at another point on purpose (quiz close-ups).
+    """
+    iw, ih = photo(species, i, flip).size
+    x0, y0, x1, y1 = head(species, i, flip)
+    hw, hh = (x1 - x0) * iw, (y1 - y0) * ih
+    s = max(w / iw, h / ih) * (1.0 if at else zoom)
+    s = min(s, 0.94 * w / hw, 0.97 * h / hh) * (zoom if at else 1.0)
+    bx, by = focus(species, i, flip)
+    hx, hy = (x0 + x1) / 2, (y0 + y1) / 2
+    left = []
+    for size, img, c_body, c_head, half in ((w, iw, bx, hx, hw / 2), (h, ih, by, hy, hh / 2)):
+        c = (0.4 * c_body + 0.6 * c_head) * img        # a bit of body, mostly head
+        lo, hi = c_head * img + half - size / s, c_head * img - half
+        gap = max(0.0, min(0.04 * size / s, (hi - lo) / 2))
+        p = clamp(c - size / s / 2, lo + gap, hi - gap) if hi >= lo else c_head * img - size / s / 2
+        if at:
+            k = 0 if img == iw and size == w else 1
+            p = lerp(p, at[k] * img - size / s / 2, at[2])
+        left.append((img - size / s) / 2 if img * s < size else clamp(p, 0, img - size / s))
+    return s, left[0], left[1]
+
+
+@functools.lru_cache(8)
+def _blurred(species, i, w, h, flip):
+    b = cover(photo(species, i, flip), w, h, 1.1, *focus(species, i, flip)).filter(ImageFilter.GaussianBlur(40))
+    return ImageEnhance.Brightness(b).enhance(0.6)
+
+
+def shot(species: str, i: int, w: int, h: int, zoom=1.0, flip=False, at=None) -> Image.Image:
+    """The photo filling w x h with the animal's head in view (see view())."""
+    im = photo(species, i, flip)
+    s, x, y = view(species, i, w, h, zoom, flip, at)
+    iw, ih = im.size
+    if iw * s >= w - 1e-6 and ih * s >= h - 1e-6:
+        return im.resize((w, h), Image.BILINEAR, box=(x, y, min(iw, x + w / s), min(ih, y + h / s)))
+    out = im.transform((w, h), Image.AFFINE, (1 / s, 0, x, 0, 1 / s, y), Image.BILINEAR)
+    feather = 90.0
+    ramp = lambda n, p, size: np.clip(np.minimum(np.arange(n) + p * s, size * s - p * s - np.arange(n)) / feather, 0, 1) \
+        if size * s < n else np.ones(n)
+    m = np.outer(ramp(h, y, ih), ramp(w, x, iw))
+    return Image.composite(out, _blurred(species, i, w, h, flip), Image.fromarray((m * 255).astype(np.uint8)))
+
+
 @functools.lru_cache(None)
 def gradient(h: int, top: float, bottom: float, w: int = W) -> Image.Image:
     """Black overlay whose opacity runs from top to bottom (0..1)."""
@@ -391,9 +463,7 @@ def avatar(species: str | None, r: int, grey=False, ring=WHITE) -> Image.Image:
         q = text("?", int(r * 1.1), WHITE, shadow=False)
         im.alpha_composite(q, ((im.width - q.width) // 2, (im.height - q.height) // 2))
         return im
-    p = photo(species, 0)
-    fx, fy = focus(species, 0)
-    face = cover(p, size, size, 1.0, fx, fy, Image.LANCZOS).convert("RGBA")
+    face = shot(species, 0, size, size).convert("RGBA")
     if grey:
         face = ImageEnhance.Brightness(ImageOps.grayscale(face.convert("RGB")).convert("RGBA")).enhance(0.6)
     mask = Image.new("L", (size, size), 0)
@@ -551,9 +621,9 @@ class Video:
     def split(self, canvas, f, i_a, i_b, zoom0=1.08, zoom1=1.18, prog=0.0, dim_a=0.0, dim_b=0.0, off=(0, 0)):
         hh = H // 2
         for side, i, y0, dim, o in (("a", i_a, 0, dim_a, off[0]), ("b", i_b, hh, dim_b, off[1])):
-            im, (fx, fy), _ = self.img(side, i, want_facing=(1 if side == "a" else -1))
+            flip = self.img(side, i, want_facing=(1 if side == "a" else -1))[2]
             z = lerp(zoom0, zoom1, prog)
-            tile = cover(im, W, hh + 40, z, fx, fy).convert("RGBA")
+            tile = shot(self.sp(side), i, W, hh + 40, z, flip).convert("RGBA")
             if dim > 0:
                 tile = Image.blend(tile, Image.new("RGBA", tile.size, (0, 0, 0, 255)), dim)
             canvas.alpha_composite(tile, (int(o), y0 - 20 if side == "b" else 0))
@@ -683,24 +753,24 @@ class Video:
         # values with bars
         va, vb = self.A[fld] or 0, self.B[fld] or 0
         mx = max(va, vb) or 1
-        for side, v, yv in (("a", va, hh - 300), ("b", vb, hh + 330)):
+        for side, v, yv, xv in (("a", va, hh - 300, 340), ("b", vb, hh + 330, W - 340)):   # beside the head, not on it
             an = self.ani(side)
             k = ease_out((t - 0.15 - (0 if side == "a" else 0.15)) / 0.45)
             col = GOLD if (w == side and t > reveal) else WHITE
-            paste(canvas, text(an["name"].upper(), 60, WHITE), W / 2, yv - 120, pop(t - 0.2))
+            paste(canvas, text(an["name"].upper(), 60, WHITE), xv, yv - 120, pop(t - 0.2))
             if k > 0:
                 cur = dict(an)
                 cur[fld] = v * k if v >= 100 else round(v * k, 0 if isinstance(v, int) else 1)
                 cur[fld] = int(cur[fld]) if isinstance(v, int) else cur[fld]
                 if an[fld] is None:
                     cur[fld] = None
-                paste(canvas, text(shown(cur, fld, unit), 120, col), W / 2, yv, 1 + 0.08 * pop(t - reveal) * (w == side) - 0.08 * (w == side and t > reveal))
-                bw = int(760 * k * v / mx)
-                canvas.alpha_composite(rounded(780, 34, 17, (0, 0, 0, 170)), (W // 2 - 390, int(yv + 85)))
+                paste(canvas, text_fit(shown(cur, fld, unit), 120, 600, col), xv, yv, 1 + 0.08 * pop(t - reveal) * (w == side) - 0.08 * (w == side and t > reveal))
+                bw = int(560 * k * v / mx)
+                canvas.alpha_composite(rounded(580, 34, 17, (0, 0, 0, 170)), (xv - 290, int(yv + 85)))
                 if bw > 8:
-                    canvas.alpha_composite(rounded(bw, 26, 13, col + (255,)), (W // 2 - 380, int(yv + 89)))
+                    canvas.alpha_composite(rounded(bw, 26, 13, col + (255,)), (xv - 280, int(yv + 89)))
             if w == side and t > reveal:
-                paste(canvas, text("+1", 110, GOLD, italic=True), W - 170, yv - 120, pop(t - reveal), angle=-8)
+                paste(canvas, text("+1", 110, GOLD, italic=True), xv + (230 if side == "a" else -230), yv - 125, pop(t - reveal), angle=-8)
         if w is None and t > reveal:
             paste(canvas, text("TIE!", 110, GOLD, italic=True), W - 170, hh - 120, pop(t - reveal), angle=-8)
 
@@ -716,8 +786,7 @@ class Video:
         t, ar = s.t(f), self.arena
         homes = [sd for sd in "ab" if home(self.ani(sd), ar)]
         bg_side = homes[0] if homes else self.winner
-        im, (fx, fy), _ = self.img(bg_side, 1)
-        bg = cover(im, W, H, lerp(1.05, 1.12, s.p(f)), fx, fy).filter(ImageFilter.GaussianBlur(6)).convert("RGBA")
+        bg = shot(self.sp(bg_side), 1, W, H, lerp(1.05, 1.12, s.p(f))).filter(ImageFilter.GaussianBlur(6)).convert("RGBA")
         canvas.alpha_composite(bg)
         canvas.alpha_composite(Image.new("RGBA", (W, H), ARENA_COL[ar] + (70,)))
         canvas.alpha_composite(gradient(H, 0.3, 0.3))
@@ -758,8 +827,7 @@ class Video:
         if not hasattr(self, "_bd"):
             self._bd = {}
         if key not in self._bd:
-            im, (fx, fy), _ = self.img(side, i)
-            b = cover(im, W, H, 1.0, fx, fy).filter(ImageFilter.GaussianBlur(14))
+            b = shot(self.sp(side), i, W, H).filter(ImageFilter.GaussianBlur(14))
             b = ImageEnhance.Brightness(b).enhance(0.55).convert("RGBA")
             self._bd[key] = b
         b = self._bd[key]

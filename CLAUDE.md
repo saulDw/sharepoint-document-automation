@@ -122,12 +122,19 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   picture without cut-out, `layer: "empty"` = animal painted away.
 - **On hold (2026-12-27):** the first two stories got almost no views (B6 5 in 2 days, Inky 0 in 4 h) while other formats got
   hundreds. Togo and Wojtek wait in `out/videos/hold/`; find the cause before making or uploading more. Cause unknown.
+- **Test (2026-12-27):** `gustave` is told with real Commons photos (`photos` in `stories.json`, `photo` + `cam` per scene: the
+  camera moves between two [centre x, centre y, height] boxes) and has a question as title. Compare its views with the AI-picture stories.
 - Mix formats: stories, "Who wins?"/FFA, towers, quizzes; never the same format two days in a row.
 
 ## Quizzes (format 5)
 - `wiewint/quiz.py` + `wiewint/quizzes.json`: three games: `zoom` (guess the animal from a close-up), `versus`
   (heavier/faster/harder bite, numbers from `animals.json`), `truefalse` (spoken claims, with `sources`). > 60 s.
 - `python3 quiz.py zoom1 --storyboard` / `python3 quiz.py zoom1` → `out/videos/quiz_zoom1.mp4`.
+
+## Framing (user, 2026-12-27: "photos are cropped very badly, sometimes the head is missing")
+- The whole head must be in view in every shot. Every photo has a hand-read head box in `montage.HEADS`; always draw photos with
+  `montage.shot()`, never with a bare `cover()`. A new photo needs a box (`tests/test_framing.py` checks all). Keep numbers off heads.
+- Zoom quizzes start on `at` (a point on the animal, never background) and end on the head. Look at the stills before rendering.
 
 ## YouTube upload
 - `wiewint/youtube_upload.py` (YouTube Data API v3, OAuth device flow, plain `requests`).
@@ -140,6 +147,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - **Posting rhythm (user, 2026-12-23): one video every 12 hours, all genres mixed**, 2-4 weeks queued, to learn what
   works; then focus on the best formats. `plan|upload --mix --every 12 --start 2026-12-25T06:00` fills the free
   06:00/18:00 slots, alternating formats and keeping World Cup matches in order.
+- `python3 youtube_upload.py replace quiz_truth1.mp4 ...` swaps scheduled videos for re-rendered files (same time); the old upload
+  stays private without a date (ids in `old` in the state).
 - New stories go first (user left it to us, 2026-12-24): `promote --every 12 --start 2026-12-25T06:00 [--dry-run]` gives
   each new story an early slot (>= 48 h between stories) and moves that ranking or fight to the end of the queue.
 

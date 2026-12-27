@@ -98,9 +98,9 @@ class Quiz:
         c = Image.new("RGBA", (W, H), (0, 0, 0, 255))
         for j, k in enumerate(keys):
             i = rs[j].get("photo", 0)
-            fx, fy = M.focus(k, i)
-            z = 1.1 + 0.05 * u + (6 if self.mode == "zoom" and s.kind == "hook" else 0)
-            c.paste(M.cover(M.photo(k, i), W // 2, H // 4, z, fx, fy), ((j % 2) * W // 2, (j // 2) * H // 4))
+            hide = self.mode == "zoom" and s.kind == "hook"
+            c.paste(M.shot(k, i, W // 2, H // 4, 1.05 + 0.03 * u + (6 if hide else 0),
+                           at=(*rs[j]["at"], 1) if hide else None), ((j % 2) * W // 2, (j // 2) * H // 4))
         c.alpha_composite(Image.new("RGBA", (W, H), (10, 10, 25, 120)))
         parts = self.d["title"] if s.kind == "hook" else [f"HOW MANY OUT OF {len(self.rounds)}?", self.d["rank"]]
         M.paste(c, M.rounded(1000, 470, 50, (12, 12, 20, 215), outline=M.GOLD, width=6), W / 2, 900, scale=M.pop(u))
@@ -124,13 +124,13 @@ class Quiz:
 
     def _zoom(self, r, u, s):
         k, i = r["animal"], r.get("photo", 0)
-        fx, fy = r.get("at") or M.focus(k, i)
         p = M.clamp(u / s.think)
         z = r.get("zoom", 9) * (1.0 / r.get("zoom", 9)) ** (0.62 * p * p) if u < s.think else None
         if z is None:
             z0 = r.get("zoom", 9) ** 0.38
             z = M.lerp(z0, 1.0, M.ease_out(M.clamp((u - s.think) / 0.6)))
-        c = M.cover(M.photo(k, i), W, H, z, fx, fy).convert("RGBA")
+        at = (*r["at"], M.clamp(np.log(z) / (0.38 * np.log(r.get("zoom", 9)))))      # the reveal moves to the head
+        c = M.shot(k, i, W, H, z, at=at).convert("RGBA")
         if u < s.think:
             M.paste(c, M.text_fit("WHO AM I?", 110, 900, stroke=8), W / 2, 330, scale=M.pop(u - 0.1))
         else:
@@ -149,8 +149,7 @@ class Quiz:
         done = u >= s.think
         for j, k in enumerate(r["pair"]):
             i = r.get("photos", [0, 0])[j]
-            fx, fy = M.focus(k, i)
-            im = M.cover(M.photo(k, i), W, H // 2, 1.05 + 0.02 * u, fx, fy).convert("RGBA")
+            im = M.shot(k, i, W, H // 2, 1.05 + 0.02 * u).convert("RGBA")
             win = vals[j] == max(vals)
             if done and not win:
                 g = im.convert("L").convert("RGBA")
@@ -172,8 +171,7 @@ class Quiz:
 
     def _truefalse(self, r, u, s):
         k, i = r["animal"], r.get("photo", 0)
-        fx, fy = M.focus(k, i)
-        c = M.cover(M.photo(k, i), W, H, 1.03 + 0.012 * u, fx, fy).convert("RGBA")
+        c = M.shot(k, i, W, H, 1.03 + 0.012 * u).convert("RGBA")
         c.alpha_composite(M.gradient(900, 0.75, 0.0), (0, 0))
         c.alpha_composite(M.gradient(800, 0.0, 0.8), (0, H - 800))
         for j, ln in enumerate(wrap(r["claim"], 84, 940)):

@@ -632,5 +632,248 @@
    "BBC Wildlife / Discover Wildlife: Wojtek the bear",
    "PolishHistory.pl: Wojtek, a bear who became a soldier"
   ]
+ },
+ "gustave": {
+  "title": "Why could nobody catch this crocodile?",
+  "structure": "unsolved cold case: numbered clues that contradict each other, verdict left open",
+  "summary": "Gustave, the giant Nile crocodile of Burundi, was hunted for years and never caught. Inspired by a true story: the telling is dramatized, and his size, his victims and his fate were never proven.",
+  "voice": "bm_george",
+  "speed": 1.08,
+  "chords": "mystery",
+  "hashtags": [
+   "crocodile",
+   "gustave",
+   "truestory",
+   "mystery",
+   "animals",
+   "wildlife",
+   "shorts"
+  ],
+  "photos": {
+   "oldmale": "File:Day 24 Nile Crocodile (Crocodylus niloticus) big male portrait ... (53473329533).jpg",
+   "rock": "File:Nile crocodile head.jpg",
+   "swimmer": "File:Nile crocodile resting in water.jpg",
+   "lake": "File:Fishermen Tanganyika Lake.jpg",
+   "river": "File:Kruger-Park-Hippo-And-Crocodile.jpg",
+   "jaws": "File:Crocodylus niloticus - Oasis Park - 001.jpg",
+   "sleeper": "File:Cocodrilo del Nilo (Crocodylus niloticus), reserva natural Masái Mara, Kenia, 2024-05-20, DD 70.jpg",
+   "mudbank": "File:Cocodrilo del Nilo (Crocodylus niloticus), reserva natural Masái Mara, Kenia, 2024-05-20, DD 71.jpg",
+   "roar": "File:Day 66 Nile Crocodile (Crocodylus niloticus) (53353517068).jpg",
+   "stream": "File:Nile Crocodile (Crocodylus niloticus) (52739855779).jpg"
+  },
+  "scenes": [
+   {
+    "image": "01_hook",
+    "photo": "roar",
+    "cam": [
+     [
+      0.52,
+      0.5,
+      1.0
+     ],
+     [
+      0.52,
+      0.36,
+      0.6
+     ]
+    ],
+    "say": "One crocodile. One giant trap. Years of hunting. And nobody ever caught him.",
+    "tag": "NEVER CAUGHT"
+   },
+   {
+    "image": "02_lake",
+    "photo": "lake",
+    "cam": [
+     [
+      0.25,
+      0.5,
+      1.0
+     ],
+     [
+      0.45,
+      0.5,
+      1.0
+     ]
+    ],
+    "say": "Lake Tanganyika, in the late nineties. Fishermen in Burundi keep telling the same story. Something huge is taking people.",
+    "tag": "BURUNDI, 1998"
+   },
+   {
+    "image": "03_name",
+    "photo": "rock",
+    "cam": [
+     [
+      0.28,
+      0.35,
+      0.95
+     ],
+     [
+      0.44,
+      0.33,
+      0.55
+     ]
+    ],
+    "say": "A man named Patrice Faye starts to investigate. Everything points to one animal. He gives it a name. Gustave.",
+    "tag": "SUSPECT: GUSTAVE",
+    "note": "Photos: other Nile crocodiles"
+   },
+   {
+    "image": "04_size",
+    "photo": "oldmale",
+    "cam": [
+     [
+      0.16,
+      0.6,
+      1.0
+     ],
+     [
+      0.72,
+      0.5,
+      1.0
+     ]
+    ],
+    "say": "Clue one. His size. Around six metres, people said. Far bigger than any other crocodile in the area.",
+    "tag": "CLUE 1: SIZE"
+   },
+   {
+    "image": "05_scars",
+    "photo": "sleeper",
+    "cam": [
+     [
+      0.28,
+      0.5,
+      1.0
+     ],
+     [
+      0.56,
+      0.42,
+      0.8
+     ]
+    ],
+    "say": "Clue two. Three dark scars on top of his head. Probably bullets. So someone had already tried.",
+    "tag": "CLUE 2: SCARS"
+   },
+   {
+    "image": "06_count",
+    "photo": "stream",
+    "cam": [
+     [
+      0.5,
+      0.45,
+      1.0
+     ],
+     [
+      0.36,
+      0.6,
+      0.7
+     ]
+    ],
+    "say": "Clue three. The victims. The legend says three hundred. The man who tracked him counted about sixty.",
+    "tag": "CLUE 3: 300 OR 60?"
+   },
+   {
+    "image": "07_trap",
+    "photo": "river",
+    "cam": [
+     [
+      0.18,
+      0.55,
+      1.0
+     ],
+     [
+      0.24,
+      0.64,
+      0.55
+     ]
+    ],
+    "say": "So they built a cage. Nine metres long. About one tonne. Gustave came to look. And he stayed outside.",
+    "tag": "THE TRAP"
+   },
+   {
+    "image": "08_storm",
+    "photo": "swimmer",
+    "cam": [
+     [
+      0.62,
+      0.42,
+      1.0
+     ],
+     [
+      0.56,
+      0.37,
+      0.65
+     ]
+    ],
+    "say": "In the final week, they put a live goat inside. That night, a storm hit. And the hidden camera went dark.",
+    "tag": "THE LAST CHANCE",
+    "grade": "night",
+    "fx": [
+     "rain",
+     "lightning"
+    ]
+   },
+   {
+    "image": "09_morning",
+    "photo": "lake",
+    "cam": [
+     [
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      0.42,
+      0.55,
+      0.75
+     ]
+    ],
+    "say": "In the morning, the cage was half under water. The goat was gone. And there was no Gustave.",
+    "tag": "THE NEXT MORNING",
+    "grade": "dawn"
+   },
+   {
+    "image": "10_rumour",
+    "photo": "mudbank",
+    "cam": [
+     [
+      0.19,
+      0.5,
+      1.0
+     ],
+     [
+      0.12,
+      0.5,
+      0.6
+     ]
+    ],
+    "say": "He was seen again in two thousand nine. Ten years later, a travel writer was told he had been killed. No photo. No proof.",
+    "tag": "STILL ALIVE?"
+   },
+   {
+    "image": "11_open",
+    "photo": "swimmer",
+    "cam": [
+     [
+      0.45,
+      0.45,
+      1.0
+     ],
+     [
+      0.55,
+      0.38,
+      0.45
+     ]
+    ],
+    "say": "So maybe Gustave is dead. Or maybe, somewhere in that dark water, a very old crocodile is still watching.",
+    "tag": "CASE OPEN"
+   }
+  ],
+  "sources": [
+   "National Geographic Adventure, March 2005 (Michael McRae) and 16 March 2009 (sighting)",
+   "Mental Floss: The Killer Crocodile That Haunted the Waters of Burundi",
+   "IFLScience: Is Gustave the killer croc dead?",
+   "Capturing the Killer Croc (documentary, 2004)",
+   "Wikipedia: Gustave (crocodile), incl. Travel Africa Magazine 2019 (reported killed, unverified)"
+  ]
  }
 }
