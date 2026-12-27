@@ -51,6 +51,11 @@ class Seg:
     think: float = 0.0            # seconds into the round when the answer appears
 
 
+def claim_bottom(lines: int) -> int:
+    """First pixel row under a true/false claim; the animal's head starts here."""
+    return 330 + 112 * (lines - 1) + 75
+
+
 class Quiz:
     def __init__(self, key: str):
         self.key, self.d = key, load(key)
@@ -149,7 +154,7 @@ class Quiz:
         done = u >= s.think
         for j, k in enumerate(r["pair"]):
             i = r.get("photos", [0, 0])[j]
-            im = M.shot(k, i, W, H // 2, 1.05 + 0.02 * u).convert("RGBA")
+            im = M.shot_below(k, i, W, H // 2, 200 if j else 350, 1.05 + 0.02 * u, 0 if j else 190).convert("RGBA")
             win = vals[j] == max(vals)
             if done and not win:
                 g = im.convert("L").convert("RGBA")
@@ -157,12 +162,13 @@ class Quiz:
             slide = (1 - M.ease_out(M.clamp(u / 0.35))) * W * (-1 if j else 1)
             c.paste(im, (int(slide), j * H // 2))
             y = 1080 if j else 840
-            M.paste(c, M.text_fit(name(k).upper(), 96, 860), W / 2, y if j else 830, alpha=M.clamp(u / 0.4))
+            if not done:                 # the number takes the place of the name, never on a face
+                M.paste(c, M.text_fit(name(k).upper(), 96, 860), W / 2, y if j else 830, alpha=M.clamp(u / 0.4))
             if done:
                 a = self.db[k]
                 q = M.ease_out(M.clamp((u - s.think) / 0.8))
                 v = f"{'~' if f in a['uncertain'] else ''}{vals[j] * q:,.0f} {UNIT[f][1]}"
-                self.answer(c, v, u - s.think, GREEN if win else RED, 1560 if j else 520)
+                self.answer(c, v, u - s.think, GREEN if win else RED, y if j else 855)
         d = ImageDraw.Draw(c)
         d.rectangle((0, H // 2 - 6, W, H // 2 + 6), fill=(255, 255, 255, 255))
         if not done:
@@ -171,10 +177,11 @@ class Quiz:
 
     def _truefalse(self, r, u, s):
         k, i = r["animal"], r.get("photo", 0)
-        c = M.shot(k, i, W, H, 1.03 + 0.012 * u).convert("RGBA")
+        lines = wrap(r["claim"], 84, 940)
+        c = M.shot_below(k, i, W, H, claim_bottom(len(lines)), 1.03 + 0.012 * u).convert("RGBA")
         c.alpha_composite(M.gradient(900, 0.75, 0.0), (0, 0))
         c.alpha_composite(M.gradient(800, 0.0, 0.8), (0, H - 800))
-        for j, ln in enumerate(wrap(r["claim"], 84, 940)):
+        for j, ln in enumerate(lines):
             M.paste(c, M.text_fit(ln, 84, 960), W / 2, 330 + 112 * j, alpha=M.clamp((u - 0.1 * j) / 0.25))
         if u < s.think:
             for x, lab, col in ((285, "TRUE", GREEN), (795, "FALSE", RED)):
@@ -182,10 +189,10 @@ class Quiz:
                 M.paste(c, M.text(lab, 88, shadow=False), x, 1710)
         else:
             t = u - s.think
-            M.paste(c, M.text("TRUE" if r["true"] else "FALSE", 230, GREEN if r["true"] else RED, stroke=16), W / 2, 1180,
+            M.paste(c, M.text("TRUE" if r["true"] else "FALSE", 230, GREEN if r["true"] else RED, stroke=16), W / 2, 1480,
                     scale=2.2 - 1.2 * M.ease_out(M.clamp(t / 0.22)), angle=8, alpha=M.clamp(t / 0.12))
             for j, ln in enumerate(wrap(r["why"], 64, 940)):
-                M.paste(c, M.text_fit(ln, 64, 960), W / 2, 1480 + 86 * j, alpha=M.clamp((t - 0.35) / 0.25))
+                M.paste(c, M.text_fit(ln, 64, 960), W / 2, 1670 + 86 * j, alpha=M.clamp((t - 0.35) / 0.25))
         return c
 
     # ------------------------------------------------------------------ sound

@@ -132,6 +132,13 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   `python3 story.py jaguar_leopard` → `out/videos/diff_jaguar_leopard.mp4`. The user also likes "Why X are more dangerous than Y"
   with moving footage: only with freely licensed clips (Commons has few; Pexels gives no new API keys now; Pixabay needs a free key).
 
+## Footage videos (format 7)
+- "Why jaguars are scarier than lions" (user, 2026-12-27, after a FleshlyPaws short with 13M views): narrated, moving clips.
+  Entry in `stories.json` with `"format": "clip"` and `shots` per scene (clip id in `clips.json`, start second) → `clip_<key>.mp4`.
+- Footage: Pixabay (Content License, free for commercial use; authors are credited in the description). `pixabay.py "male lion"` adds
+  search results to `clips.json`; needs `PIXABAY_API_KEY` (in the environment settings, seen by new sessions only; never print it).
+  Download slowly: bursts give 429. Look at frames first: heads in view, no black bars, no wounds. Portrait clips are the sharpest.
+
 ## Quizzes (format 5)
 - `wiewint/quiz.py` + `wiewint/quizzes.json`: three games: `zoom` (guess the animal from a close-up), `versus`
   (heavier/faster/harder bite, numbers from `animals.json`), `truefalse` (spoken claims, with `sources`). > 60 s.
@@ -140,6 +147,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 ## Framing (user, 2026-12-27: "photos are cropped very badly, sometimes the head is missing")
 - The whole head must be in view in every shot. Every photo has a hand-read head box in `montage.HEADS`; always draw photos with
   `montage.shot()`, never with a bare `cover()`. A new photo needs a box (`tests/test_framing.py` checks all). Keep numbers off heads.
+- Text never covers a head either: quizzes use `montage.shot_below()` (free strips for the claim, name and number). In a contact sheet
+  check both: is the whole head in view, and is it free of text?
 - Zoom quizzes start on `at` (a point on the animal, never background) and end on the head. Look at the stills before rendering.
 
 ## YouTube upload

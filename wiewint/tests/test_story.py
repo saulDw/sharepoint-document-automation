@@ -16,7 +16,10 @@ def test_story_is_complete(key):
     for s in d["scenes"]:
         if "duo" in s:                                # two real photos, one above the other
             assert s["say"] and len(s["duo"]) == 2
-            assert all(p["photo"] in d["photos"] and p["label"] and len(p["cam"]) == 2 for p in s["duo"])
+            assert all(("clip" in p or p["photo"] in d["photos"]) and p["label"] and len(p["cam"]) == 2 for p in s["duo"])
+            continue
+        if "shots" in s:                              # moving footage
+            assert s["say"] and all({"clip", "at"} <= set(p) for p in s["shots"])
             continue
         if "photo" in s:                              # real photo with a camera path
             assert s["say"] and s["photo"] in d["photos"] and len(s["cam"]) == 2
@@ -54,3 +57,22 @@ def test_camera_box_stays_inside_the_photo():
 def test_photo_story_does_not_claim_ai_pictures():
     txt = story.description(STORIES["gustave"])
     assert "AI" not in txt and "Real photos" in txt
+
+
+def test_footage_scenes_use_known_clips_and_credit_them():
+    cat = json.loads((story.HERE / "clips.json").read_text())
+    for key, d in json.loads((story.HERE / "stories.json").read_text()).items():
+        shots = story.all_shots(d)
+        for q in shots:
+            assert q["at"] + 2 <= cat[q["clip"]]["duration"], (key, q)
+        if shots:
+            assert cat[shots[0]["clip"]]["page"] in story.description(d, key)
+
+
+def test_a_shot_never_runs_past_its_clip():
+    """A clip that is too short freezes on its last frame: about 3 s per shot, 6.5 s in a duo."""
+    cat = json.loads((story.HERE / "clips.json").read_text())
+    for key, d in STORIES.items():
+        for s in d["scenes"]:
+            for q in s.get("shots", []) + [p for p in s.get("duo", []) if "clip" in p]:
+                assert q["at"] + (6.5 if "duo" in s else 3) <= cat[q["clip"]]["duration"], (key, s["image"], q)

@@ -9,6 +9,7 @@ background; both move on their own (camera push, breathing, gliding, wing beats)
     python3 story.py godwit                 # out/videos/story_godwit.mp4 + .txt
 Stories with real photos instead (`photos` in stories.json: name -> Wikimedia Commons title) use `photo` + `cam` per
 scene: the camera moves from one [centre x, centre y, height] box (fractions of the photo) to another.
+Moving footage: `shots` per scene, each {"clip": id in clips.json, "at": second, "cam": optional}; hard cuts in between.
 Pictures live in assets/story/<key>/<image>.png (not committed; prompts are in stories.json).
 """
 from __future__ import annotations
@@ -46,7 +47,7 @@ def pic(key: str, image: str) -> Path:
 
 
 def missing(key: str) -> list[str]:
-    return [s["image"] for s in load(key)["scenes"] if "src" not in s and not {"photo", "duo"} & set(s) and not pic(key, s["image"]).exists()]
+    return [s["image"] for s in load(key)["scenes"] if "src" not in s and not {"photo", "duo", "shots"} & set(s) and not pic(key, s["image"]).exists()]
 
 
 # ----------------------------------------------------------------------------- pictures
@@ -105,7 +106,7 @@ def cut(key: str):
     from rembg import new_session, remove
     ses = new_session("isnet-general-use")
     for s in load(key)["scenes"]:
-        if "photo" in s or "duo" in s:
+        if {"photo", "duo", "shots"} & set(s):
             continue
         p = pic(key, s.get("src", s["image"]))        # `src`: another shot (crop) of an earlier picture
         fg, bg = pic(key, s["image"] + "_fg"), pic(key, s["image"] + "_bg")
@@ -213,20 +214,75 @@ def cam_box(cam, p: float, w: int, h: int, ratio: float = W / H) -> tuple[float,
 DUO = ((0, 900), (1060, 860))       # difference videos: top and bottom photo (y, height); the captions go between them
 
 
+# ----------------------------------------------------------------------------- moving footage (clips.json, see pixabay.py)
+CLIPS = HERE / "assets" / "clips"
+SHOT_MAX = 7.0                      # seconds of footage unpacked per shot
+FULL = [[0.5, 0.5, 1], [0.5, 0.5, 1]]
+
+
+def all_shots(d: dict) -> list[dict]:
+    return [q for s in d["scenes"] for q in s.get("shots", []) + [p for p in s.get("duo", []) if "clip" in p]]
+
+
+def shot_dir(q: dict) -> Path:
+    return CLIPS / "frames" / f"{q['clip']}_{q['at']}"
+
+
+def fetch_clips(d: dict):
+    """Download the clips a video uses (slowly: Pixabay answers 429 to bursts) and unpack the used seconds."""
+    import time
+    import requests
+    cat = json.loads((HERE / "clips.json").read_text()) if all_shots(d) else {}
+    CLIPS.mkdir(parents=True, exist_ok=True)
+    for q in all_shots(d):
+        p = CLIPS / f"{q['clip']}.mp4"
+        if not p.exists():
+            r = requests.get(cat[q["clip"]]["url"], headers={"User-Agent": "animal-video-montage/1.0"}, timeout=90)
+            r.raise_for_status()
+            p.write_bytes(r.content)
+            time.sleep(2)
+        if not shot_dir(q).exists():
+            shot_dir(q).mkdir(parents=True)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(q["at"]), "-t", str(SHOT_MAX), "-i", str(p),
+                            "-vf", f"fps={FPS}", "-q:v", "3", str(shot_dir(q) / "%04d.jpg")], check=True)
+
+
+@lru_cache(maxsize=64)
+def shot_len(folder: Path) -> int:
+    return len(list(folder.glob("*.jpg")))
+
+
+def clip_view(q: dict, t: float, dur: float, H: int = H) -> np.ndarray:
+    n = min(int(t * FPS) + 1, shot_len(shot_dir(q)))
+    im = cv2.imread(str(shot_dir(q) / f"{n:04d}.jpg"))[..., ::-1]
+    return framed(im, q.get("cam", FULL), min(t / dur, 1), H)
+
+
+def shots_view(s: dict, t: float, dur: float) -> np.ndarray:
+    """The shots of a scene share its time equally, with hard cuts."""
+    each = dur / len(s["shots"])
+    i = min(int(t / each), len(s["shots"]) - 1)
+    return clip_view(s["shots"][i], t - i * each, each)
+
+
 def duo_view(key: str, s: dict, t: float, dur: float) -> np.ndarray:
     img = np.full((H, W, 3), 14, np.float32)
     for part, (y, h) in zip(s["duo"], DUO):
-        img[y:y + h] = photo_view(key, part, t, dur, h)
+        img[y:y + h] = clip_view(part, t, dur, h) if "clip" in part else photo_view(key, part, t, dur, h)
     return img
 
 
-def photo_view(key: str, s: dict, t: float, dur: float, H: int = H) -> np.ndarray:
-    im = photo_pixels(key, s["photo"])
-    x, y, bh = cam_box(s["cam"], min(t / dur, 1), im.shape[1], im.shape[0], W / H)
+def framed(im: np.ndarray, cam, p: float, H: int = H) -> np.ndarray:
+    """The part of a photo or video frame inside the moving camera box, scaled to W x H."""
+    x, y, bh = cam_box(cam, p, im.shape[1], im.shape[0], W / H)
     z = H / bh
     m = np.array([[z, 0, W / 2 - z * x], [0, z, H / 2 - z * y]])
-    img = cv2.warpAffine(im, m, (W, H), flags=cv2.INTER_CUBIC if z > 1 else cv2.INTER_AREA,
-                         borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    return cv2.warpAffine(im, m, (W, H), flags=cv2.INTER_CUBIC if z > 1 else cv2.INTER_AREA,
+                          borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+
+
+def photo_view(key: str, s: dict, t: float, dur: float, H: int = H) -> np.ndarray:
+    img = framed(photo_pixels(key, s["photo"]), s["cam"], min(t / dur, 1), H)
     if s.get("grade") == "night":
         grey = img.mean(axis=2, keepdims=True)
         img = (0.45 * img + 0.55 * grey) * np.array((0.44, 0.58, 0.80), np.float32)
@@ -242,6 +298,8 @@ def scene_image(key: str, s: dict, t: float, dur: float) -> np.ndarray:
     """RGB float image of scene s at t seconds."""
     if "duo" in s:
         return duo_view(key, s, t, dur)
+    if "shots" in s:
+        return shots_view(s, t, dur)
     if "photo" in s:
         return add_fx(photo_view(key, s, t, dur), s.get("fx", []), t)
     bg, fg, (cx, cy, foot) = layers(key, s["image"])
@@ -435,6 +493,11 @@ def description(d: dict, key: str | None = None) -> str:
                "Voice: Kokoro TTS.\n\nPhotos (cropped, colours changed):\n"
                + "\n".join(f'- "{x["title"].removeprefix("File:")}" by {x["author"] or "unknown"} ({x["page"]}), {x["license"]}'
                            for x in cred.values()) + "\nThis video is licensed CC BY-SA 4.0.")
+    if all_shots(d):
+        cat = json.loads((HERE / "clips.json").read_text())
+        used = dict.fromkeys(q["clip"] for q in all_shots(d))
+        how = ("Script and editing by us. Voice: Kokoro TTS.\n\nFootage from Pixabay (Pixabay Content License):\n"
+               + "\n".join(f"- {cat[k]['user']}: {cat[k]['page']}" for k in used))
     return (f"{d['title']}\n\n{d['summary']}\n\nSources:\n" + "\n".join(f"- {s}" for s in d["sources"])
             + f"\n\n{how}\n\n" + " ".join("#" + h for h in d["hashtags"]) + "\n")
 
@@ -458,6 +521,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     OUT.mkdir(parents=True, exist_ok=True)
     fetch_photos(a.key)
+    fetch_clips(load(a.key))
     if a.pictures:
         generate(a.key)
         return

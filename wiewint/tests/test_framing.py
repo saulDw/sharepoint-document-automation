@@ -34,3 +34,17 @@ def test_zoom_quiz_looks_at_the_animal():
     for d in json.loads((HERE / "quizzes.json").read_text()).values():
         for r in d["rounds"] if d["mode"] == "zoom" else []:
             assert len(r["at"]) == 2
+
+
+@pytest.mark.parametrize("key,r", [(k, r) for k, d in json.loads((HERE / "quizzes.json").read_text()).items()
+                                   for r in d["rounds"] if d["mode"] == "truefalse"])
+def test_a_claim_never_covers_a_head(key, r):
+    """The photo starts under the claim, and holds the whole head there."""
+    Q = pytest.importorskip("quiz")
+    top = Q.claim_bottom(len(Q.wrap(r["claim"], 84, 940)))
+    sp, i = r["animal"], r.get("photo", 0)
+    if not photos.path(sp, i).exists():
+        pytest.skip("photo not downloaded")
+    s, _, y = M.view(sp, i, 1080, 1920 - top, 1.1)
+    ih = M.photo(sp, i).size[1]
+    assert (M.head(sp, i)[1] * ih - y) * s >= -1

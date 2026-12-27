@@ -350,6 +350,16 @@ def shot(species: str, i: int, w: int, h: int, zoom=1.0, flip=False, at=None) ->
     return Image.composite(out, _blurred(species, i, w, h, flip), Image.fromarray((m * 255).astype(np.uint8)))
 
 
+def shot_below(species: str, i: int, w: int, h: int, top: int, zoom=1.0, bottom=0) -> Image.Image:
+    """Like shot(), but the first `top` and last `bottom` pixels stay free for text: the whole head is in between."""
+    n = h - top - bottom
+    low = shot(species, i, w, n, zoom).convert("RGB")
+    out = _blurred(species, i, w, h, False).convert("RGB").copy()
+    a = np.clip(np.minimum(np.arange(n), n - np.arange(n) if bottom else n) / 50.0, 0, 1) * 255
+    out.paste(low, (0, top), Image.fromarray(np.repeat(a[:, None], w, axis=1).astype(np.uint8)))
+    return out
+
+
 @functools.lru_cache(None)
 def gradient(h: int, top: float, bottom: float, w: int = W) -> Image.Image:
     """Black overlay whose opacity runs from top to bottom (0..1)."""

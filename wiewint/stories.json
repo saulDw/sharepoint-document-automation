@@ -1224,5 +1224,237 @@
    "BBC Discover Wildlife: Which big cat has the strongest bite? (Hartstone-Rose et al.; relative to body size)",
    "Natural Habitat Adventures: Jaguars, leopards and black panthers"
   ]
+ },
+ "jaguar_lion": {
+  "format": "clip",
+  "title": "Why jaguars are scarier than lions",
+  "structure": "challenger against the king: the king wins the first rounds, the challenger turns it around, then a twist about people",
+  "summary": "The lion is bigger and has a pride. But pound for pound, the jaguar has something no other big cat has.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "jaguar",
+   "lion",
+   "bigcats",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_hook",
+    "shots": [
+     {
+      "clip": "264353",
+      "at": 3
+     },
+     {
+      "clip": "264376",
+      "at": 6.6
+     }
+    ],
+    "say": "Everybody calls the lion the king. But pound for pound, this cat is scarier."
+   },
+   {
+    "image": "02_size",
+    "duo": [
+     {
+      "clip": "264353",
+      "at": 0.3,
+      "cam": [
+       [
+        0.5,
+        0.33,
+        0.42
+       ],
+       [
+        0.52,
+        0.24,
+        0.42
+       ]
+      ],
+      "label": "LION",
+      "value": "~190 KG"
+     },
+     {
+      "clip": "264375",
+      "at": 18,
+      "cam": [
+       [
+        0.5,
+        0.44,
+        0.45
+       ],
+       [
+        0.5,
+        0.44,
+        0.44
+       ]
+      ],
+      "label": "JAGUAR",
+      "value": "~100 KG"
+     }
+    ],
+    "say": "Round one goes to the lion. A big male weighs about twice as much as a big jaguar."
+   },
+   {
+    "image": "03_pride",
+    "shots": [
+     {
+      "clip": "264349",
+      "at": 6
+     },
+     {
+      "clip": "215936",
+      "at": 0.3
+     }
+    ],
+    "tag": "LION",
+    "say": "The lion also has a gang. Lions that hunt together catch their prey almost twice as often as a lion alone."
+   },
+   {
+    "image": "04_alone",
+    "shots": [
+     {
+      "clip": "172331",
+      "at": 9,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        0.84
+       ],
+       [
+        0.58,
+        0.5,
+        0.8
+       ]
+      ]
+     },
+     {
+      "clip": "111240",
+      "at": 7.6,
+      "cam": [
+       [
+        0.56,
+        0.5,
+        1
+       ],
+       [
+        0.56,
+        0.48,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "say": "The jaguar has nobody. No pride. No backup. It hunts alone. So it needs a better weapon."
+   },
+   {
+    "image": "05_bite",
+    "shots": [
+     {
+      "clip": "264375",
+      "at": 8
+     },
+     {
+      "clip": "264377",
+      "at": 5.5
+     }
+    ],
+    "say": "And here it is. For its size, the jaguar has the strongest bite of all the big cats."
+   },
+   {
+    "image": "06_skull",
+    "shots": [
+     {
+      "clip": "264360",
+      "at": 0.2
+     },
+     {
+      "clip": "264376",
+      "at": 8
+     }
+    ],
+    "say": "Most big cats go for the throat. The jaguar often bites straight through the skull."
+   },
+   {
+    "image": "07_water",
+    "shots": [
+     {
+      "clip": "172331",
+      "at": 6,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        0.84
+       ],
+       [
+        0.58,
+        0.5,
+        0.8
+       ]
+      ]
+     },
+     {
+      "clip": "172331",
+      "at": 12.5,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        0.84
+       ],
+       [
+        0.58,
+        0.5,
+        0.8
+       ]
+      ]
+     }
+    ],
+    "tag": "JAGUAR",
+    "say": "You think you are safe in the water? Think again. Jaguars are strong swimmers. They even hunt caimans, the cousins of alligators."
+   },
+   {
+    "image": "08_twist",
+    "shots": [
+     {
+      "clip": "215936",
+      "at": 10.4
+     },
+     {
+      "clip": "264353",
+      "at": 4
+     }
+    ],
+    "say": "But here is the twist. If you are a human, you should fear the lion. Jaguar attacks on people are much rarer."
+   },
+   {
+    "image": "09_end",
+    "shots": [
+     {
+      "clip": "264358",
+      "at": 7.5
+     },
+     {
+      "clip": "264377",
+      "at": 6.4
+     }
+    ],
+    "say": "So the lion can keep the crown. The jaguar? The jaguar is the assassin."
+   }
+  ],
+  "sources": [
+   "National Geographic: Jaguar (largest cat in the Americas, strong swimmer, bite relative to size)",
+   "Live Science: Jaguar facts (weight); lion weight: see our animals.json sources",
+   "PBS: How do lions hunt? (about 30% success together, 17-19% alone)",
+   "BBC Discover Wildlife: Which big cat has the strongest bite? (relative to body size)",
+   "Popular Science: 10 most powerful animal bites (skull bite)",
+   "Preprint, EcoEvoRxiv 10338: Jaguar attacks on humans in the Brazilian Amazon, 1950-2025"
+  ]
  }
 }
