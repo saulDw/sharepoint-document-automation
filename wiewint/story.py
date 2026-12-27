@@ -211,7 +211,7 @@ def cam_box(cam, p: float, w: int, h: int, ratio: float = W / H) -> tuple[float,
     return min(max(x * w, bw / 2), w - bw / 2), min(max(y * h, bh / 2), h - bh / 2), bh
 
 
-DUO = ((0, 900), (1060, 860))       # difference videos: top and bottom photo (y, height); the captions go between them
+DUO = ((0, 900), (1150, 770))                 # y and height of the two pictures; the strip between holds caption and label
 
 
 # ----------------------------------------------------------------------------- moving footage (clips.json, see pixabay.py)
@@ -392,10 +392,10 @@ class Story:
         g = self.segs[i]
         for words, a, b in voice.chunks(g.line.words, 4):
             if a <= u - LEAD < b + 0.12:
-                M.paste(canvas, M.text_fit(words, 84, 960, stroke=6), W / 2, 980 if "duo" in g.scene else 1500,
+                M.paste(canvas, M.text_fit(words, 84, 960, stroke=6), W / 2, 958 if "duo" in g.scene else 1500,
                         scale=0.9 + 0.1 * M.clamp((u - LEAD - a) / 0.12))
                 break
-        for part, y in zip(g.scene.get("duo", []), (790, 1170)):       # name (and a number) next to the divider
+        for part, y in zip(g.scene.get("duo", []), (790, 1084)):       # name (and a number): never on the head of the lower animal
             lab = M.text(part["label"], 64, M.GOLD, shadow=False)
             val = M.text(part["value"], 64, shadow=False) if "value" in part else None
             w = lab.width + (val.width + 40 if val else 0)

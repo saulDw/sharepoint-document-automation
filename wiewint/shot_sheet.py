@@ -26,7 +26,7 @@ for key in sys.argv[2:]:
     jobs=[]
     for i,s in enumerate(D[key]["scenes"],1):
         for q in s.get("shots",[]): jobs+= [(key,i,q,False,.2,0,1920),(key,i,q,False,2.8,.9,1920)]
-        for n,q in enumerate(s.get("duo",[])): jobs+=[(key,i,q,True,.2,0,900 if n==0 else 860),(key,i,q,True,5.5,.9,900 if n==0 else 860)]
+        for n,q in enumerate(s.get("duo",[])): jobs+=[(key,i,q,True,.2,0,story.DUO[n][1]),(key,i,q,True,5.5,.9,story.DUO[n][1])]
     with ThreadPoolExecutor(4) as ex: T=list(ex.map(tile,jobs))
     W=1960;x=y=0;h=0;sheet=Image.new("RGB",(W,1500))
     for a,b in zip(jobs,T):

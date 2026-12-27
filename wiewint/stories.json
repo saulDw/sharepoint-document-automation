@@ -8804,7 +8804,6 @@
       "value": "EAR FLAPS"
      }
     ],
-    "tag": "CHECK 1",
     "say": "Check one. The ears. A sea lion has small ear flaps, that you can see. A true seal only has a little hole."
    },
    {
@@ -8924,7 +8923,6 @@
       "value": "BARKS"
      }
     ],
-    "tag": "CHECK 3",
     "say": "Check three. The noise. Sea lions bark, loudly. Seals are much quieter. They mostly grunt."
    },
    {
