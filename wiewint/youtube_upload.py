@@ -142,7 +142,7 @@ def promote(stories: list[str], posted: dict[str, str], slots: list[str], gap_h:
 
     slots: all publish times from the first allowed one on, reaching past the end of the queue.
     A story takes the first slot that is empty or held by a ranking or a fight, at least gap_h away from
-    other stories; the displaced video moves to the first empty slot after the whole queue.
+    others of its own format; the displaced video moves to the first empty slot after the whole queue.
     """
     plan, out = dict(posted), []
     for s in stories:
@@ -150,7 +150,7 @@ def promote(stories: list[str], posted: dict[str, str], slots: list[str], gap_h:
             held = [n for n, u in plan.items() if u == t]
             if any(fmt_of(n) not in ("pop", "fight") for n in held):
                 continue
-            if any(fmt_of(n) == "story" and abs(_hours(t, u)) < gap_h for n, u in plan.items()):
+            if any(fmt_of(n) == fmt_of(s) and abs(_hours(t, u)) < gap_h for n, u in plan.items()):
                 continue
             old = held[0] if held else None
             new = next(u for u in slots if u > max(plan.values())) if old else None
@@ -286,7 +286,7 @@ def replace(token: str, name: str, state: dict):
 
 def promote_stories(args):
     state = load_state()
-    todo = {v.name: v for v in queue() if fmt_of(v.name) == "story"}
+    todo = {v.name: v for v in queue() if fmt_of(v.name) in ("story", "diff")}
     if not todo:
         return print("no new stories")
     posted = {k: x["publishAt"] for k, x in state.items() if x.get("publishAt")}
