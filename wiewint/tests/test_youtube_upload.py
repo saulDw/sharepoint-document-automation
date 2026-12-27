@@ -65,3 +65,11 @@ def test_replace_swaps_without_two_scheduled(monkeypatch, tmp_path):
     Y.replace("tok", "b.mp4", st)
     assert log == [("up", None), ("OLD", None), ("NEW", "2099-01-01T05:00:00Z")]
     assert st["a.mp4"]["id"] == "NEW" and st["a.mp4"]["old"] == ["OLD"] and st["b.mp4"]["id"] == "PUB"
+
+
+def test_cleanup_only_takes_replaced_private_undated_uploads():
+    live = {"new": {"privacyStatus": "private", "publishAt": "t"}, "a": {"privacyStatus": "private"},
+            "b": {"privacyStatus": "public"}, "c": {"privacyStatus": "private", "publishAt": "t"}}
+    assert Y.deletable({"id": "new", "old": ["a", "b", "c", "gone"]}, live) == ["a"]
+    assert Y.deletable({"id": "a", "old": ["a"]}, live) == []          # the current version is not scheduled: keep all
+    assert Y.deletable({"id": "new"}, live) == []

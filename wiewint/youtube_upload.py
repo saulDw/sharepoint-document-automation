@@ -284,6 +284,35 @@ def replace(token: str, name: str, state: dict):
     print(f"replaced {name} -> {x['id']}  ({x['publishAt']})", flush=True)
 
 
+def deletable(entry: dict, live: dict[str, dict]) -> list[str]:
+    """Replaced uploads of one video that may go: private and undated, and the new version is scheduled or public."""
+    now = live.get(entry["id"])
+    if not now or not (now.get("publishAt") or now["privacyStatus"] == "public"):
+        return []
+    return [i for i in entry.get("old", []) if i != entry["id"] and i in live
+            and live[i]["privacyStatus"] == "private" and "publishAt" not in live[i]]
+
+
+def cleanup(token: str, state: dict, dry: bool = False):
+    """Delete our own replaced uploads (the user's request, 2026-12-27). Never touches anything that is not in `old`."""
+    url, h = "https://www.googleapis.com/youtube/v3/videos", {"Authorization": f"Bearer {token}"}
+    ids = [i for x in state.values() for i in [x["id"], *x.get("old", [])]]
+    live = {}
+    for n in range(0, len(ids), 50):
+        q = requests.get(url, params={"part": "status", "id": ",".join(ids[n:n + 50])}, headers=h, timeout=30)
+        q.raise_for_status()
+        live.update({v["id"]: v["status"] for v in q.json()["items"]})
+    for name, x in state.items():
+        for i in deletable(x, live):
+            if not dry:
+                q = requests.delete(url, params={"id": i}, headers=h, timeout=30)
+                if q.status_code != 204:
+                    raise RuntimeError(f"delete {i}: {q.status_code} {q.text[:300]}")
+                x["old"].remove(i)
+                save_state(state)
+            print(("would delete" if dry else "deleted"), i, name, flush=True)
+
+
 def promote_stories(args):
     state = load_state()
     todo = {v.name: v for v in queue() if fmt_of(v.name) in ("story", "diff", "clip")}
@@ -308,14 +337,14 @@ def promote_stories(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["auth", "plan", "upload", "promote", "replace"])
+    ap.add_argument("cmd", choices=["auth", "plan", "upload", "promote", "replace", "cleanup"])
     ap.add_argument("names", nargs="*", help="replace: re-rendered videos, e.g. quiz_truth1.mp4")
     ap.add_argument("--start", help="first publish time, local, e.g. 2026-12-14T18:00")
     ap.add_argument("--tz", default="Europe/Brussels")
     ap.add_argument("--every", type=float, default=24, help="hours between posts")
     ap.add_argument("--limit", type=int, default=6, help="max videos this run (API quota: ~6 uploads/day)")
     ap.add_argument("--mix", action="store_true", help="fill the free slots from --start on, alternating formats")
-    ap.add_argument("--dry-run", action="store_true", help="promote: only show the moves")
+    ap.add_argument("--dry-run", action="store_true", help="promote, cleanup: only show what would happen")
     args = ap.parse_args(argv)
     if args.cmd == "auth":
         return auth()
@@ -324,6 +353,8 @@ def main(argv=None):
         for n in args.names:
             replace(token, n, state)
         return
+    if args.cmd == "cleanup":
+        return cleanup(access_token(), load_state(), args.dry_run)
     if args.cmd == "promote":
         return promote_stories(args)
     if args.mix:
