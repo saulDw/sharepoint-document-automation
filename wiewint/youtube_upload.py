@@ -142,7 +142,7 @@ def promote(stories: list[str], posted: dict[str, str], slots: list[str], gap_h:
 
     slots: all publish times from the first allowed one on, reaching past the end of the queue.
     A story takes the first slot that is empty or held by a ranking or a fight, at least gap_h away from
-    others of its own format; the displaced video moves to the first empty slot after the whole queue.
+    others of its own format (24 h for another quiz game); the displaced video moves to the first empty slot after the whole queue.
     """
     plan, out = dict(posted), []
     for s in stories:
@@ -150,7 +150,8 @@ def promote(stories: list[str], posted: dict[str, str], slots: list[str], gap_h:
             held = [n for n, u in plan.items() if u == t]
             if any(fmt_of(n) not in ("pop", "fight") for n in held):
                 continue
-            if any(fmt_of(n) == fmt_of(s) and abs(_hours(t, u)) < gap_h for n, u in plan.items()):
+            if any(abs(_hours(t, u)) < (gap_h if fmt_of(n) == fmt_of(s) else 24 if family(n) == family(s) else 0)
+                   for n, u in plan.items()):
                 continue
             old = held[0] if held else None
             new = next(u for u in slots if u > max(plan.values())) if old else None
@@ -316,12 +317,15 @@ def cleanup(token: str, state: dict, dry: bool = False):
 def promote_stories(args):
     state = load_state()
     todo = {v.name: v for v in queue() if fmt_of(v.name) in ("story", "diff", "clip")}
+    if args.names:                               # these videos (any format), in this order
+        new = {v.name: v for v in queue()}
+        todo = {n: new[n] for n in args.names if n in new}
     if not todo:
         return print("no new stories")
     posted = {k: x["publishAt"] for k, x in state.items() if x.get("publishAt")}
     soon = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ")
     slots = [t for t in schedule(400, args.start, args.tz, args.every) if t > soon]
-    moves = promote(list(todo), posted, slots)[: args.limit]
+    moves = promote(list(todo), posted, slots, args.gap)[: args.limit]
     token = None if args.dry_run else access_token()
     for story, t, old, new in moves:
         if token and old:                        # first free the slot, then fill it; a gap is refilled by a rerun
@@ -338,10 +342,11 @@ def promote_stories(args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["auth", "plan", "upload", "promote", "replace", "cleanup"])
-    ap.add_argument("names", nargs="*", help="replace: re-rendered videos, e.g. quiz_truth1.mp4")
+    ap.add_argument("names", nargs="*", help="replace: re-rendered videos, e.g. quiz_truth1.mp4; promote: which, in order")
     ap.add_argument("--start", help="first publish time, local, e.g. 2026-12-14T18:00")
     ap.add_argument("--tz", default="Europe/Brussels")
     ap.add_argument("--every", type=float, default=24, help="hours between posts")
+    ap.add_argument("--gap", type=float, default=48, help="promote: hours between two videos of the same format")
     ap.add_argument("--limit", type=int, default=6, help="max videos this run (API quota: ~6 uploads/day)")
     ap.add_argument("--mix", action="store_true", help="fill the free slots from --start on, alternating formats")
     ap.add_argument("--dry-run", action="store_true", help="promote, cleanup: only show what would happen")
