@@ -120,6 +120,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   description when something is dramatized. No closing question or "which animal next?" text: we pick the stories.
 - Never write "no blood"/"no mane" in a picture prompt: the model draws it. Describe what should be there. `layer: "flat"` = whole
   picture without cut-out, `layer: "empty"` = animal painted away.
+- **On hold (2026-12-27):** the first two stories got almost no views (B6 5 in 2 days, Inky 0 in 4 h) while other formats got
+  hundreds. Togo and Wojtek wait in `out/videos/hold/`; find the cause before making or uploading more. Cause unknown.
 - Mix formats: stories, "Who wins?"/FFA, towers, quizzes; never the same format two days in a row.
 
 ## Quizzes (format 5)
