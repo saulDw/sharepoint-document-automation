@@ -56,12 +56,12 @@ def test_promote_story_takes_early_slot_and_moves_the_old_video_to_the_end():
 
 def test_replace_swaps_without_two_scheduled(monkeypatch, tmp_path):
     log = []
-    monkeypatch.setattr(yt, "STATE", tmp_path / "s.json")
-    monkeypatch.setattr(yt, "video_meta", lambda p: {"title": p.name})
-    monkeypatch.setattr(yt, "upload_one", lambda t, p, b: log.append(("up", b["status"].get("publishAt"))) or "NEW")
-    monkeypatch.setattr(yt, "set_publish", lambda t, v, at, scheduled=True: log.append((v, at)))
+    monkeypatch.setattr(Y, "STATE", tmp_path / "s.json")
+    monkeypatch.setattr(Y, "video_meta", lambda p: {"title": p.name})
+    monkeypatch.setattr(Y, "upload_one", lambda t, p, b: log.append(("up", b["status"].get("publishAt"))) or "NEW")
+    monkeypatch.setattr(Y, "set_publish", lambda t, v, at, scheduled=True: log.append((v, at)))
     st = {"a.mp4": {"id": "OLD", "publishAt": "2099-01-01T05:00:00Z"}, "b.mp4": {"id": "PUB", "publishAt": "2020-01-01T05:00:00Z"}}
-    yt.replace("tok", "a.mp4", st)
-    yt.replace("tok", "b.mp4", st)
+    Y.replace("tok", "a.mp4", st)
+    Y.replace("tok", "b.mp4", st)
     assert log == [("up", None), ("OLD", None), ("NEW", "2099-01-01T05:00:00Z")]
     assert st["a.mp4"]["id"] == "NEW" and st["a.mp4"]["old"] == ["OLD"] and st["b.mp4"]["id"] == "PUB"
