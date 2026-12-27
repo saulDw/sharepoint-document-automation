@@ -1456,5 +1456,8417 @@
    "Popular Science: 10 most powerful animal bites (skull bite)",
    "Preprint, EcoEvoRxiv 10338: Jaguar attacks on humans in the Brazilian Amazon, 1950-2025"
   ]
+ },
+ "hippo_trial": {
+  "format": "clip",
+  "title": "Why hippos are scarier than crocodiles",
+  "structure": "courtroom: the harmless-looking defendant, the charges one by one, a surprise witness, the verdict",
+  "summary": "It eats grass and looks like a sofa. So why do even crocodiles get out of its way? We put the hippo on trial.",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "hippo",
+   "crocodile",
+   "africa",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_hippo_trial",
+    "shots": [
+     {
+      "clip": "215533",
+      "at": 14.3,
+      "cam": [
+       [
+        0.57,
+        0.5,
+        1
+       ],
+       [
+        0.57,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "216389",
+      "at": 8.8,
+      "cam": [
+       [
+        0.47,
+        0.5,
+        1
+       ],
+       [
+        0.47,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "This animal eats grass. And still, even crocodiles get out of its way. So let's put it on trial."
+   },
+   {
+    "image": "02_hippo_trial",
+    "shots": [
+     {
+      "clip": "133586",
+      "at": 0,
+      "cam": [
+       [
+        0.28,
+        0.5,
+        1
+       ],
+       [
+        0.28,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "258879",
+      "at": 0.5,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE DEFENDANT",
+    "say": "The defendant. One and a half tonnes. Looks like a sleepy sofa."
+   },
+   {
+    "image": "03_hippo_trial",
+    "shots": [
+     {
+      "clip": "216389",
+      "at": 8.2,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "216242",
+      "at": 17.6,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "CHARGE 1",
+    "say": "Charge number one. The mouth. It can open up to a hundred and fifty degrees."
+   },
+   {
+    "image": "04_hippo_trial",
+    "shots": [
+     {
+      "clip": "204146",
+      "at": 12,
+      "cam": [
+       [
+        0.5,
+        0.55,
+        0.62
+       ],
+       [
+        0.5,
+        0.55,
+        0.595
+       ]
+      ]
+     },
+     {
+      "clip": "216242",
+      "at": 21.5,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "CHARGE 2",
+    "say": "Charge number two. The tusks. They can grow to fifty centimetres. And they are not for eating grass. They are for fighting."
+   },
+   {
+    "image": "05_hippo_trial",
+    "shots": [
+     {
+      "clip": "216242",
+      "at": 6,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.68,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "258877",
+      "at": 0,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "CHARGE 3",
+    "say": "Charge number three. Speeding. On land, a hippo can reach thirty kilometres per hour. Can you?"
+   },
+   {
+    "image": "06_hippo_trial",
+    "shots": [
+     {
+      "clip": "215369",
+      "at": 5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        0.8
+       ],
+       [
+        0.5,
+        0.5,
+        0.768
+       ]
+      ]
+     },
+     {
+      "clip": "215319",
+      "at": 12.5,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "CHARGE 4",
+    "say": "Charge number four. Attacking boats. Hippos defend their piece of river, and they can flip a boat right over."
+   },
+   {
+    "image": "07_hippo_trial",
+    "shots": [
+     {
+      "clip": "215319",
+      "at": 18,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "216389",
+      "at": 2,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE DEFENCE",
+    "say": "The defence says: my client cannot even swim! True. Hippos walk along the bottom. So you may not see it coming."
+   },
+   {
+    "image": "08_hippo_trial",
+    "shots": [
+     {
+      "clip": "215533",
+      "at": 17.4,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "258879",
+      "at": 33,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1
+       ],
+       [
+        0.4,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE WITNESS",
+    "say": "But then, a surprise witness. That famous number, five hundred people killed every year? Nobody can find where it comes from."
+   },
+   {
+    "image": "09_hippo_trial",
+    "shots": [
+     {
+      "clip": "34564",
+      "at": 0.5,
+      "cam": [
+       [
+        0.68,
+        0.5,
+        1
+       ],
+       [
+        0.68,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "34564",
+      "at": 6,
+      "cam": [
+       [
+        0.7,
+        0.5,
+        1
+       ],
+       [
+        0.7,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "The United Nations food agency even thinks that crocodiles now kill more people than hippos do."
+   },
+   {
+    "image": "10_hippo_trial",
+    "shots": [
+     {
+      "clip": "205541",
+      "at": 40,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        0.6
+       ],
+       [
+        0.5,
+        0.5,
+        0.576
+       ]
+      ]
+     },
+     {
+      "clip": "133586",
+      "at": 7,
+      "cam": [
+       [
+        0.28,
+        0.5,
+        1
+       ],
+       [
+        0.28,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE VERDICT",
+    "say": "So, the verdict. The crocodile looks like a killer. The hippo looks like a sofa. And that is exactly why it is scarier."
+   }
+  ],
+  "sources": [
+   "Animal Diversity Web: Hippopotamus amphibius (speed, gape, tusks)",
+   "FAO: Human-wildlife conflict in Africa (crocodiles have probably overtaken hippos)",
+   "IFLScience: Are hippos really that deadly? (origin of the 500 figure is unclear)",
+   "Weight: see our animals.json sources"
+  ]
+ },
+ "tiger_countdown": {
+  "format": "clip",
+  "title": "A tiger saw you ten seconds ago",
+  "structure": "countdown in the second person: ten seconds with a tiger you cannot see, from ten to one",
+  "summary": "Ten seconds in tiger country, counted down. You have not seen it. It has seen you.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "tiger",
+   "bigcats",
+   "india",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_tiger_countdown",
+    "shots": [
+     {
+      "clip": "213130",
+      "at": 0
+     },
+     {
+      "clip": "80796",
+      "at": 9.5,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "10",
+    "say": "Ten. A tiger has already seen you. You have not seen the tiger."
+   },
+   {
+    "image": "02_tiger_countdown",
+    "shots": [
+     {
+      "clip": "173295",
+      "at": 1,
+      "cam": [
+       [
+        0.55,
+        0.62,
+        0.6
+       ],
+       [
+        0.55,
+        0.62,
+        0.576
+       ]
+      ]
+     },
+     {
+      "clip": "145320",
+      "at": 2,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "9",
+    "say": "Nine. You look left. Grass. You look right. Shadows. Its stripes are made for exactly this."
+   },
+   {
+    "image": "03_tiger_countdown",
+    "shots": [
+     {
+      "clip": "244920",
+      "at": 1.2,
+      "cam": [
+       [
+        0.47,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "8",
+    "say": "Eight. It is alone. A tiger does not need a pack."
+   },
+   {
+    "image": "04_tiger_countdown",
+    "shots": [
+     {
+      "clip": "103363",
+      "at": 3,
+      "cam": [
+       [
+        0.47,
+        0.5,
+        1
+       ],
+       [
+        0.47,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "80796",
+      "at": 14,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.72,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "7",
+    "say": "Seven. It weighs as much as three grown men. And you do not hear a thing."
+   },
+   {
+    "image": "05_tiger_countdown",
+    "shots": [
+     {
+      "clip": "145320",
+      "at": 9.6,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "267689",
+      "at": 13,
+      "cam": [
+       [
+        0.38,
+        0.5,
+        1
+       ],
+       [
+        0.38,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "6",
+    "say": "Six. Tigers love to attack from behind. So in India, people once wore a mask on the back of their head. For a while, it seemed to work."
+   },
+   {
+    "image": "06_tiger_countdown",
+    "shots": [
+     {
+      "clip": "143892",
+      "at": 24,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "143892",
+      "at": 26.5,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "5",
+    "say": "Five. The tiger knows that trick too. See the white spots behind its ears? They look like eyes."
+   },
+   {
+    "image": "07_tiger_countdown",
+    "shots": [
+     {
+      "clip": "354038",
+      "at": 0
+     },
+     {
+      "clip": "354038",
+      "at": 4.5
+     }
+    ],
+    "tag": "4",
+    "say": "Four. You run into the river. Bad idea. Tigers are strong swimmers, and they love water."
+   },
+   {
+    "image": "08_tiger_countdown",
+    "shots": [
+     {
+      "clip": "143892",
+      "at": 3,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "103363",
+      "at": 12.5,
+      "cam": [
+       [
+        0.43,
+        0.5,
+        1
+       ],
+       [
+        0.43,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "3",
+    "say": "Three. Your last hope is maths. Only about one in ten tiger hunts works out."
+   },
+   {
+    "image": "09_tiger_countdown",
+    "shots": [
+     {
+      "clip": "80796",
+      "at": 24,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "267689",
+      "at": 16.5,
+      "cam": [
+       [
+        0.27,
+        0.5,
+        1
+       ],
+       [
+        0.27,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "2",
+    "say": "Two. The tiger stops. It thinks. Most tigers would rather stay away from people."
+   },
+   {
+    "image": "10_tiger_countdown",
+    "shots": [
+     {
+      "clip": "244920",
+      "at": 3.8,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "213130",
+      "at": 12
+     }
+    ],
+    "tag": "1",
+    "say": "One. It is gone. You will tell everybody that you did not see a tiger today. And the tiger knows better."
+   }
+  ],
+  "sources": [
+   "BBC Discover Wildlife: tiger facts (ear spots, one in ten hunts)",
+   "KQED and Star of Mysore: masks on the back of the head in the Sundarbans",
+   "San Diego Zoo Wildlife Alliance: surprising swimmers (tiger)",
+   "Weight: see our animals.json sources"
+  ]
+ },
+ "wolf_alpha": {
+  "format": "clip",
+  "title": "The alpha wolf is a lie",
+  "structure": "a scientist against his own bestseller: the famous idea, the doubt, thirteen summers of proof, the takeback",
+  "summary": "The man who made the alpha wolf famous spent decades trying to take it back.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "wolf",
+   "wolves",
+   "alpha",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_wolf_alpha",
+    "shots": [
+     {
+      "clip": "27400",
+      "at": 3,
+      "cam": [
+       [
+        0.57,
+        0.5,
+        1
+       ],
+       [
+        0.57,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "118668",
+      "at": 27.5,
+      "cam": [
+       [
+        0.21,
+        0.5,
+        1
+       ],
+       [
+        0.21,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "You have heard of the alpha wolf. The scientist who made him famous wants you to forget him."
+   },
+   {
+    "image": "02_wolf_alpha",
+    "shots": [
+     {
+      "clip": "114722",
+      "at": 2.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "171549",
+      "at": 2
+     }
+    ],
+    "say": "It started with wolves in captivity. Strangers, locked up together. They fought over who was the boss."
+   },
+   {
+    "image": "03_wolf_alpha",
+    "shots": [
+     {
+      "clip": "133682",
+      "at": 2,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "117635",
+      "at": 7,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1
+       ],
+       [
+        0.63,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "1970",
+    "say": "In nineteen seventy, wolf expert David Mech put that idea in a book. The book was a hit. The alpha was everywhere."
+   },
+   {
+    "image": "04_wolf_alpha",
+    "shots": [
+     {
+      "clip": "171547",
+      "at": 0
+     }
+    ],
+    "tag": "ELLESMERE ISLAND",
+    "say": "Then he did something braver. He went to the high Arctic, and sat down next to a wild pack."
+   },
+   {
+    "image": "05_wolf_alpha",
+    "shots": [
+     {
+      "clip": "171547",
+      "at": 5
+     },
+     {
+      "clip": "65299",
+      "at": 0.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Thirteen summers. And how many fights for the top did he see? Zero."
+   },
+   {
+    "image": "06_wolf_alpha",
+    "shots": [
+     {
+      "clip": "65299",
+      "at": 0.2,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "65299",
+      "at": 5.8,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "What he saw was a mother, a father, and their children. The leaders of the pack were just the parents."
+   },
+   {
+    "image": "07_wolf_alpha",
+    "shots": [
+     {
+      "clip": "65300",
+      "at": 11,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "65299",
+      "at": 3,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "The pups grow up, leave home, find a partner, and start their own family. That is how you become the boss."
+   },
+   {
+    "image": "08_wolf_alpha",
+    "shots": [
+     {
+      "clip": "172609",
+      "at": 9.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "197226",
+      "at": 7,
+      "cam": [
+       [
+        0.35,
+        0.5,
+        1
+       ],
+       [
+        0.35,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So he begged his publisher to stop printing his own book. That took years."
+   },
+   {
+    "image": "09_wolf_alpha",
+    "shots": [
+     {
+      "clip": "27400",
+      "at": 14.5,
+      "cam": [
+       [
+        0.24,
+        0.5,
+        1
+       ],
+       [
+        0.24,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "100593",
+      "at": 2,
+      "cam": [
+       [
+        0.25,
+        0.5,
+        1
+       ],
+       [
+        0.25,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "A real wolf can walk fifty kilometres in a day. Its howl can be heard from far away."
+   },
+   {
+    "image": "10_wolf_alpha",
+    "shots": [
+     {
+      "clip": "65299",
+      "at": 8,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "171547",
+      "at": 2.5
+     }
+    ],
+    "say": "But not to win a throne. It is bringing dinner home to the kids."
+   }
+  ],
+  "sources": [
+   "Mech 1999, Canadian Journal of Zoology: Alpha status, dominance, and division of labor in wolf packs",
+   "Scientific American: Is the alpha wolf idea a myth?",
+   "US National Park Service: Life of a wolf (30 miles a day)",
+   "Live Science: Why do wolves howl? (howl range)"
+  ]
+ },
+ "bear_winter": {
+  "format": "clip",
+  "title": "Could you survive a bear's winter?",
+  "structure": "a challenge with rules: five months, one rule at a time, then hard mode",
+  "summary": "Five months. No food, no water, no toilet. These are the rules of a bear's winter.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "bear",
+   "grizzly",
+   "hibernation",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_bear_winter",
+    "shots": [
+     {
+      "clip": "104041",
+      "at": 0,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "198545",
+      "at": 3
+     }
+    ],
+    "say": "Here is the challenge. Five months. No food. No water. No toilet. Could you do it?"
+   },
+   {
+    "image": "02_bear_winter",
+    "shots": [
+     {
+      "clip": "236883",
+      "at": 4,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "168896",
+      "at": 3.6,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1
+       ],
+       [
+        0.4,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "A grizzly bear does it every single winter. And these are the rules."
+   },
+   {
+    "image": "03_bear_winter",
+    "shots": [
+     {
+      "clip": "172598",
+      "at": 5
+     },
+     {
+      "clip": "192078",
+      "at": 2,
+      "cam": [
+       [
+        0.65,
+        0.5,
+        1
+       ],
+       [
+        0.65,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "RULE 1",
+    "say": "Rule one. Eat first. All autumn long, eating is your full time job. You need the fat."
+   },
+   {
+    "image": "04_bear_winter",
+    "shots": [
+     {
+      "clip": "236883",
+      "at": 12,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "236883",
+      "at": 20,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "RULE 2",
+    "say": "Rule two. Slow down. In summer, a bear's heart beats forty to fifty times a minute. In the den, that drops to as low as eight."
+   },
+   {
+    "image": "05_bear_winter",
+    "shots": [
+     {
+      "clip": "104041",
+      "at": 11,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "104041",
+      "at": 16,
+      "cam": [
+       [
+        0.54,
+        0.5,
+        1
+       ],
+       [
+        0.54,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "RULE 3",
+    "say": "Rule three. One breath every forty five seconds. Go on, try it. I will wait."
+   },
+   {
+    "image": "06_bear_winter",
+    "shots": [
+     {
+      "clip": "209017",
+      "at": 7,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "168896",
+      "at": 9,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "RULE 4",
+    "say": "Rule four. No toilet. For months. A bear's body can recycle its own waste."
+   },
+   {
+    "image": "07_bear_winter",
+    "shots": [
+     {
+      "clip": "209017",
+      "at": 11,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "119572",
+      "at": 0,
+      "cam": [
+       [
+        0.25,
+        0.5,
+        1
+       ],
+       [
+        0.25,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "RULE 5",
+    "say": "Rule five. Lose up to thirty percent of your weight. But hold on to your muscles."
+   },
+   {
+    "image": "08_bear_winter",
+    "shots": [
+     {
+      "clip": "4217",
+      "at": 8,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "4217",
+      "at": 20,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "HARD MODE",
+    "say": "And now, hard mode. If you are a mother bear, you give birth right in the middle of it."
+   },
+   {
+    "image": "09_bear_winter",
+    "shots": [
+     {
+      "clip": "4217",
+      "at": 40,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "4217",
+      "at": 55,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "The cubs weigh about half a kilo. They drink milk and grow in the dark, while mum eats nothing at all."
+   },
+   {
+    "image": "10_bear_winter",
+    "shots": [
+     {
+      "clip": "198545",
+      "at": 1.5
+     },
+     {
+      "clip": "119572",
+      "at": 18,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Then spring comes. The bear gets up, walks outside, and looks for breakfast."
+   },
+   {
+    "image": "11_bear_winter",
+    "shots": [
+     {
+      "clip": "172598",
+      "at": 17
+     }
+    ],
+    "say": "And you? You get hungry at eleven o'clock."
+   }
+  ],
+  "sources": [
+   "US National Park Service, Yellowstone: grizzly bear facts (heart rate, breathing, five months, weight loss)",
+   "US National Park Service, Katmai: hibernation in bears",
+   "Wyoming Game and Fish: how is bear hibernation different than sleep (birth, cub weight)"
+  ]
+ },
+ "gorilla_words": {
+  "format": "clip",
+  "title": "What a gorilla's chest beat really says",
+  "structure": "language lesson: gorilla words translated one by one, ending on a new meaning for the first word",
+  "summary": "You think it means: I will kill you. A short gorilla dictionary.",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "gorilla",
+   "silverback",
+   "apes",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_gorilla_words",
+    "shots": [
+     {
+      "clip": "49785",
+      "at": 0,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "128698",
+      "at": 6,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "You think a chest beat means: I will kill you. It does not. Let me teach you some gorilla."
+   },
+   {
+    "image": "02_gorilla_words",
+    "shots": [
+     {
+      "clip": "164569",
+      "at": 0,
+      "cam": [
+       [
+        0.57,
+        0.5,
+        1
+       ],
+       [
+        0.57,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "131811",
+      "at": 1.5,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "WORD 1",
+    "say": "Word one. The chest beat. In Rwanda, scientists recorded wild mountain gorillas, and measured them too."
+   },
+   {
+    "image": "03_gorilla_words",
+    "shots": [
+     {
+      "clip": "94008",
+      "at": 12,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "49785",
+      "at": 4,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "The bigger the male, the deeper the sound. So a chest beat simply says: this is how big I am."
+   },
+   {
+    "image": "04_gorilla_words",
+    "shots": [
+     {
+      "clip": "85379",
+      "at": 14,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "112427",
+      "at": 17,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "And it cannot be a bluff. A small gorilla does not have a deep drum."
+   },
+   {
+    "image": "05_gorilla_words",
+    "shots": [
+     {
+      "clip": "82885",
+      "at": 9.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "49785",
+      "at": 12.5,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Why tell everybody? So that nobody has to fight. With teeth and muscles like these, a real fight is bad news for both."
+   },
+   {
+    "image": "06_gorilla_words",
+    "shots": [
+     {
+      "clip": "85379",
+      "at": 0,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "94008",
+      "at": 2,
+      "cam": [
+       [
+        0.37,
+        0.5,
+        1
+       ],
+       [
+        0.37,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "WORD 2",
+    "say": "Word two. The silver back. It means: I am a grown male. This is my family."
+   },
+   {
+    "image": "07_gorilla_words",
+    "shots": [
+     {
+      "clip": "164517",
+      "at": 2,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "164569",
+      "at": 5,
+      "cam": [
+       [
+        0.49,
+        0.5,
+        1
+       ],
+       [
+        0.49,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "WORD 3",
+    "say": "Word three. The menu. Stems, leaves, bark and fruit. Up to thirty kilos of food a day. You are not on the list."
+   },
+   {
+    "image": "08_gorilla_words",
+    "shots": [
+     {
+      "clip": "164517",
+      "at": 9,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "87157",
+      "at": 3.5,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "WORD 4",
+    "say": "Word four. The hum. Gorillas really do hum, and even sing, while they enjoy their food."
+   },
+   {
+    "image": "09_gorilla_words",
+    "shots": [
+     {
+      "clip": "112427",
+      "at": 10,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "131811",
+      "at": 5,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Does that sound familiar? It should. We share about ninety eight percent of our D N A."
+   },
+   {
+    "image": "10_gorilla_words",
+    "shots": [
+     {
+      "clip": "49785",
+      "at": 17,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "128698",
+      "at": 9.5,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So next time one beats his chest, you know what he is saying. This is me. Let's not fight."
+   }
+  ],
+  "sources": [
+   "Wright et al. 2021, Scientific Reports: chest beats as an honest signal of body size in male mountain gorillas",
+   "Luef et al. 2016, PLOS ONE: food-associated calling in gorillas",
+   "WWF: gorilla facts (98.3% shared DNA, diet)",
+   "BBC Discover Wildlife: gorilla facts (30 kg of food a day)"
+  ]
+ },
+ "elephant_names": {
+  "format": "clip",
+  "title": "Elephants may have names",
+  "structure": "a phone call: who is she calling, the experiment, the callback, and a secret nobody has cracked",
+  "summary": "In Kenya an elephant calls, and only one looks up. Did she just say a name?",
+  "voice": "bf_emma",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "elephant",
+   "kenya",
+   "science",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_elephant_names",
+    "shots": [
+     {
+      "clip": "219323",
+      "at": 1,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "126213",
+      "at": 1,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "In Kenya, an elephant calls. A whole family can hear it. But only one of them answers."
+   },
+   {
+    "image": "02_elephant_names",
+    "shots": [
+     {
+      "clip": "81760",
+      "at": 0,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So scientists asked a strange question. Did she just say a name?"
+   },
+   {
+    "image": "03_elephant_names",
+    "shots": [
+     {
+      "clip": "126215",
+      "at": 5,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "31773",
+      "at": 2.5,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "They collected four hundred and sixty nine calls. From a hundred and one elephants, to a hundred and seventeen others."
+   },
+   {
+    "image": "04_elephant_names",
+    "shots": [
+     {
+      "clip": "31773",
+      "at": 0,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "126210",
+      "at": 6,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1
+       ],
+       [
+        0.48,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "A computer listened to every rumble, and had to guess who it was meant for."
+   },
+   {
+    "image": "05_elephant_names",
+    "shots": [
+     {
+      "clip": "180699",
+      "at": 0,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "217512",
+      "at": 10,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "It was right more than a quarter of the time. That sounds bad. But it is much better than luck."
+   },
+   {
+    "image": "06_elephant_names",
+    "shots": [
+     {
+      "clip": "361057",
+      "at": 10,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "81760",
+      "at": 2.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Then came the real test. They hid a speaker, and played a call that was meant for one elephant."
+   },
+   {
+    "image": "07_elephant_names",
+    "shots": [
+     {
+      "clip": "126213",
+      "at": 6,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "180699",
+      "at": 35,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "She came closer. She called back. And when the call was meant for somebody else? She hardly cared."
+   },
+   {
+    "image": "08_elephant_names",
+    "shots": [
+     {
+      "clip": "217512",
+      "at": 16,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "31773",
+      "at": 5.5,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Dolphins call each other too, but they copy the other one's own whistle. Elephants do not seem to copy. They may really use a name."
+   },
+   {
+    "image": "09_elephant_names",
+    "shots": [
+     {
+      "clip": "361057",
+      "at": 25,
+      "cam": [
+       [
+        0.57,
+        0.5,
+        1
+       ],
+       [
+        0.57,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "126210",
+      "at": 9,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "And here is the best part. Nobody has found out which piece of the rumble is the name."
+   },
+   {
+    "image": "10_elephant_names",
+    "shots": [
+     {
+      "clip": "126215",
+      "at": 0.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "361057",
+      "at": 15,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Every elephant in that family knows. We are just not in on it yet."
+   }
+  ],
+  "sources": [
+   "Pardo et al. 2024, Nature Ecology & Evolution: African elephants address one another with individually specific name-like calls",
+   "Colorado State University, 10 June 2024: elephants have names for each other like people do",
+   "NPR, 7 June 2024: wild elephants may have names"
+  ]
+ },
+ "cheetah_clock": {
+  "format": "clip",
+  "title": "The fastest animal has the worst job",
+  "structure": "stopwatch: one hunt told by the clock, from zero seconds to thirty minutes",
+  "summary": "Zero seconds: it starts to run. Thirty minutes later it still has not eaten.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "cheetah",
+   "bigcats",
+   "fastest",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_cheetah_clock",
+    "shots": [
+     {
+      "clip": "119527",
+      "at": 0,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "53486",
+      "at": 3,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "0:00",
+    "say": "Zero seconds. The fastest animal on land starts to run. And its day is about to go wrong."
+   },
+   {
+    "image": "02_cheetah_clock",
+    "shots": [
+     {
+      "clip": "180698",
+      "at": 13,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "119527",
+      "at": 6.5,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "0:03",
+    "say": "Three seconds. A cheetah can already be close to a hundred kilometres per hour. Many sports cars cannot follow."
+   },
+   {
+    "image": "03_cheetah_clock",
+    "shots": [
+     {
+      "clip": "167489",
+      "at": 9.5,
+      "cam": [
+       [
+        0.72,
+        0.5,
+        1
+       ],
+       [
+        0.72,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "180698",
+      "at": 4,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Its claws stay half out, like running shoes with spikes. The long tail helps it to turn."
+   },
+   {
+    "image": "04_cheetah_clock",
+    "shots": [
+     {
+      "clip": "119527",
+      "at": 18,
+      "cam": [
+       [
+        0.68,
+        0.5,
+        1
+       ],
+       [
+        0.68,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "53486",
+      "at": 6.5,
+      "cam": [
+       [
+        0.31,
+        0.5,
+        1
+       ],
+       [
+        0.31,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "0:15",
+    "say": "Fifteen seconds. Time is running out. It can only sprint like this for about three hundred metres."
+   },
+   {
+    "image": "05_cheetah_clock",
+    "shots": [
+     {
+      "clip": "134362",
+      "at": 17,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "165490",
+      "at": 0,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "0:20",
+    "say": "Twenty seconds. Got it! Now it can eat, right? No. It is completely out of breath."
+   },
+   {
+    "image": "06_cheetah_clock",
+    "shots": [
+     {
+      "clip": "134362",
+      "at": 5.5,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "134362",
+      "at": 22,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "30:00",
+    "say": "Thirty minutes. That is how long it may need to rest. Next to its own dinner."
+   },
+   {
+    "image": "07_cheetah_clock",
+    "shots": [
+     {
+      "clip": "258584",
+      "at": 9,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "264349",
+      "at": 6
+     }
+    ],
+    "say": "And the neighbours know that. Here comes a hyena. Here come the lions."
+   },
+   {
+    "image": "08_cheetah_clock",
+    "shots": [
+     {
+      "clip": "319746",
+      "at": 8.5,
+      "cam": [
+       [
+        0.25,
+        0.5,
+        1
+       ],
+       [
+        0.25,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "81468",
+      "at": 1,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "A cheetah almost never fights back. One bad leg means no running. And no running means no food."
+   },
+   {
+    "image": "09_cheetah_clock",
+    "shots": [
+     {
+      "clip": "180698",
+      "at": 30,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "81469",
+      "at": 4.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So it walks away. In some places, one in ten meals gets stolen like that."
+   },
+   {
+    "image": "10_cheetah_clock",
+    "shots": [
+     {
+      "clip": "202278",
+      "at": 1.5,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1
+       ],
+       [
+        0.53,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "165490",
+      "at": 9,
+      "cam": [
+       [
+        0.66,
+        0.5,
+        1
+       ],
+       [
+        0.66,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "It cannot even roar about it. A cheetah purrs. And it chirps, like a bird."
+   },
+   {
+    "image": "11_cheetah_clock",
+    "shots": [
+     {
+      "clip": "192688",
+      "at": 0,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "81468",
+      "at": 4.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "The fastest animal on land. And it still has to eat in a hurry."
+   }
+  ],
+  "sources": [
+   "Smithsonian's National Zoo: cheetah (acceleration, sprint of about 300 yards, sounds)",
+   "National Geographic: Cheetahs prosper, new study debunks more old myths (about 1 in 10 kills stolen)",
+   "Kruger National Park: cheetahs (rest of about half an hour)",
+   "BBC Discover Wildlife: cheetah vs leopard (claws, purr)"
+  ]
+ },
+ "giraffe_engineer": {
+  "format": "clip",
+  "title": "The animal that should not work",
+  "structure": "engineering meeting: the boss orders an impossible animal, the engineer solves problem after problem",
+  "summary": "You are the engineer. The boss wants an animal five metres tall. Good luck.",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "giraffe",
+   "africa",
+   "engineering",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_giraffe_engineer",
+    "shots": [
+     {
+      "clip": "249458",
+      "at": 1,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1
+       ],
+       [
+        0.4,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "117992",
+      "at": 2,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "You are an engineer. Your boss says: build me an animal, five metres tall. Here are your problems."
+   },
+   {
+    "image": "02_giraffe_engineer",
+    "shots": [
+     {
+      "clip": "85689",
+      "at": 5,
+      "cam": [
+       [
+        0.36,
+        0.5,
+        1
+       ],
+       [
+        0.36,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "82399",
+      "at": 0,
+      "cam": [
+       [
+        0.64,
+        0.5,
+        1
+       ],
+       [
+        0.64,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "PROBLEM 1",
+    "say": "Problem one. The neck. You only get seven bones, the same as a human. So you make every bone as long as a school ruler."
+   },
+   {
+    "image": "03_giraffe_engineer",
+    "shots": [
+     {
+      "clip": "198781",
+      "at": 6,
+      "cam": [
+       [
+        0.34,
+        0.5,
+        1
+       ],
+       [
+        0.34,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "191520",
+      "at": 3,
+      "cam": [
+       [
+        0.37,
+        0.5,
+        1
+       ],
+       [
+        0.37,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "PROBLEM 2",
+    "say": "Problem two. The brain is two metres above the heart. So you build an eleven kilo heart, and double the blood pressure."
+   },
+   {
+    "image": "04_giraffe_engineer",
+    "shots": [
+     {
+      "clip": "85689",
+      "at": 20,
+      "cam": [
+       [
+        0.32,
+        0.5,
+        1
+       ],
+       [
+        0.32,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "82400",
+      "at": 12,
+      "cam": [
+       [
+        0.66,
+        0.5,
+        1
+       ],
+       [
+        0.66,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "PROBLEM 3",
+    "say": "Problem three. Now it bends down to drink, and all that blood rushes to its head. So you add valves in the neck to slow it down."
+   },
+   {
+    "image": "05_giraffe_engineer",
+    "shots": [
+     {
+      "clip": "249458",
+      "at": 5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "PROBLEM 4",
+    "say": "Problem four. With that pressure, the legs should swell up. So you wrap them in very tight skin. Like support socks."
+   },
+   {
+    "image": "06_giraffe_engineer",
+    "shots": [
+     {
+      "clip": "82399",
+      "at": 9,
+      "cam": [
+       [
+        0.35,
+        0.5,
+        1
+       ],
+       [
+        0.35,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "198781",
+      "at": 14,
+      "cam": [
+       [
+        0.36,
+        0.5,
+        1
+       ],
+       [
+        0.36,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "PROBLEM 5",
+    "say": "Problem five. Lying down is dangerous. So you give it short naps. Some last only a few minutes."
+   },
+   {
+    "image": "07_giraffe_engineer",
+    "shots": [
+     {
+      "clip": "264349",
+      "at": 6
+     },
+     {
+      "clip": "85690",
+      "at": 7,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "PROBLEM 6",
+    "say": "Problem six. Lions. So you add a kick. One good kick can kill a lion."
+   },
+   {
+    "image": "08_giraffe_engineer",
+    "shots": [
+     {
+      "clip": "81661",
+      "at": 5.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "191520",
+      "at": 13,
+      "cam": [
+       [
+        0.33,
+        0.5,
+        1
+       ],
+       [
+        0.33,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "You show your drawing. Your boss laughs. This will never work, he says."
+   },
+   {
+    "image": "09_giraffe_engineer",
+    "shots": [
+     {
+      "clip": "127479",
+      "at": 4,
+      "cam": [
+       [
+        0.7,
+        0.5,
+        1
+       ],
+       [
+        0.7,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "And then it walks past the window."
+   }
+  ],
+  "sources": [
+   "Mental Floss and Shamwari: giraffe facts (seven neck bones, sleep, blood pressure)",
+   "Wildlife Conservation Society: 5 facts for World Giraffe Day (naps of 1 to 35 minutes)",
+   "Knowable Magazine / Smithsonian: how giraffes deal with sky-high blood pressure (tight leg wrapping, valves)",
+   "National Geographic: lions cling to giraffe's back (a kick can kill a lion)"
+  ]
+ },
+ "owl_dark": {
+  "format": "clip",
+  "title": "This hunter needs no light at all",
+  "structure": "laboratory test: a pitch-dark room, test one, test two with a trick, then the owl taken apart like a machine",
+  "summary": "Scientists put a barn owl in a completely dark room with a mouse. Then they plugged one ear.",
+  "voice": "bf_emma",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "owl",
+   "barnowl",
+   "science",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_owl_dark",
+    "shots": [
+     {
+      "clip": "93235",
+      "at": 0,
+      "cam": [
+       [
+        0.47,
+        0.5,
+        1
+       ],
+       [
+        0.47,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "134476",
+      "at": 3,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Scientists put an owl in a room. Then they switched off every light. Somewhere on the floor, there was a mouse."
+   },
+   {
+    "image": "02_owl_dark",
+    "shots": [
+     {
+      "clip": "134476",
+      "at": 9,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "95059",
+      "at": 2,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "TEST 1",
+    "say": "Test one. Total darkness. The owl cannot see a thing. It leaves its perch anyway. And it gets the mouse."
+   },
+   {
+    "image": "03_owl_dark",
+    "shots": [
+     {
+      "clip": "93235",
+      "at": 6,
+      "cam": [
+       [
+        0.47,
+        0.5,
+        1
+       ],
+       [
+        0.47,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "161402",
+      "at": 3,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "How? By sound alone. So the scientists came up with a trick."
+   },
+   {
+    "image": "04_owl_dark",
+    "shots": [
+     {
+      "clip": "102626",
+      "at": 16,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "102626",
+      "at": 28,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "TEST 2",
+    "say": "Test two. A little ball of cotton in one ear. The owl jumps again. And now it misses, by about half a metre."
+   },
+   {
+    "image": "05_owl_dark",
+    "shots": [
+     {
+      "clip": "18244",
+      "at": 5,
+      "cam": [
+       [
+        0.43,
+        0.5,
+        1
+       ],
+       [
+        0.43,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "95059",
+      "at": 12,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "It needs both ears. One ear sits higher than the other, so each sound arrives a tiny bit differently. That tells the owl: up or down."
+   },
+   {
+    "image": "06_owl_dark",
+    "shots": [
+     {
+      "clip": "93235",
+      "at": 10,
+      "cam": [
+       [
+        0.47,
+        0.5,
+        1
+       ],
+       [
+        0.47,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "161402",
+      "at": 7,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE FACE",
+    "say": "And that flat, round face? It works like a satellite dish. It catches sound, and sends it to the ears."
+   },
+   {
+    "image": "07_owl_dark",
+    "shots": [
+     {
+      "clip": "146699",
+      "at": 3,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "107839",
+      "at": 3,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE WINGS",
+    "say": "The wings have a soft comb and a fringe that break up the air. So the mouse hears nothing."
+   },
+   {
+    "image": "08_owl_dark",
+    "shots": [
+     {
+      "clip": "80154",
+      "at": 0.5,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "80154",
+      "at": 5.8,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE NECK",
+    "say": "The head turns two hundred and seventy degrees. You can do about ninety."
+   },
+   {
+    "image": "09_owl_dark",
+    "shots": [
+     {
+      "clip": "80954",
+      "at": 3,
+      "cam": [
+       [
+        0.47,
+        0.5,
+        1
+       ],
+       [
+        0.47,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "103280",
+      "at": 3,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE \"EARS\"",
+    "say": "And those things on its head? They are not ears. They are just feathers."
+   },
+   {
+    "image": "10_owl_dark",
+    "shots": [
+     {
+      "clip": "91186",
+      "at": 2,
+      "cam": [
+       [
+        0.27,
+        0.5,
+        1
+       ],
+       [
+        0.27,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "81032",
+      "at": 20,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So when the light goes out tonight, remember. Somebody out there can hear you just fine."
+   }
+  ],
+  "sources": [
+   "Stanford University / Masakazu Konishi: barn owls catch mice in complete darkness by sound (cotton plug test)",
+   "Audubon: how owls hear, fly silently and turn their heads 270 degrees",
+   "Yale School of Medicine: owl ears and neck"
+  ]
+ },
+ "crow_revenge": {
+  "format": "clip",
+  "title": "Never make a crow angry",
+  "structure": "revenge story told by the crows: the crime, the wanted face, the innocent decoy, the disguise",
+  "summary": "In 2006 a man in a caveman mask caught a few crows. The crows told everybody.",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "crow",
+   "crows",
+   "birds",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_crow_revenge",
+    "shots": [
+     {
+      "clip": "285973",
+      "at": 3,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1
+       ],
+       [
+        0.35,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "135785",
+      "at": 2,
+      "cam": [
+       [
+        0.44,
+        0.5,
+        1
+       ],
+       [
+        0.44,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Never make a crow angry. A man in Seattle did. And they never let him forget it."
+   },
+   {
+    "image": "02_crow_revenge",
+    "shots": [
+     {
+      "clip": "208239",
+      "at": 2,
+      "cam": [
+       [
+        0.56,
+        0.5,
+        1
+       ],
+       [
+        0.56,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "43258",
+      "at": 8,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "SEATTLE, 2006",
+    "say": "Two thousand and six. A man in a caveman mask catches a few crows. He puts rings on their legs, and lets them go."
+   },
+   {
+    "image": "03_crow_revenge",
+    "shots": [
+     {
+      "clip": "110695",
+      "at": 2,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Nobody was hurt. But the crows had seen that face."
+   },
+   {
+    "image": "04_crow_revenge",
+    "shots": [
+     {
+      "clip": "135785",
+      "at": 8,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "128853",
+      "at": 8.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "WANTED",
+    "say": "The next time the mask took a walk, the crows screamed at it, and dived at it. The caveman was wanted."
+   },
+   {
+    "image": "05_crow_revenge",
+    "shots": [
+     {
+      "clip": "207155",
+      "at": 2,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "207155",
+      "at": 8.5,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "NOT WANTED",
+    "say": "The scientists had a second mask. The face of a famous politician, Dick Cheney. He walked right through. The crows did not care."
+   },
+   {
+    "image": "06_crow_revenge",
+    "shots": [
+     {
+      "clip": "135787",
+      "at": 2,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So it was not masks they hated. It was him."
+   },
+   {
+    "image": "07_crow_revenge",
+    "shots": [
+     {
+      "clip": "128853",
+      "at": 1,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "208239",
+      "at": 6,
+      "cam": [
+       [
+        0.57,
+        0.5,
+        1
+       ],
+       [
+        0.57,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "And then it got worse for the caveman. Crows that were never caught started to scold him too. They had learned it from the others."
+   },
+   {
+    "image": "08_crow_revenge",
+    "shots": [
+     {
+      "clip": "189421",
+      "at": 2,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "110695",
+      "at": 6,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE DISGUISE",
+    "say": "Somebody put the mask on upside down. Some crows turned their heads upside down, to check the face."
+   },
+   {
+    "image": "09_crow_revenge",
+    "shots": [
+     {
+      "clip": "128853",
+      "at": 3.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "207155",
+      "at": 6,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "17 YEARS",
+    "say": "For years, the angry crowd got bigger and bigger. It took about seventeen years, until the last crow finally let it go."
+   },
+   {
+    "image": "10_crow_revenge",
+    "shots": [
+     {
+      "clip": "43258",
+      "at": 20,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.7,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "135785",
+      "at": 11,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1
+       ],
+       [
+        0.4,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So be nice to the crow in your street. It may already know your face."
+   }
+  ],
+  "sources": [
+   "Marzluff et al. 2010, Animal Behaviour: lasting recognition of threatening people by wild American crows",
+   "Cornell, Marzluff & Pecoraro 2012, Proc. R. Soc. B: social learning spreads knowledge about dangerous humans among American crows",
+   "University of Washington: 17 years of masked walks",
+   "NPR, 2009: The crow paradox",
+   "National Wildlife Federation and Audubon: crows never forget a face"
+  ]
+ },
+ "eagle_voice": {
+  "format": "clip",
+  "title": "The eagle in the movies is a fake",
+  "structure": "film studio casting: the star gets the part, opens its beak, and gets dubbed by a stuntman",
+  "summary": "You know the eagle scream from the movies. It is not an eagle.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "eagle",
+   "baldeagle",
+   "hollywood",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_eagle_voice",
+    "shots": [
+     {
+      "clip": "236810",
+      "at": 1,
+      "cam": [
+       [
+        0.24,
+        0.5,
+        1
+       ],
+       [
+        0.3,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "222030",
+      "at": 2,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE CASTING",
+    "say": "Hollywood needs a star. It has to look powerful. Fearless. Next, please!"
+   },
+   {
+    "image": "02_eagle_voice",
+    "shots": [
+     {
+      "clip": "236808",
+      "at": 3,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "The bald eagle walks in. Look at that face. You are hired!"
+   },
+   {
+    "image": "03_eagle_voice",
+    "shots": [
+     {
+      "clip": "131651",
+      "at": 13.3,
+      "cam": [
+       [
+        0.3,
+        0.5,
+        1
+       ],
+       [
+        0.3,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "SOUND TEST",
+    "say": "Now give us your scream. And the eagle opens its beak."
+   },
+   {
+    "image": "04_eagle_voice",
+    "shots": [
+     {
+      "clip": "222030",
+      "at": 0.3,
+      "cam": [
+       [
+        0.47,
+        0.5,
+        1
+       ],
+       [
+        0.47,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "236814",
+      "at": 2,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Out comes a weak little whistle. One bird expert says it sounds like a seagull with a sore throat."
+   },
+   {
+    "image": "05_eagle_voice",
+    "shots": [
+     {
+      "clip": "236807",
+      "at": 2,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.57,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "238386",
+      "at": 2,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE VOICE ACTOR",
+    "say": "Panic in the studio. So they call in a voice actor. The red tailed hawk. That big scream in the movies? That is usually the hawk."
+   },
+   {
+    "image": "06_eagle_voice",
+    "shots": [
+     {
+      "clip": "236817",
+      "at": 6.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.46,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "But do not laugh at the eagle. It can do its own stunts."
+   },
+   {
+    "image": "07_eagle_voice",
+    "shots": [
+     {
+      "clip": "236817",
+      "at": 2,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "STUNT 1",
+    "say": "Its eyes are at least four times sharper than yours."
+   },
+   {
+    "image": "08_eagle_voice",
+    "shots": [
+     {
+      "clip": "241796",
+      "at": 2,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "236810",
+      "at": 3,
+      "cam": [
+       [
+        0.3,
+        0.5,
+        1
+       ],
+       [
+        0.3,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "STUNT 2",
+    "say": "It builds some of the biggest nests on earth. One in Florida was three metres wide, six metres deep, and weighed over two tonnes. As much as a car."
+   },
+   {
+    "image": "09_eagle_voice",
+    "shots": [
+     {
+      "clip": "222030",
+      "at": 4,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "236807",
+      "at": 3,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1
+       ],
+       [
+        0.57,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "COSTUME",
+    "say": "And the famous white head? The young ones do not have it. They stay brown for about five years."
+   },
+   {
+    "image": "10_eagle_voice",
+    "shots": [
+     {
+      "clip": "131651",
+      "at": 12.4,
+      "cam": [
+       [
+        0.3,
+        0.5,
+        1
+       ],
+       [
+        0.3,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "236814",
+      "at": 5.5,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1
+       ],
+       [
+        0.43,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So the most powerful bird in the movies was dubbed. Now you will hear it every single time."
+   }
+  ],
+  "sources": [
+   "NHPR / Cornell Lab of Ornithology: bald eagle calls and the red-tailed hawk scream in films",
+   "US Fish and Wildlife Service: bald eagle (eyesight, plumage in about five years)",
+   "Guinness World Records / Journey North: St. Petersburg, Florida nest (2.9 m wide, 6 m deep, over 2 tonnes)"
+  ]
+ },
+ "kangaroo_levels": {
+  "format": "clip",
+  "title": "Level 1: you are the size of a jellybean",
+  "structure": "video game: a kangaroo's life as levels, with a power-up, a boss fight and a new game at the end",
+  "summary": "You start as big as a jellybean, blind, and you have to climb. Welcome to kangaroo life.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "kangaroo",
+   "joey",
+   "australia",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_kangaroo_levels",
+    "shots": [
+     {
+      "clip": "190814",
+      "at": 3,
+      "cam": [
+       [
+        0.43,
+        0.5,
+        1
+       ],
+       [
+        0.43,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "205299",
+      "at": 2,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1
+       ],
+       [
+        0.4,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "LEVEL 1",
+    "say": "Level one. You are born. You are as big as a jellybean. You are blind. And you have to climb."
+   },
+   {
+    "image": "02_kangaroo_levels",
+    "shots": [
+     {
+      "clip": "180694",
+      "at": 3,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Nobody helps you. You crawl up through your mother's fur, all alone, to the pouch. Miss it, and it is game over."
+   },
+   {
+    "image": "03_kangaroo_levels",
+    "shots": [
+     {
+      "clip": "190814",
+      "at": 9,
+      "cam": [
+       [
+        0.43,
+        0.5,
+        1
+       ],
+       [
+        0.43,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "267194",
+      "at": 2,
+      "cam": [
+       [
+        0.57,
+        0.5,
+        1
+       ],
+       [
+        0.57,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "LEVEL 2",
+    "say": "Level two. Safe zone. Free milk, for months. You grow, and grow, until you hardly fit anymore."
+   },
+   {
+    "image": "04_kangaroo_levels",
+    "shots": [
+     {
+      "clip": "285702",
+      "at": 24,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "301933",
+      "at": 2,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "LEVEL 3",
+    "say": "Level three. You unlock the fifth leg. Your tail! When you walk slowly, it pushes harder than your other legs together."
+   },
+   {
+    "image": "05_kangaroo_levels",
+    "shots": [
+     {
+      "clip": "180694",
+      "at": 7,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "81452",
+      "at": 3,
+      "cam": [
+       [
+        0.34,
+        0.5,
+        1
+       ],
+       [
+        0.34,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "LEVEL 4",
+    "say": "Level four. The jump. More than seven metres in one leap. That is longer than a big car."
+   },
+   {
+    "image": "06_kangaroo_levels",
+    "shots": [
+     {
+      "clip": "301933",
+      "at": 6,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "285702",
+      "at": 27,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "BUG FOUND",
+    "say": "And the top speed? Over fifty five kilometres per hour. But there is a bug in the game. Kangaroos can hardly walk backwards."
+   },
+   {
+    "image": "07_kangaroo_levels",
+    "shots": [
+     {
+      "clip": "240271",
+      "at": 34,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "240271",
+      "at": 37.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "LEVEL 5",
+    "say": "Level five. The boxing match. Two males, standing on their tails, kicking with both feet."
+   },
+   {
+    "image": "08_kangaroo_levels",
+    "shots": [
+     {
+      "clip": "205299",
+      "at": 6,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1
+       ],
+       [
+        0.4,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "285702",
+      "at": 12,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "FINAL BOSS",
+    "say": "The final boss is a dingo. Some kangaroos jump into the water, and wait for it there."
+   },
+   {
+    "image": "09_kangaroo_levels",
+    "shots": [
+     {
+      "clip": "285702",
+      "at": 24,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "YOU WIN",
+    "say": "You win. You are two metres tall. Nobody pushes you around now."
+   },
+   {
+    "image": "10_kangaroo_levels",
+    "shots": [
+     {
+      "clip": "190814",
+      "at": 14,
+      "cam": [
+       [
+        0.43,
+        0.5,
+        1
+       ],
+       [
+        0.43,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "267194",
+      "at": 6,
+      "cam": [
+       [
+        0.57,
+        0.5,
+        1
+       ],
+       [
+        0.57,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "NEW GAME",
+    "say": "And in a pouch nearby, somebody as big as a jellybean presses start."
+   }
+  ],
+  "sources": [
+   "Australian Museum: red and eastern grey kangaroo (birth, pouch, speed, dingoes)",
+   "O'Connor et al. 2014, Biology Letters: the kangaroo's tail propels and powers pentapedal locomotion",
+   "National Geographic: red kangaroo (leaps of 25 feet, over 35 mph)"
+  ]
+ },
+ "octopus_alien": {
+  "format": "clip",
+  "title": "This is the closest thing to an alien",
+  "structure": "field report by an alien hunter: observations filed one after another, with a twist about who is the visitor",
+  "summary": "Three hearts. Blue blood. Arms that decide for themselves. And it lives on our planet.",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "octopus",
+   "ocean",
+   "mimicoctopus",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_octopus_alien",
+    "shots": [
+     {
+      "clip": "253705",
+      "at": 0.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "216284",
+      "at": 1,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "REPORT 1",
+    "say": "Field report. I have found something down here. It has three hearts, and blue blood. And it is not from space."
+   },
+   {
+    "image": "02_octopus_alien",
+    "shots": [
+     {
+      "clip": "253707",
+      "at": 2,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "216284",
+      "at": 4.5,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "REPORT 2",
+    "say": "It has nine brains, people say. One in the head, and a big bundle of nerves in every arm. An arm can move and feel, almost by itself."
+   },
+   {
+    "image": "03_octopus_alien",
+    "shots": [
+     {
+      "clip": "1198",
+      "at": 2,
+      "cam": [
+       [
+        0.5,
+        0.45,
+        0.75
+       ],
+       [
+        0.5,
+        0.45,
+        0.72
+       ]
+      ]
+     },
+     {
+      "clip": "152482",
+      "at": 44,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "REPORT 3",
+    "say": "There are no bones at all. The only hard part is the beak. If the beak fits through a hole, the whole animal fits."
+   },
+   {
+    "image": "04_octopus_alien",
+    "shots": [
+     {
+      "clip": "1198",
+      "at": 37,
+      "cam": [
+       [
+        0.5,
+        0.45,
+        0.75
+       ],
+       [
+        0.5,
+        0.45,
+        0.72
+       ]
+      ]
+     },
+     {
+      "clip": "152482",
+      "at": 31.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "REPORT 4",
+    "say": "It walks. It hides. It finds a shell, and pulls it shut like a door."
+   },
+   {
+    "image": "05_octopus_alien",
+    "shots": [
+     {
+      "clip": "152482",
+      "at": 13,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "152482",
+      "at": 19.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "REPORT 5",
+    "say": "It changes colour in less than a second. And here is the strange part. Its own eyes probably cannot see colours."
+   },
+   {
+    "image": "06_octopus_alien",
+    "shots": [
+     {
+      "clip": "216284",
+      "at": 7.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "253705",
+      "at": 5,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "REPORT 6",
+    "say": "And some of them are actors. The mimic octopus can copy a flatfish, a lionfish, or a sea snake."
+   },
+   {
+    "image": "07_octopus_alien",
+    "shots": [
+     {
+      "clip": "152482",
+      "at": 48,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "1198",
+      "at": 22,
+      "cam": [
+       [
+        0.5,
+        0.45,
+        0.75
+       ],
+       [
+        0.5,
+        0.45,
+        0.72
+       ]
+      ]
+     }
+    ],
+    "tag": "REPORT 7",
+    "say": "Then I found something sad. The mother stays with her eggs. She stops eating. And when they hatch, she dies."
+   },
+   {
+    "image": "08_octopus_alien",
+    "shots": [
+     {
+      "clip": "1198",
+      "at": 57,
+      "cam": [
+       [
+        0.42,
+        0.4,
+        0.8
+       ],
+       [
+        0.42,
+        0.4,
+        0.768
+       ]
+      ]
+     }
+    ],
+    "say": "So every young octopus starts alone. Nobody teaches it anything."
+   },
+   {
+    "image": "09_octopus_alien",
+    "shots": [
+     {
+      "clip": "253707",
+      "at": 7.5,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "FINAL REPORT",
+    "say": "Final report. Its family is older than the dinosaurs. It was here long before us."
+   },
+   {
+    "image": "10_octopus_alien",
+    "shots": [
+     {
+      "clip": "253705",
+      "at": 6,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So who is the alien on this planet?"
+   }
+  ],
+  "sources": [
+   "Natural History Museum London: octopuses keep surprising us (three hearts, blue blood, nerves in the arms, colour)",
+   "University of Chicago: octopus mothers stop eating and die after brooding",
+   "Live Science: octopus facts and the oldest known octopus relatives",
+   "Norman et al. 2001, Proc. R. Soc. B: dynamic mimicry in an Indo-Malayan octopus"
+  ]
+ },
+ "zebra_case": {
+  "format": "clip",
+  "title": "Why do zebras have stripes?",
+  "structure": "detective crossing suspects off a list until one is left, with a costume experiment as the proof",
+  "summary": "Four suspects, 150 years of arguing, and a horse in a striped coat.",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "zebra",
+   "africa",
+   "science",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_zebra_case",
+    "shots": [
+     {
+      "clip": "44236",
+      "at": 0.5,
+      "cam": [
+       [
+        0.33,
+        0.5,
+        1
+       ],
+       [
+        0.2,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "249459",
+      "at": 2,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE CASE",
+    "say": "Why does a zebra look like this? Scientists have argued about it for a hundred and fifty years. Four suspects. Let's solve it."
+   },
+   {
+    "image": "02_zebra_case",
+    "shots": [
+     {
+      "clip": "70859",
+      "at": 5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "260654",
+      "at": 21,
+      "cam": [
+       [
+        0.2,
+        0.5,
+        1
+       ],
+       [
+        0.2,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "SUSPECT 1",
+    "say": "Suspect one. Camouflage. Black and white, in a yellow field. Seriously? And from far away, a lion sees just a grey animal."
+   },
+   {
+    "image": "03_zebra_case",
+    "shots": [
+     {
+      "clip": "213835",
+      "at": 12.3,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "264349",
+      "at": 6
+     }
+    ],
+    "tag": "SUSPECT 2",
+    "say": "Suspect two. The stripes confuse lions. Nice idea. But lions catch zebras all the time."
+   },
+   {
+    "image": "04_zebra_case",
+    "shots": [
+     {
+      "clip": "190063",
+      "at": 9,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "80274",
+      "at": 19,
+      "cam": [
+       [
+        0.7,
+        0.5,
+        1
+       ],
+       [
+        0.7,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "SUSPECT 3",
+    "say": "Suspect three. Air conditioning. Hot black, cool white. But tests with striped barrels of water found no cooling."
+   },
+   {
+    "image": "05_zebra_case",
+    "shots": [
+     {
+      "clip": "87161",
+      "at": 11.5,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "SUSPECT 4",
+    "say": "And suspect four? It is tiny. It bites. The horse fly."
+   },
+   {
+    "image": "06_zebra_case",
+    "shots": [
+     {
+      "clip": "87161",
+      "at": 8,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "81465",
+      "at": 1,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE TEST",
+    "say": "So in two thousand and nineteen, a team did something silly. They dressed up horses as zebras."
+   },
+   {
+    "image": "07_zebra_case",
+    "shots": [
+     {
+      "clip": "111435",
+      "at": 2,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "111435",
+      "at": 12,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Black coat, lots of flies. White coat, lots of flies. Striped coat? Far fewer flies could land."
+   },
+   {
+    "image": "08_zebra_case",
+    "shots": [
+     {
+      "clip": "44236",
+      "at": 8.7,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "260654",
+      "at": 36,
+      "cam": [
+       [
+        0.18,
+        0.5,
+        1
+       ],
+       [
+        0.18,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "The flies came close. But they flew right past, or crashed into the horse. The stripes seem to mess up their landing."
+   },
+   {
+    "image": "09_zebra_case",
+    "shots": [
+     {
+      "clip": "80274",
+      "at": 5,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "190063",
+      "at": 3,
+      "cam": [
+       [
+        0.38,
+        0.5,
+        1
+       ],
+       [
+        0.38,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "And that matters. In Africa, biting flies carry diseases that can kill a horse."
+   },
+   {
+    "image": "10_zebra_case",
+    "shots": [
+     {
+      "clip": "249459",
+      "at": 3.6,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "81465",
+      "at": 5,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "ALMOST CLOSED",
+    "say": "Case closed? Almost. Nobody knows exactly why it works. But the best suspect has six legs."
+   }
+  ],
+  "sources": [
+   "Caro et al. 2019, PLOS ONE: benefits of zebra stripes, behaviour of tabanid flies around zebras and horses",
+   "UC Davis: zebra stripes and biting flies",
+   "Horvath et al. 2018, Scientific Reports: striped water barrels are not cooler",
+   "Melin et al. 2016, PLOS ONE: zebra stripes through the eyes of their predators"
+  ]
+ },
+ "hyena_lineup": {
+  "format": "clip",
+  "title": "You blame the wrong animal",
+  "structure": "police line-up: a stolen dinner, the usual suspect, the alibi, and the real thief",
+  "summary": "A dead zebra, a lion and a hyena. Everybody points at the hyena. Everybody may be wrong.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "hyena",
+   "lion",
+   "africa",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_hyena_lineup",
+    "shots": [
+     {
+      "clip": "264349",
+      "at": 4
+     },
+     {
+      "clip": "258584",
+      "at": 0.1,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE LINE-UP",
+    "say": "Somebody stole a dinner on the savanna. There are two suspects. A lion, and a hyena. Who did it?"
+   },
+   {
+    "image": "02_hyena_lineup",
+    "shots": [
+     {
+      "clip": "258584",
+      "at": 13.5,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "85692",
+      "at": 12,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "You picked the hyena. Of course you did. The laugh. The sloping back. That face."
+   },
+   {
+    "image": "03_hyena_lineup",
+    "shots": [
+     {
+      "clip": "258584",
+      "at": 6,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "81456",
+      "at": 6.5,
+      "cam": [
+       [
+        0.66,
+        0.5,
+        1
+       ],
+       [
+        0.66,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE FILE",
+    "say": "So let's check the file. Is a hyena just a lazy thief? No. Spotted hyenas hunt most of their own food."
+   },
+   {
+    "image": "04_hyena_lineup",
+    "shots": [
+     {
+      "clip": "199221",
+      "at": 10,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "150373",
+      "at": 2.7,
+      "cam": [
+       [
+        0.53,
+        0.5,
+        1
+       ],
+       [
+        0.53,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE WITNESS",
+    "say": "Then who steals? In the nineteen sixties, Hans Kruuk watched them at night, in Africa. And in one crater, it was often the lions who took the hyenas' dinner."
+   },
+   {
+    "image": "05_hyena_lineup",
+    "shots": [
+     {
+      "clip": "264349",
+      "at": 8.5
+     },
+     {
+      "clip": "81456",
+      "at": 2.5,
+      "cam": [
+       [
+        0.76,
+        0.5,
+        1
+       ],
+       [
+        0.76,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "In the morning, people saw lions eating, and hyenas waiting. So everybody blamed the hyenas."
+   },
+   {
+    "image": "06_hyena_lineup",
+    "shots": [
+     {
+      "clip": "258584",
+      "at": 10,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE BOSS",
+    "say": "Now, meet the boss of the gang. She is a female. In a hyena clan, the females are in charge."
+   },
+   {
+    "image": "07_hyena_lineup",
+    "shots": [
+     {
+      "clip": "258584",
+      "at": 15,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Her sons rank above strangers, simply because of their mum."
+   },
+   {
+    "image": "08_hyena_lineup",
+    "shots": [
+     {
+      "clip": "81456",
+      "at": 8,
+      "cam": [
+       [
+        0.64,
+        0.5,
+        1
+       ],
+       [
+        0.64,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE WEAPON",
+    "say": "And the weapon? Jaws that crack bones. A hyena eats what nobody else can. It leaves almost nothing behind."
+   },
+   {
+    "image": "09_hyena_lineup",
+    "shots": [
+     {
+      "clip": "258584",
+      "at": 7.9,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE LAUGH",
+    "say": "And that laugh? It is not funny at all. It is often a sign of stress."
+   },
+   {
+    "image": "10_hyena_lineup",
+    "shots": [
+     {
+      "clip": "162629",
+      "at": 20.5,
+      "cam": [
+       [
+        0.32,
+        0.5,
+        1
+       ],
+       [
+        0.32,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "258584",
+      "at": 12,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "PICK AGAIN",
+    "say": "So look at the line-up again. The king of the animals is on the left. Would you still pick the hyena?"
+   }
+  ],
+  "sources": [
+   "Kruuk 1972, The Spotted Hyena (Ngorongoro: lions scavenging hyena kills)",
+   "WWF: hyena facts (hunt a large part of their own food)",
+   "Smithsonian Magazine: Who's laughing now? (clans led by females)",
+   "Mathevon et al. 2010, BMC Ecology: what the hyena's laugh tells"
+  ]
+ },
+ "ostrich_roast": {
+  "format": "clip",
+  "title": "I have never put my head in the sand",
+  "structure": "the accused answers its haters: an ostrich reads mean comments and replies to each",
+  "summary": "An ostrich reads your comments. It has a few things to say.",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "ostrich",
+   "birds",
+   "africa",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_ostrich_roast",
+    "shots": [
+     {
+      "clip": "44411",
+      "at": 0,
+      "cam": [
+       [
+        0.38,
+        0.5,
+        1
+       ],
+       [
+        0.38,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "127526",
+      "at": 4,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Hello. I am an ostrich. I have read your comments. And today, I am going to answer them."
+   },
+   {
+    "image": "02_ostrich_roast",
+    "shots": [
+     {
+      "clip": "127526",
+      "at": 6,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "237551",
+      "at": 8,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "COMMENT 1",
+    "say": "Comment one. Ostrich puts his head in the sand, ha ha ha. No. I have never done that. Not once."
+   },
+   {
+    "image": "03_ostrich_roast",
+    "shots": [
+     {
+      "clip": "172621",
+      "at": 11,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "172621",
+      "at": 16,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "175027",
+      "at": 3.5,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "I dig my nest in the ground. And a few times a day, I turn my eggs with my beak. From far away, it looks silly. It is called being a parent."
+   },
+   {
+    "image": "04_ostrich_roast",
+    "shots": [
+     {
+      "clip": "44411",
+      "at": 4,
+      "cam": [
+       [
+        0.38,
+        0.5,
+        1
+       ],
+       [
+        0.38,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "237551",
+      "at": 30,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "COMMENT 2",
+    "say": "Comment two. Ostrich has a tiny brain. Fine. That one is true. My eye is bigger than my brain."
+   },
+   {
+    "image": "05_ostrich_roast",
+    "shots": [
+     {
+      "clip": "237551",
+      "at": 44,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "But it is the biggest eye of any animal on land. I saw you coming ten minutes ago."
+   },
+   {
+    "image": "06_ostrich_roast",
+    "shots": [
+     {
+      "clip": "307786",
+      "at": 1.5,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1
+       ],
+       [
+        0.48,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "80296",
+      "at": 5,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "COMMENT 3",
+    "say": "Comment three. What kind of bird cannot fly? The kind that runs seventy kilometres per hour."
+   },
+   {
+    "image": "07_ostrich_roast",
+    "shots": [
+     {
+      "clip": "307786",
+      "at": 8,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "On two toes per foot. You have five. And how fast are you?"
+   },
+   {
+    "image": "08_ostrich_roast",
+    "shots": [
+     {
+      "clip": "127526",
+      "at": 8,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "175029",
+      "at": 9,
+      "cam": [
+       [
+        0.35,
+        0.5,
+        1
+       ],
+       [
+        0.35,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "COMMENT 4",
+    "say": "Comment four. I would beat an ostrich in a fight. Would you? One kick of mine can kill a lion."
+   },
+   {
+    "image": "09_ostrich_roast",
+    "shots": [
+     {
+      "clip": "175029",
+      "at": 12,
+      "cam": [
+       [
+        0.33,
+        0.5,
+        1
+       ],
+       [
+        0.33,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "245980",
+      "at": 3
+     }
+    ],
+    "tag": "COMMENT 5",
+    "say": "Comment five. Who started this sand story? People like to blame a Roman, called Pliny. Two thousand years ago. And you still believe it."
+   },
+   {
+    "image": "10_ostrich_roast",
+    "shots": [
+     {
+      "clip": "172621",
+      "at": 20,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "44411",
+      "at": 5.6,
+      "cam": [
+       [
+        0.38,
+        0.5,
+        1
+       ],
+       [
+        0.38,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Thank you for your comments. I have eggs to turn."
+   }
+  ],
+  "sources": [
+   "San Diego Zoo Wildlife Alliance: ostrich (head in the sand myth, speed, kick, two toes)",
+   "National Geographic: ostrich (eggs, kick, speed)",
+   "American Ostrich Association / Live Science: eye larger than the brain; Pliny the Elder as the likely origin of the myth"
+  ]
+ },
+ "chameleon_mood": {
+  "format": "clip",
+  "title": "Chameleons do not change colour to hide",
+  "structure": "myth-buster as a mood ring: a common belief, then every colour decoded as a message",
+  "summary": "You learned it at school: a chameleon changes colour to hide. Mostly wrong.",
+  "voice": "bf_emma",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "chameleon",
+   "reptile",
+   "colorchange",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_chameleon_mood",
+    "shots": [
+     {
+      "clip": "268193",
+      "at": 2,
+      "cam": [
+       [
+        0.38,
+        0.5,
+        1
+       ],
+       [
+        0.38,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "50655",
+      "at": 2,
+      "cam": [
+       [
+        0.65,
+        0.5,
+        1
+       ],
+       [
+        0.65,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Everybody knows this one. A chameleon changes colour to hide. Everybody is mostly wrong."
+   },
+   {
+    "image": "02_chameleon_mood",
+    "shots": [
+     {
+      "clip": "72389",
+      "at": 8,
+      "cam": [
+       [
+        0.53,
+        0.5,
+        1
+       ],
+       [
+        0.53,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Put it on a chess board, and it will not turn into squares. Sorry."
+   },
+   {
+    "image": "03_chameleon_mood",
+    "shots": [
+     {
+      "clip": "67502",
+      "at": 4,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "72394",
+      "at": 9,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "CALM",
+    "say": "A calm chameleon already looks like leaves and branches. It is hidden before it does anything."
+   },
+   {
+    "image": "04_chameleon_mood",
+    "shots": [
+     {
+      "clip": "233037",
+      "at": 2,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1
+       ],
+       [
+        0.48,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "219153",
+      "at": 1,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "A MESSAGE",
+    "say": "So why change? To talk. Its skin is a message, and other chameleons can read it."
+   },
+   {
+    "image": "05_chameleon_mood",
+    "shots": [
+     {
+      "clip": "50655",
+      "at": 8,
+      "cam": [
+       [
+        0.65,
+        0.5,
+        1
+       ],
+       [
+        0.65,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "219153",
+      "at": 3,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "ANGRY",
+    "say": "When a male panther chameleon sees a rival, he lights up. Green can turn to yellow. The message is: back off."
+   },
+   {
+    "image": "06_chameleon_mood",
+    "shots": [
+     {
+      "clip": "268193",
+      "at": 9,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "268193",
+      "at": 16,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "CONFIDENT",
+    "say": "In fights between veiled chameleons, the one that gets brighter, faster, is more likely to win."
+   },
+   {
+    "image": "07_chameleon_mood",
+    "shots": [
+     {
+      "clip": "2019",
+      "at": 14,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "I GIVE UP",
+    "say": "And the loser? He goes dark. That means: okay, okay. You win."
+   },
+   {
+    "image": "08_chameleon_mood",
+    "shots": [
+     {
+      "clip": "233037",
+      "at": 9,
+      "cam": [
+       [
+        0.46,
+        0.5,
+        1
+       ],
+       [
+        0.46,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "72389",
+      "at": 12,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "THE TRICK",
+    "say": "So how does it work? Not with paint. In the skin are tiny crystals. When it relaxes or gets excited, the space between them changes."
+   },
+   {
+    "image": "09_chameleon_mood",
+    "shots": [
+     {
+      "clip": "219153",
+      "at": 0.2,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "233037",
+      "at": 24,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Different space, different colour of light bounces back. It is wearing millions of little mirrors."
+   },
+   {
+    "image": "10_chameleon_mood",
+    "shots": [
+     {
+      "clip": "233037",
+      "at": 17,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1
+       ],
+       [
+        0.48,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "268193",
+      "at": 18.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "And the eyes move separately. So while you were watching its colours, one eye was watching you."
+   }
+  ],
+  "sources": [
+   "Teyssier et al. 2015, Nature Communications: photonic crystals cause active colour change in chameleons",
+   "Ligon & McGraw 2013, Biology Letters: chameleons communicate with complex colour changes during contests",
+   "Ligon 2014, Behavioral Ecology and Sociobiology: defeated chameleons darken dynamically",
+   "Stuart-Fox & Moussalli 2008, PLOS Biology: selection for social signalling drives the evolution of chameleon colour change"
+  ]
+ },
+ "hummingbird_day": {
+  "format": "clip",
+  "title": "This bird almost dies every night",
+  "structure": "twenty-four hours in one life, hour by hour, with the danger at night",
+  "summary": "One thousand heartbeats a minute by day. Almost none at night. A day in the life of a hummingbird.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "hummingbird",
+   "birds",
+   "nature",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_hummingbird_day",
+    "shots": [
+     {
+      "clip": "56128",
+      "at": 1,
+      "cam": [
+       [
+        0.47,
+        0.5,
+        1
+       ],
+       [
+        0.47,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "92600",
+      "at": 4,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "06:00",
+    "say": "Six in the morning. A hummingbird wakes up. And it has a problem. It is almost out of fuel."
+   },
+   {
+    "image": "02_hummingbird_day",
+    "shots": [
+     {
+      "clip": "263450",
+      "at": 0,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "263450",
+      "at": 9.8,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "07:00",
+    "say": "Seven o'clock. Breakfast. It hangs in the air, and drinks. Its wings can beat up to eighty times per second."
+   },
+   {
+    "image": "03_hummingbird_day",
+    "shots": [
+     {
+      "clip": "263460",
+      "at": 4,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "56128",
+      "at": 5,
+      "cam": [
+       [
+        0.47,
+        0.5,
+        1
+       ],
+       [
+        0.47,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "09:00",
+    "say": "Nine o'clock. Its heart can beat more than a thousand times a minute. Yours would never survive that."
+   },
+   {
+    "image": "04_hummingbird_day",
+    "shots": [
+     {
+      "clip": "263456",
+      "at": 5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "263456",
+      "at": 12,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "12:00",
+    "say": "Noon. Time to fight. It weighs about as much as a coin. And it chases away everybody who touches its flowers."
+   },
+   {
+    "image": "05_hummingbird_day",
+    "shots": [
+     {
+      "clip": "110462",
+      "at": 8,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "180483",
+      "at": 9,
+      "cam": [
+       [
+        0.7,
+        0.5,
+        1
+       ],
+       [
+        0.7,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "15:00",
+    "say": "Three o'clock. Still drinking. In one day, it can drink more than its own weight in nectar."
+   },
+   {
+    "image": "06_hummingbird_day",
+    "shots": [
+     {
+      "clip": "180811",
+      "at": 4,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "18:00",
+    "say": "Six o'clock. Last meal. Because now comes the dangerous part."
+   },
+   {
+    "image": "07_hummingbird_day",
+    "shots": [
+     {
+      "clip": "180811",
+      "at": 14,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "374658",
+      "at": 4,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "21:00",
+    "say": "Nine o'clock. The night is cold, and there is no food. At full speed, it could starve before the morning."
+   },
+   {
+    "image": "08_hummingbird_day",
+    "shots": [
+     {
+      "clip": "92600",
+      "at": 10,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "263460",
+      "at": 9,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1
+       ],
+       [
+        0.48,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "MIDNIGHT",
+    "say": "So it switches itself off. Its heart slows down to around fifty beats. It gets cold. It looks dead."
+   },
+   {
+    "image": "09_hummingbird_day",
+    "shots": [
+     {
+      "clip": "374658",
+      "at": 7,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "3 DEGREES",
+    "say": "In the high Andes, scientists measured one at just three degrees."
+   },
+   {
+    "image": "10_hummingbird_day",
+    "shots": [
+     {
+      "clip": "56128",
+      "at": 9,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "263450",
+      "at": 4.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "05:30",
+    "say": "Then, before sunrise, it starts to shake. It warms up. The heart speeds up. It is alive. And it is hungry."
+   }
+  ],
+  "sources": [
+   "Wolf et al. 2020, Biology Letters: extreme and variable torpor among high-elevation Andean hummingbird species (3.3 C)",
+   "US National Park Service: hummingbirds (heart rate by day and in torpor, food)",
+   "Audubon and Smithsonian's National Zoo: hummingbird facts (wingbeats, nectar, territory)"
+  ]
+ },
+ "cheetah_leopard": {
+  "format": "diff",
+  "title": "Cheetah or leopard: which one is this?",
+  "structure": "pub-quiz host: guess first, three quick clues, then a race against a climb, then guess again",
+  "summary": "Two spotted cats. One look at the face is enough, if you know the trick.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "cheetah",
+   "leopard",
+   "bigcats",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_cheetah_leopard",
+    "duo": [
+     {
+      "clip": "81468",
+      "at": 0,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "A ?"
+     },
+     {
+      "clip": "118882",
+      "at": 1,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "B ?"
+     }
+    ],
+    "say": "Two spotted cats. One is a cheetah. One is a leopard. Quick, which is which?"
+   },
+   {
+    "image": "02_cheetah_leopard",
+    "duo": [
+     {
+      "clip": "81468",
+      "at": 2,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "CHEETAH"
+     },
+     {
+      "clip": "118882",
+      "at": 3,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "LEOPARD"
+     }
+    ],
+    "say": "Cheetah on top. Leopard below. And you will never mix them up again, because the answer is on the face."
+   },
+   {
+    "image": "03_cheetah_leopard",
+    "duo": [
+     {
+      "clip": "180698",
+      "at": 20,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "CHEETAH",
+      "value": "TEAR LINES"
+     },
+     {
+      "clip": "111136",
+      "at": 2,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "LEOPARD",
+      "value": "NO LINES"
+     }
+    ],
+    "say": "Clue one. The tears. A cheetah has two black lines, from its eyes to its mouth. A leopard has none."
+   },
+   {
+    "image": "04_cheetah_leopard",
+    "duo": [
+     {
+      "clip": "167489",
+      "at": 6,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "CHEETAH",
+      "value": "DOTS"
+     },
+     {
+      "clip": "111136",
+      "at": 6,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "LEOPARD",
+      "value": "ROSETTES"
+     }
+    ],
+    "say": "Clue two. The spots. A cheetah has simple black dots. A leopard has rosettes, like little broken rings."
+   },
+   {
+    "image": "05_cheetah_leopard",
+    "duo": [
+     {
+      "clip": "53486",
+      "at": 2,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "CHEETAH",
+      "value": "RUNNER"
+     },
+     {
+      "clip": "102434",
+      "at": 1,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "LEOPARD",
+      "value": "WEIGHTLIFTER"
+     }
+    ],
+    "say": "Clue three. The body. The cheetah is slim, with long legs. A runner. The leopard is heavy and strong. A weightlifter."
+   },
+   {
+    "image": "06_cheetah_leopard",
+    "shots": [
+     {
+      "clip": "119527",
+      "at": 0,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "180698",
+      "at": 8,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "The cheetah wins every race. Around a hundred kilometres per hour, in just a few seconds."
+   },
+   {
+    "image": "07_cheetah_leopard",
+    "shots": [
+     {
+      "clip": "216163",
+      "at": 1,
+      "cam": [
+       [
+        0.72,
+        0.5,
+        1
+       ],
+       [
+        0.72,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "92327",
+      "at": 3,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "But the leopard goes where nobody can follow. It can carry its dinner up into a tree."
+   },
+   {
+    "image": "08_cheetah_leopard",
+    "duo": [
+     {
+      "clip": "202278",
+      "at": 3,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "CHEETAH",
+      "value": "PURRS"
+     },
+     {
+      "clip": "118882",
+      "at": 8,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "LEOPARD",
+      "value": "ROARS"
+     }
+    ],
+    "say": "And the sound? A leopard can roar. A cheetah cannot. It purrs, like a very big house cat."
+   },
+   {
+    "image": "09_cheetah_leopard",
+    "shots": [
+     {
+      "clip": "165490",
+      "at": 9.3,
+      "cam": [
+       [
+        0.7,
+        0.5,
+        1
+       ],
+       [
+        0.7,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So, last question. Who is this?"
+   },
+   {
+    "image": "10_cheetah_leopard",
+    "shots": [
+     {
+      "clip": "134362",
+      "at": 3,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "192688",
+      "at": 1,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Look at the face. Look for the tears. It is a cheetah. Now you know it forever."
+   }
+  ],
+  "sources": [
+   "BBC Discover Wildlife: cheetah vs leopard, what is the difference",
+   "Smithsonian's National Zoo: cheetah (tear marks, purr, acceleration)",
+   "San Diego Zoo Wildlife Alliance: leopard (rosettes, carrying prey into trees)"
+  ]
+ },
+ "seal_sealion": {
+  "format": "diff",
+  "title": "Seal or sea lion? Look at the ears",
+  "structure": "beach patrol: a lifeguard's checklist from the head down to the tail, then one last look",
+  "summary": "Most people get this wrong at the zoo. Three quick checks and you never will again.",
+  "voice": "bf_emma",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "seal",
+   "sealion",
+   "ocean",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_seal_sealion",
+    "shots": [
+     {
+      "clip": "129597",
+      "at": 0,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "94465",
+      "at": 3,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "That famous animal with the ball on its nose? That is not a seal. Most people get this wrong."
+   },
+   {
+    "image": "02_seal_sealion",
+    "duo": [
+     {
+      "clip": "205259",
+      "at": 0,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "A ?"
+     },
+     {
+      "clip": "94465",
+      "at": 6,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "B ?"
+     }
+    ],
+    "say": "One of these is a seal. One is a sea lion. You have three quick checks."
+   },
+   {
+    "image": "03_seal_sealion",
+    "duo": [
+     {
+      "clip": "205259",
+      "at": 2.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "SEAL",
+      "value": "HOLES"
+     },
+     {
+      "clip": "94465",
+      "at": 10,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "SEA LION",
+      "value": "EAR FLAPS"
+     }
+    ],
+    "tag": "CHECK 1",
+    "say": "Check one. The ears. A sea lion has small ear flaps, that you can see. A true seal only has a little hole."
+   },
+   {
+    "image": "04_seal_sealion",
+    "shots": [
+     {
+      "clip": "129597",
+      "at": 4.4,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "94465",
+      "at": 0.3,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "CHECK 2",
+    "say": "Check two. The walk. A sea lion can turn its back flippers forward, and walk on all fours."
+   },
+   {
+    "image": "05_seal_sealion",
+    "shots": [
+     {
+      "clip": "205259",
+      "at": 5,
+      "cam": [
+       [
+        0.36,
+        0.5,
+        1
+       ],
+       [
+        0.36,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "140080",
+      "at": 6,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1
+       ],
+       [
+        0.4,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "A seal cannot do that. On land, it wriggles on its belly, like a caterpillar."
+   },
+   {
+    "image": "06_seal_sealion",
+    "duo": [
+     {
+      "clip": "140080",
+      "at": 10,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "SEAL",
+      "value": "GRUNTS"
+     },
+     {
+      "clip": "136354",
+      "at": 3,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "SEA LION",
+      "value": "BARKS"
+     }
+    ],
+    "tag": "CHECK 3",
+    "say": "Check three. The noise. Sea lions bark, loudly. Seals are much quieter. They mostly grunt."
+   },
+   {
+    "image": "07_seal_sealion",
+    "duo": [
+     {
+      "clip": "171604",
+      "at": 5,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "SEAL",
+      "value": "BACK"
+     },
+     {
+      "clip": "261266",
+      "at": 3,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "SEA LION",
+      "value": "FRONT"
+     }
+    ],
+    "say": "In the water, a sea lion pulls with its big front flippers. A seal pushes with its back flippers."
+   },
+   {
+    "image": "08_seal_sealion",
+    "shots": [
+     {
+      "clip": "132664",
+      "at": 3,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "136354",
+      "at": 0,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "And they like company. Sea lions lie in big, noisy groups. All on top of each other."
+   },
+   {
+    "image": "09_seal_sealion",
+    "shots": [
+     {
+      "clip": "289882",
+      "at": 5,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1
+       ],
+       [
+        0.48,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "140080",
+      "at": 20,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "So, who is this? No ear flaps. On its belly. That is a seal."
+   },
+   {
+    "image": "10_seal_sealion",
+    "shots": [
+     {
+      "clip": "261055",
+      "at": 0.8,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "94465",
+      "at": 16,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "And this one? Ears, big front flippers, and a lot of attitude. Sea lion. Well done."
+   }
+  ],
+  "sources": [
+   "NOAA National Ocean Service: what's the difference between seals and sea lions?",
+   "NOAA Fisheries: harbor seal and California sea lion species pages"
+  ]
+ },
+ "elephant_two": {
+  "format": "diff",
+  "title": "There is more than one kind of elephant",
+  "structure": "customs officer with two passports: check the ears, the trunk, the tusks and the head, then stamp them",
+  "summary": "African or Asian? You can tell from the ears, but the trunk gives it away.",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "elephant",
+   "africa",
+   "asia",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_elephant_two",
+    "duo": [
+     {
+      "clip": "126213",
+      "at": 1,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "AFRICA"
+     },
+     {
+      "clip": "138307",
+      "at": 3,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "ASIA"
+     }
+    ],
+    "say": "Passports, please. Two elephants. One from Africa, one from Asia. And you have to check them."
+   },
+   {
+    "image": "02_elephant_two",
+    "duo": [
+     {
+      "clip": "126213",
+      "at": 4.4,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "AFRICA",
+      "value": "HUGE EARS"
+     },
+     {
+      "clip": "215845",
+      "at": 0.5,
+      "cam": [
+       [
+        0.34,
+        0.5,
+        1
+       ],
+       [
+        0.34,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "ASIA",
+      "value": "SMALL EARS"
+     }
+    ],
+    "say": "Start with the ears. The African elephant has huge ears. The Asian elephant has much smaller ones."
+   },
+   {
+    "image": "03_elephant_two",
+    "shots": [
+     {
+      "clip": "180699",
+      "at": 1,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "126215",
+      "at": 3,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "People say the African ear even looks like a map of Africa. So the passport is on its head."
+   },
+   {
+    "image": "04_elephant_two",
+    "duo": [
+     {
+      "clip": "81760",
+      "at": 0.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "AFRICA",
+      "value": "ONE DOME"
+     },
+     {
+      "clip": "138307",
+      "at": 4,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "ASIA",
+      "value": "TWO BUMPS"
+     }
+    ],
+    "say": "Now the head. Africa, one round top. Asia, two bumps, with a dip in the middle."
+   },
+   {
+    "image": "05_elephant_two",
+    "duo": [
+     {
+      "clip": "31773",
+      "at": 0,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "AFRICA",
+      "value": "BOTH"
+     },
+     {
+      "clip": "215845",
+      "at": 1,
+      "cam": [
+       [
+        0.34,
+        0.5,
+        1
+       ],
+       [
+        0.34,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "ASIA",
+      "value": "SOME MALES"
+     }
+    ],
+    "say": "The tusks. In Africa, males and females can have them. In Asia, only some of the males have big ones."
+   },
+   {
+    "image": "06_elephant_two",
+    "duo": [
+     {
+      "clip": "81760",
+      "at": 0,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "AFRICA",
+      "value": "2 FINGERS"
+     },
+     {
+      "clip": "138307",
+      "at": 3.6,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "ASIA",
+      "value": "1 FINGER"
+     }
+    ],
+    "say": "And now the best one. The tip of the trunk. An African elephant has two little fingers there. An Asian elephant has only one."
+   },
+   {
+    "image": "07_elephant_two",
+    "shots": [
+     {
+      "clip": "126210",
+      "at": 8,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "361057",
+      "at": 8,
+      "cam": [
+       [
+        0.66,
+        0.5,
+        1
+       ],
+       [
+        0.66,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "With those fingers, it can pick up one small berry. And with the same trunk, it can push over a tree."
+   },
+   {
+    "image": "08_elephant_two",
+    "duo": [
+     {
+      "clip": "180699",
+      "at": 20,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "AFRICA",
+      "value": "UP TO 6 T"
+     },
+     {
+      "clip": "215845",
+      "at": 0.1,
+      "cam": [
+       [
+        0.34,
+        0.5,
+        1
+       ],
+       [
+        0.34,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "ASIA",
+      "value": "UP TO 5 T"
+     }
+    ],
+    "say": "The scale. African savanna elephants can weigh six tonnes. Asian elephants, up to around five."
+   },
+   {
+    "image": "09_elephant_two",
+    "shots": [
+     {
+      "clip": "138307",
+      "at": 0,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "One last surprise. The Asian elephant is a closer relative of the woolly mammoth than of the African one."
+   },
+   {
+    "image": "10_elephant_two",
+    "shots": [
+     {
+      "clip": "219323",
+      "at": 2,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "217512",
+      "at": 14,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Papers checked. Two elephants, two worlds. Welcome through."
+   }
+  ],
+  "sources": [
+   "SANParks: difference between African and Asian elephants (ears, trunk fingers, weight)",
+   "International Elephant Foundation: African vs Asian elephants (head shape, tusks)",
+   "Rohland et al. 2010, PLOS Biology: genomic DNA of mastodon and woolly mammoth (mammoths closest to Asian elephants)"
+  ]
+ },
+ "bison_buffalo": {
+  "format": "diff",
+  "title": "America's buffalo is not a buffalo",
+  "structure": "name mix-up in court of maps: a wrong name, how it happened, the three H's, the correction",
+  "summary": "The most famous buffalo in the world is not a buffalo at all.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "hope",
+  "hashtags": [
+   "bison",
+   "buffalo",
+   "wildlife",
+   "wildlife",
+   "animalfacts",
+   "animals",
+   "shorts"
+  ],
+  "scenes": [
+   {
+    "image": "01_bison_buffalo",
+    "shots": [
+     {
+      "clip": "3355",
+      "at": 1,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "3355",
+      "at": 8.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Buffalo Bill hunted thousands of these. There is just one problem. This is not a buffalo."
+   },
+   {
+    "image": "02_bison_buffalo",
+    "duo": [
+     {
+      "clip": "3355",
+      "at": 24,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "BISON"
+     },
+     {
+      "clip": "127478",
+      "at": 3,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        0.8
+       ],
+       [
+        0.45,
+        0.5,
+        0.768
+       ]
+      ],
+      "label": "BUFFALO"
+     }
+    ],
+    "say": "It is a bison. The real buffalo lives in Africa and in Asia."
+   },
+   {
+    "image": "03_bison_buffalo",
+    "shots": [
+     {
+      "clip": "264387",
+      "at": 0
+     },
+     {
+      "clip": "3355",
+      "at": 3,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "The first Europeans in North America saw a big, brown, angry cow. They called it a buffalo. And the name stuck."
+   },
+   {
+    "image": "04_bison_buffalo",
+    "duo": [
+     {
+      "clip": "3355",
+      "at": 55,
+      "cam": [
+       [
+        0.35,
+        0.5,
+        0.95
+       ],
+       [
+        0.35,
+        0.5,
+        0.912
+       ]
+      ],
+      "label": "BISON"
+     },
+     {
+      "clip": "369157",
+      "at": 1,
+      "cam": [
+       [
+        0.5,
+        0.52,
+        0.5
+       ],
+       [
+        0.5,
+        0.52,
+        0.48
+       ]
+      ],
+      "label": "BUFFALO"
+     }
+    ],
+    "say": "But you can tell them apart. Just remember three letters H. Home. Hump. Horns."
+   },
+   {
+    "image": "05_bison_buffalo",
+    "duo": [
+     {
+      "clip": "3355",
+      "at": 9,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "BISON",
+      "value": "AMERICA, EUROPE"
+     },
+     {
+      "clip": "82490",
+      "at": 2.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "BUFFALO",
+      "value": "AFRICA, ASIA"
+     }
+    ],
+    "say": "Home. Bison live in North America and Europe. Buffalo live in Africa and Asia."
+   },
+   {
+    "image": "06_bison_buffalo",
+    "duo": [
+     {
+      "clip": "3355",
+      "at": 43,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "BISON",
+      "value": "HUMP"
+     },
+     {
+      "clip": "135408",
+      "at": 0.3,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "BUFFALO",
+      "value": "NO HUMP"
+     }
+    ],
+    "say": "Hump. A bison has a big hump on its shoulders. It is pure muscle, to push the snow away with its head. A buffalo has no hump."
+   },
+   {
+    "image": "07_bison_buffalo",
+    "duo": [
+     {
+      "clip": "3355",
+      "at": 28.5,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1
+       ],
+       [
+        0.4,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "BISON",
+      "value": "SHORT"
+     },
+     {
+      "clip": "15742",
+      "at": 0.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ],
+      "label": "BUFFALO",
+      "value": "LONG"
+     }
+    ],
+    "say": "Horns. A bison's horns are short and sharp. The horns of a buffalo are long and curved. Some look like a moustache."
+   },
+   {
+    "image": "08_bison_buffalo",
+    "shots": [
+     {
+      "clip": "264387",
+      "at": 2
+     }
+    ],
+    "say": "And there is a bonus. The beard. The bison has one. The buffalo does not."
+   },
+   {
+    "image": "09_bison_buffalo",
+    "shots": [
+     {
+      "clip": "3355",
+      "at": 16,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "127478",
+      "at": 10,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "say": "Oh, and the city of Buffalo, in New York? Nobody knows for sure where that name comes from."
+   },
+   {
+    "image": "10_bison_buffalo",
+    "shots": [
+     {
+      "clip": "3355",
+      "at": 55,
+      "cam": [
+       [
+        0.32,
+        0.5,
+        1
+       ],
+       [
+        0.32,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "369157",
+      "at": 5
+     }
+    ],
+    "say": "So if somebody says buffalo in Yellowstone, you may now be very annoying about it."
+   }
+  ],
+  "sources": [
+   "Smithsonian Insider: 8 differences between bison and buffalo / Encyclopaedia Britannica: what's the difference between bison and buffalo? (home, hump, horns)",
+   "The Buffalo History Museum: theories about the name of the city",
+   "US Department of the Interior: 15 facts about our national mammal, the American bison (hump as a snow plow)"
+  ]
  }
 }

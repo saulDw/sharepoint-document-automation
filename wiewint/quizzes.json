@@ -826,5 +826,338 @@
     ]
    }
   ]
+ },
+ "zoom4": {
+  "mode": "zoom",
+  "title": [
+   "HARD MODE:",
+   "WHO IS THIS?"
+  ],
+  "say": "Hard mode. Eight animals, way too close. Good luck.",
+  "rank": "6+ = EXPERT",
+  "text": "Hard mode: eight animals, extremely close up. Name them before the zoom gives it away.",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 118,
+  "rounds": [
+   {
+    "animal": "lion",
+    "photo": 0,
+    "zoom": 7,
+    "at": [
+     0.3,
+     0.62
+    ]
+   },
+   {
+    "animal": "rhino",
+    "photo": 1,
+    "zoom": 7,
+    "at": [
+     0.4,
+     0.5
+    ]
+   },
+   {
+    "animal": "camel",
+    "photo": 2,
+    "zoom": 7,
+    "at": [
+     0.62,
+     0.42
+    ]
+   },
+   {
+    "animal": "gorilla",
+    "photo": 1,
+    "zoom": 7,
+    "at": [
+     0.35,
+     0.5
+    ]
+   },
+   {
+    "animal": "elephant",
+    "photo": 0,
+    "zoom": 7,
+    "at": [
+     0.55,
+     0.6
+    ]
+   },
+   {
+    "animal": "hippo",
+    "photo": 1,
+    "zoom": 7,
+    "at": [
+     0.45,
+     0.55
+    ]
+   },
+   {
+    "animal": "snowleopard",
+    "photo": 2,
+    "zoom": 7,
+    "at": [
+     0.14,
+     0.62
+    ]
+   },
+   {
+    "animal": "crocodile",
+    "photo": 2,
+    "zoom": 7,
+    "at": [
+     0.75,
+     0.55
+    ]
+   }
+  ]
+ },
+ "versus4": {
+  "mode": "versus",
+  "title": [
+   "PICK A SIDE:",
+   "3 SECONDS!"
+  ],
+  "say": "Eight duels. Three seconds each. No changing your mind.",
+  "rank": "8/8 = UNREAL",
+  "text": "Heavier, faster or the harder bite? Values with a ~ are estimates.",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 126,
+  "rounds": [
+   {
+    "pair": [
+     "hippo",
+     "elephant"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "crocodile",
+     "lion"
+    ],
+    "field": "bite_N"
+   },
+   {
+    "pair": [
+     "gorilla",
+     "lion"
+    ],
+    "field": "speed_kmh"
+   },
+   {
+    "pair": [
+     "rhino",
+     "bull"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "hippo",
+     "bull"
+    ],
+    "field": "speed_kmh"
+   },
+   {
+    "pair": [
+     "tiger",
+     "hippo"
+    ],
+    "field": "bite_N"
+   },
+   {
+    "pair": [
+     "grizzly",
+     "crocodile"
+    ],
+    "field": "weight_kg"
+   },
+   {
+    "pair": [
+     "lion",
+     "gorilla"
+    ],
+    "field": "weight_kg"
+   }
+  ]
+ },
+ "truth5": {
+  "mode": "truefalse",
+  "title": [
+   "EVERYONE GETS",
+   "ONE WRONG"
+  ],
+  "say": "Seven claims about seven famous animals. Almost everyone gets one wrong.",
+  "rank": "7/7 = PERFECT",
+  "voice": "am_michael",
+  "bpm": 118,
+  "text": "Seven claims about seven famous animals. True or false?",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "rounds": [
+   {
+    "animal": "rhino",
+    "photo": 0,
+    "claim": "Birds on a rhino's back warn it about people.",
+    "true": true,
+    "why": "In Swahili they are called the rhino's guard."
+   },
+   {
+    "animal": "wolf",
+    "photo": 0,
+    "claim": "Every wolf pack has an alpha that won a fight.",
+    "true": false,
+    "why": "Most packs are just a family. Mum and dad lead."
+   },
+   {
+    "animal": "elephant",
+    "photo": 0,
+    "claim": "Elephants seem to call each other by name.",
+    "true": true,
+    "why": "Researchers in Kenya found name-like calls."
+   },
+   {
+    "animal": "lion",
+    "photo": 1,
+    "claim": "In a pride, the male lions do most of the hunting.",
+    "true": false,
+    "why": "The lionesses do most of the work."
+   },
+   {
+    "animal": "grizzly",
+    "photo": 0,
+    "claim": "Bears give birth in the middle of their winter sleep.",
+    "true": true,
+    "why": "The cubs weigh about half a kilo."
+   },
+   {
+    "animal": "gorilla",
+    "photo": 0,
+    "claim": "Gorillas beat their chest with closed fists.",
+    "true": false,
+    "why": "They use cupped hands. It sounds like a drum."
+   },
+   {
+    "animal": "hippo",
+    "photo": 0,
+    "claim": "A hippo's tusk can be fifty centimetres long.",
+    "true": true,
+    "why": "And it uses them to fight."
+   }
+  ],
+  "sources": [
+   "Plotz & Linklater 2020, Current Biology (oxpeckers warn black rhinos)",
+   "Mech 1999, Canadian Journal of Zoology (wolf packs are families)",
+   "Pardo et al. 2024, Nature Ecology & Evolution (elephant names)",
+   "PBS: How do lions hunt?",
+   "Wyoming Game and Fish / US National Park Service: bear hibernation",
+   "Wright et al. 2021, Scientific Reports (gorilla chest beats)",
+   "Animal Diversity Web: Hippopotamus amphibius"
+  ]
+ },
+ "truth6": {
+  "mode": "truefalse",
+  "title": [
+   "LIE OR",
+   "REAL LIFE?"
+  ],
+  "say": "Number three really was a scientific experiment. Or was it?",
+  "rank": "HOW MANY?",
+  "voice": "bf_emma",
+  "bpm": 108,
+  "text": "Seven animal claims, from fake eyes to striped horses. Which ones are true?",
+  "hashtags": [
+   "quiz",
+   "animalquiz",
+   "animals",
+   "wildlife",
+   "guesstheanimal",
+   "trivia",
+   "shorts"
+  ],
+  "rounds": [
+   {
+    "animal": "tiger",
+    "photo": 0,
+    "claim": "Tigers have fake eyes on the back of their ears.",
+    "true": true,
+    "why": "White spots. They may fool an animal behind them."
+   },
+   {
+    "animal": "goat",
+    "photo": 0,
+    "claim": "Goats eat tin cans.",
+    "true": false,
+    "why": "They are picky. They just explore things with their lips."
+   },
+   {
+    "animal": "horse",
+    "photo": 0,
+    "claim": "Horses in a zebra coat are bothered less by flies.",
+    "true": true,
+    "why": "Scientists dressed horses in stripes. Fewer flies landed."
+   },
+   {
+    "animal": "snowleopard",
+    "photo": 0,
+    "claim": "The snow leopard is the heaviest big cat.",
+    "true": false,
+    "why": "It is the smallest one. The tiger is the heaviest."
+   },
+   {
+    "animal": "crocodile",
+    "photo": 0,
+    "claim": "Some crocodiles swim in the open sea.",
+    "true": true,
+    "why": "Glands on the tongue get rid of the salt."
+   },
+   {
+    "animal": "grizzly",
+    "photo": 1,
+    "claim": "A bear loses no weight during hibernation.",
+    "true": false,
+    "why": "It can lose up to thirty percent."
+   },
+   {
+    "animal": "camel",
+    "photo": 1,
+    "claim": "A thirsty camel can drink a hundred litres in fifteen minutes.",
+    "true": true,
+    "why": "That is most of a bathtub."
+   }
+  ],
+  "sources": [
+   "BBC Discover Wildlife: tiger facts (ear spots)",
+   "Caro et al. 2019, PLOS ONE (zebra stripes and horse flies)",
+   "National Geographic: Arabian camel (113 litres in 13 minutes)",
+   "BBC Science Focus: alligator or crocodile (salt glands)",
+   "Yellowstone National Park: grizzly bear facts (15-30% weight loss)",
+   "Snow Leopard Trust: snow leopard facts"
+  ]
  }
 }

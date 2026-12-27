@@ -137,6 +137,9 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   Entry in `stories.json` with `"format": "clip"` and `shots` per scene (clip id in `clips.json`, start second) → `clip_<key>.mp4`.
 - Footage: Pixabay (Content License, free for commercial use; authors are credited in the description). `pixabay.py "male lion"` adds
   search results to `clips.json`; needs `PIXABAY_API_KEY` (in the environment settings, seen by new sessions only; never print it).
+  Some clips are AI-generated or wrongly tagged (a "leopard" that is a cheetah): look at the frames.
+- Framing: `python3 shot_sheet.py OUT_DIR key...` shows every shot at its start and end with the real crop and the caption box;
+  use it before rendering. `cam` with two x-centres follows a moving animal. Tags stand under the caption, never on a head.
   Download slowly: bursts give 429. Look at frames first: heads in view, no black bars, no wounds. Portrait clips are the sharpest.
 
 ## Quizzes (format 5)
@@ -147,7 +150,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 ## Framing (user, 2026-12-27: "photos are cropped very badly, sometimes the head is missing")
 - The whole head must be in view in every shot. Every photo has a hand-read head box in `montage.HEADS`; always draw photos with
   `montage.shot()`, never with a bare `cover()`. A new photo needs a box (`tests/test_framing.py` checks all). Keep numbers off heads.
-- Text never covers a head either: quizzes use `montage.shot_below()` (free strips for the claim, name and number). In a contact sheet
+- Text never covers a head either: quizzes use `montage.shot_below()` (free strips for the claim, name and number;
+  true/false: stamp and buttons on the strip below). In a contact sheet
   check both: is the whole head in view, and is it free of text?
 - Zoom quizzes start on `at` (a point on the animal, never background) and end on the head. Look at the stills before rendering.
 
@@ -164,6 +168,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   06:00/18:00 slots, alternating formats and keeping World Cup matches in order.
 - `python3 youtube_upload.py replace quiz_truth1.mp4 ...` swaps scheduled videos for re-rendered files (same time); the old upload
   stays private without a date (ids in `old` in the state).
+- `cleanup [--dry-run]` deletes private uploads that have no publish date and were replaced (never public ones).
+- Queue filled through 2027-01-31 (user, 2026-12-27); then compare the formats and keep the best.
 - New stories go first (user left it to us, 2026-12-24): `promote --every 12 --start 2026-12-25T06:00 [--dry-run]` gives
   each new story an early slot (>= 48 h between stories) and moves that ranking or fight to the end of the queue.
 

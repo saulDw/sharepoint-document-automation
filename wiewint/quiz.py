@@ -178,7 +178,7 @@ class Quiz:
     def _truefalse(self, r, u, s):
         k, i = r["animal"], r.get("photo", 0)
         lines = wrap(r["claim"], 84, 940)
-        c = M.shot_below(k, i, W, H, claim_bottom(len(lines)), 1.03 + 0.012 * u).convert("RGBA")
+        c = M.shot_below(k, i, W, H, claim_bottom(len(lines)), 1.03 + 0.012 * u, H - 1380).convert("RGBA")
         c.alpha_composite(M.gradient(900, 0.75, 0.0), (0, 0))
         c.alpha_composite(M.gradient(800, 0.0, 0.8), (0, H - 800))
         for j, ln in enumerate(lines):

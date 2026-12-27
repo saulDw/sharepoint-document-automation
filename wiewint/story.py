@@ -410,8 +410,9 @@ class Story:
                 label = label.format(int(round(M.lerp(t0, t1, M.clamp(u / (g.dur * 0.85))))))
             tag = M.text(label, 50, M.GOLD, shadow=False)
             box = M.rounded(tag.width + 60, 92, 46, (12, 12, 18, 190))
-            M.paste(canvas, box, W / 2, 250, alpha=M.clamp(u / 0.3))
-            M.paste(canvas, tag, W / 2, 250, alpha=M.clamp(u / 0.3))
+            y = 1622 if "shots" in g.scene else 250        # footage: under the caption, so it never covers a head
+            M.paste(canvas, box, W / 2, y, alpha=M.clamp(u / 0.3))
+            M.paste(canvas, tag, W / 2, y, alpha=M.clamp(u / 0.3))
         if "note" in g.scene:                # small print, e.g. that the photo shows another animal
             M.paste(canvas, M.text(g.scene["note"], 34, shadow=True), W / 2, 335, alpha=M.clamp(u / 0.3))
 
