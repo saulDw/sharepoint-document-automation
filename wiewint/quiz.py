@@ -3,6 +3,7 @@
 zoom       guess the animal: the photo starts as an extreme close-up and slowly zooms out
 versus     two animals, one question (heavier, faster, stronger bite): the numbers appear after the countdown
 truefalse  a spoken claim about an animal: true or false, then why
+edition    the channel's first quiz genre (June 2026): 18 s, three animals around a theme, moving footage, a timer
 
     python3 quiz.py zoom1 --storyboard
     python3 quiz.py zoom1            # out/videos/quiz_zoom1.mp4 + .txt
@@ -16,12 +17,14 @@ from dataclasses import dataclass
 from multiprocessing import Pool
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
 import matchup
 import montage as M
 import photos
+import story
 import voice
 from population import wrap
 
@@ -29,6 +32,9 @@ HERE = Path(__file__).resolve().parent
 W, H, FPS = 1080, 1920, 30
 HOOK, OUTRO, MIN_LEN = 2.8, 3.4, 61.0
 GREEN, RED = (60, 200, 95), (232, 62, 62)
+LEVELS = (("EASY", GREEN), ("MEDIUM", (245, 160, 40)), ("HARD", RED))
+BOX = (350, 1010)                 # edition: y and height of the footage; all text stands above or below it
+EDITION = ((5.6, 3.8), (5.4, 3.6), (7.0, 3.8))      # length of each round and when its answer appears: 18 s
 UNIT = {"weight_kg": ("WHICH ONE IS HEAVIER?", "kg"), "speed_kmh": ("WHICH ONE IS FASTER?", "km/h"),
         "bite_N": ("WHO BITES HARDER?", "newton")}
 NAMES = {"snowleopard": "Snow leopard", "bull": "Bull", "grizzly": "Grizzly bear"}
@@ -62,6 +68,15 @@ class Quiz:
         self.mode, self.rounds = self.d["mode"], self.d["rounds"]
         self.db = matchup.load_animals()
         self.lines = [voice.Line("hook", self.d["say"])]
+        if self.mode == "edition":
+            self.lines += [voice.Line("a", r["name"] + ".") for r in self.rounds] + [voice.Line("end", self.d["ask"])]
+            voice.synthesize(self.lines, voice=self.d.get("voice", "am_michael"), speed=1.1)
+            story.fetch_clips({"scenes": [{"shots": self.rounds}]})
+            self.segs, self.total = [], 0.0
+            for i, (dur, think) in enumerate(EDITION):
+                self.segs.append(Seg("round", self.total, dur, i, think))
+                self.total += dur
+            return
         for r in self.rounds:
             if self.mode == "truefalse":
                 self.lines += [voice.Line("q", r["claim"]), voice.Line("a", ("True. " if r["true"] else "False. ") + r["why"])]
@@ -89,6 +104,8 @@ class Quiz:
         t = n / FPS
         s = next((s for s in self.segs if s.start <= t < s.start + s.dur), self.segs[-1])
         u = t - s.start
+        if self.mode == "edition":
+            return self._edition(self.rounds[s.i], u, s).convert("RGB")
         if s.kind == "round":
             c = getattr(self, "_" + self.mode)(self.rounds[s.i], u, s)
             self.header(c, s, u)
@@ -195,8 +212,52 @@ class Quiz:
                 M.paste(c, M.text_fit(ln, 64, 960), W / 2, 1670 + 86 * j, alpha=M.clamp((t - 0.35) / 0.25))
         return c
 
+    def _edition(self, r, u, s):
+        y0, h = BOX
+        v = story.clip_view(r, u, s.dur, h)
+        if "gamma" in r:                        # lift a dark clip
+            v = 255 * (np.clip(v, 0, 255) / 255) ** r["gamma"]
+        back = cv2.resize(cv2.GaussianBlur(cv2.resize(v, (54, 96)), (0, 0), 5), (W, H), interpolation=cv2.INTER_CUBIC) * 0.38
+        back[y0:y0 + h] = v
+        c = Image.fromarray(np.clip(back, 0, 255).astype(np.uint8)).convert("RGBA")
+        lab, col = LEVELS[s.i]
+        d = ImageDraw.Draw(c)
+        d.rectangle((0, y0 - 8, W, y0), fill=col)
+        d.rectangle((0, y0 + h, W, y0 + h + 8), fill=col)
+        for j, p in enumerate(self.d["title"]):
+            M.paste(c, M.text_fit(p, 104 if j else 64, 960, M.GOLD if j else M.WHITE), W / 2, 248 if j else 150)
+        y = y0 + h + 150
+        if u < s.think:
+            M.paste(c, M.rounded(330, 96, 48, col + (255,)), 235, y, scale=M.pop(u + 0.2))
+            M.paste(c, M.text(lab, 58, shadow=False), 235, y, scale=M.pop(u + 0.2))
+            left = s.think - u
+            q = 82
+            ring = Image.new("RGBA", (2 * q + 20, 2 * q + 20), (0, 0, 0, 0))
+            e = ImageDraw.Draw(ring)
+            e.ellipse((10, 10, 2 * q + 10, 2 * q + 10), fill=(12, 12, 18, 235))
+            e.arc((14, 14, 2 * q + 6, 2 * q + 6), -90, -90 + 360 * left / s.think, fill=M.GOLD, width=14)
+            M.paste(ring, M.text(str(int(np.ceil(left))), 88, shadow=False), q + 10, q + 10)
+            M.paste(c, ring, W / 2, y, scale=1 + 0.06 * (left % 1) ** 3)
+            M.paste(c, M.text(f"{s.i + 1}/{len(self.rounds)}", 84, M.WHITE), 845, y)
+        elif s.i == len(self.rounds) - 1 and u > s.think + 1.5:       # the score question replaces the last name
+            M.paste(c, M.text_fit(self.d["ask"].upper(), 92, 940, M.GOLD), W / 2, y - 25, scale=M.pop(u - s.think - 1.5))
+            M.paste(c, M.text_fit(self.d["rank"], 58, 940), W / 2, y + 85, scale=M.pop(u - s.think - 1.7))
+        else:
+            self.answer(c, r["name"].upper(), u - s.think, y=y)
+        return c
+
     # ------------------------------------------------------------------ sound
     def audio(self) -> np.ndarray:
+        if self.mode == "edition":
+            tick, last = voice.sfx_ding()[: int(0.09 * voice.SR)], self.segs[-1]
+            ev = [(0.1, self.lines[0].audio, 1.0), (0, M.beat(self.total, self.d.get("bpm", 124)), 0.13),
+                  (last.start + last.think + 1.6, self.lines[-1].audio, 1.0)]
+            for s in self.segs:
+                ev += [(s.start + s.think - k, tick, 0.28) for k in (3, 2, 1)]
+                ev += [(s.start + s.think, voice.sfx_ding(), 0.5), (s.start + s.think + 0.15, self.lines[1 + s.i].audio, 1.0)]
+                if s.i:
+                    ev.append((s.start, voice.sfx_whoosh(0.35), 0.35))
+            return voice.mix(self.total, ev)
         ev = [(0.15, self.lines[0].audio, 1.0), (0, M.beat(self.total, self.d.get("bpm", 112)), 0.13)]
         tick = voice.sfx_ding()[: int(0.09 * voice.SR)]
         for s in self.segs[1:-1]:
@@ -213,6 +274,11 @@ class Quiz:
         return sorted({k for r in self.rounds for k in ([r["animal"]] if "animal" in r else r["pair"])})
 
     def description(self) -> str:
+        if self.mode == "edition":
+            cat = json.loads((HERE / "clips.json").read_text())
+            return (self.d["yt_title"] + "\n\n" + self.d["text"] + "\n\n" + " ".join("#" + h for h in self.d["hashtags"])
+                    + "\n\nFootage (Pixabay):\n"
+                    + "\n".join(sorted({f"- {cat[r['clip']]['user']}: {cat[r['clip']]['page']}" for r in self.rounds})) + "\n")
         src = self.d.get("sources", [])
         return (" ".join(self.d["title"]).capitalize() + "\n\n" + self.d["text"] + "\n\n"
                 + " ".join("#" + h for h in self.d["hashtags"])
@@ -255,7 +321,8 @@ def main(argv=None):
     q = Quiz(a.key)
     M.OUT.mkdir(parents=True, exist_ok=True)
     if a.storyboard:
-        ts = [1.5] + [s.start + x for s in q.segs[1:-1] for x in (s.think - 1.4, s.think + 1.2)] + [q.total - 1]
+        ts = [0.0] + [x for s in q.segs for x in (s.start + 1.5, s.start + s.think + 0.6)] + [q.total - 0.5] \
+            if q.mode == "edition" else [1.5] + [s.start + x for s in q.segs[1:-1] for x in (s.think - 1.4, s.think + 1.2)] + [q.total - 1]
         sheet = Image.new("RGB", (len(ts) // 2 * 218, 2 * 388))
         for j, t in enumerate(ts):
             sheet.paste(q.frame(int(t * FPS)).resize((214, 380)), (j // 2 * 218, j % 2 * 388))

@@ -145,6 +145,9 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 ## Quizzes (format 5)
 - `wiewint/quiz.py` + `wiewint/quizzes.json`: three games: `zoom` (guess the animal from a close-up), `versus`
   (heavier/faster/harder bite, numbers from `animals.json`), `truefalse` (spoken claims, with `sources`). > 60 s.
+- `edition` (user, 2026-12-28: repeat the genre of the channel's first quizzes, not the same videos): 18 s, three animals around a
+  theme (easy, medium, hard), Pixabay clips, timer, "What's your score?". Title "Animal Quiz - <theme> Edition", as the June 2026 quizzes
+  (400-1500 views each until all titles became the same). Text stands above or below the footage. `edition1` goes public 2026-12-30.
 - `python3 quiz.py zoom1 --storyboard` / `python3 quiz.py zoom1` → `out/videos/quiz_zoom1.mp4`.
 
 ## Framing (user, 2026-12-27: "photos are cropped very badly, sometimes the head is missing")

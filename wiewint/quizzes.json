@@ -1159,5 +1159,81 @@
    "Yellowstone National Park: grizzly bear facts (15-30% weight loss)",
    "Snow Leopard Trust: snow leopard facts"
   ]
+ },
+ "edition1": {
+  "mode": "edition",
+  "title": [
+   "ANIMAL QUIZ",
+   "WEIRD EDITION"
+  ],
+  "yt_title": "Animal Quiz - Weird Edition",
+  "say": "Can you name all three?",
+  "ask": "What's your score?",
+  "rank": "0/3   1/3   2/3   3/3",
+  "text": "Three weird animals, a few seconds each: easy, medium, hard. Can you name all three before the timer runs out?\n\nComment your score: 0/3, 1/3, 2/3 or 3/3. Which edition should we make next?",
+  "hashtags": [
+   "animalquiz",
+   "guesstheanimal",
+   "quiz",
+   "animals",
+   "wildlife",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 124,
+  "rounds": [
+   {
+    "clip": "136444",
+    "at": 2,
+    "name": "Mandrill",
+    "cam": [
+     [
+      0.56,
+      0.5,
+      1
+     ],
+     [
+      0.58,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "163304",
+    "at": 4.4,
+    "name": "Tapir",
+    "cam": [
+     [
+      0.52,
+      0.5,
+      1
+     ],
+     [
+      0.5,
+      0.5,
+      1
+     ]
+    ],
+    "gamma": 0.72
+   },
+   {
+    "clip": "87155",
+    "at": 14,
+    "name": "Secretary bird",
+    "cam": [
+     [
+      0.67,
+      0.5,
+      1
+     ],
+     [
+      0.67,
+      0.5,
+      1
+     ]
+    ]
+   }
+  ]
  }
 }

@@ -11,7 +11,14 @@ QUIZZES = json.loads((Path(quiz.__file__).parent / "quizzes.json").read_text())
 def test_quiz_is_answerable(key):
     d = QUIZZES[key]
     db = quiz.matchup.load_animals()
-    assert len(d["title"]) == 2 and len(d["rounds"]) >= 7
+    assert len(d["title"]) == 2
+    if d["mode"] == "edition":
+        clips = json.loads((Path(quiz.__file__).parent / "clips.json").read_text())
+        assert len(d["rounds"]) == len(quiz.EDITION) == 3
+        for r, (dur, think) in zip(d["rounds"], quiz.EDITION):
+            assert r["name"] and think < dur <= quiz.story.SHOT_MAX and r["at"] + dur <= clips[r["clip"]]["duration"]
+        return
+    assert len(d["rounds"]) >= 7
     for r in d["rounds"]:
         if d["mode"] == "versus":
             a, b = (db[k][r["field"]] for k in r["pair"])
