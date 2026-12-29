@@ -150,6 +150,16 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   (400-1500 views each until all titles became the same). Text stands above or below the footage. `edition1` goes public 2026-12-30.
 - `python3 quiz.py zoom1 --storyboard` / `python3 quiz.py zoom1` → `out/videos/quiz_zoom1.mp4`.
 
+## Dinosaurs (idea for later: make nothing until the user says so, 2026-12-29)
+- The user wants dinosaurs mixed into the existing genres (also instead of living animals), after TierZoo's short "Who Would Win?
+  Allosaurus VS Elephant" (377k views in 13 days, 2:36). Keep alternating formats: dinosaurs are a theme, not a new daily series.
+- That short credits a writer/animator and a storyboard artist, on a channel with 3.96M subscribers: the views are no proof that AI
+  pictures work. Our own AI-picture stories got 5, 0 and 0 views. So start with one test video.
+- Fits: "Who wins?" dinosaur vs living animal, difference videos, "Dinosaur Edition" quiz, true/false. Own match-ups and script.
+- Pictures (untested): Qwen-Image still -> Wan 2.2 (Space `zerogpu-aoti/wan2-2-fp8da-aoti-faster`, up to a few seconds per clip,
+  shared free daily quota), real Pixabay footage for the living animal. Sizes and bite forces need sources; they are estimates ("~").
+- Realistic AI footage: check YouTube's rule for altered or synthetic content and set the disclosure when uploading.
+
 ## Framing (user, 2026-12-27: "photos are cropped very badly, sometimes the head is missing")
 - The whole head must be in view in every shot. Every photo has a hand-read head box in `montage.HEADS`; always draw photos with
   `montage.shot()`, never with a bare `cover()`. A new photo needs a box (`tests/test_framing.py` checks all). Keep numbers off heads.
