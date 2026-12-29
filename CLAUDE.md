@@ -108,7 +108,9 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - `python3 population.py elephant --storyboard` / `python3 population.py elephant` → `out/videos/pop_<animal>.mp4`.
 - Web research: only WebSearch works here (ourworldindata.org, iucn.org etc. are blocked for fetching).
 
-## Animal stories (format 4, the main format)
+## Animal stories (format 4: STOPPED by the user, 2026-12-29)
+- **Make and upload no more stories like B6, Inky, Tsavo, Gustave, Togo or Wojtek** (5, 0 and 0 views). Gustave was taken out of the queue; the
+  three files wait in `out/videos/hold/`. The rest of this section is history. Footage videos (format 7) go on.
 - `wiewint/story.py` + `wiewint/stories.json`: narrated true stories (evolution, migration, behaviour...).
   **Every story needs its own `structure`** (survival story, first person, countdown, heist, detective...): never
   reuse an earlier one. A recurring style or character is fine. Facts only with `sources`; estimates say so.
@@ -124,7 +126,7 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   hundreds. Togo and Wojtek wait in `out/videos/hold/`; find the cause before making or uploading more. Cause unknown.
 - **Test (2026-12-27):** `gustave` is told with real Commons photos (`photos` in `stories.json`, `photo` + `cam` per scene: the
   camera moves between two [centre x, centre y, height] boxes) and has a question as title. Compare its views with the AI-picture stories.
-- Mix formats: stories, "Who wins?"/FFA, towers, quizzes; never the same format two days in a row.
+- Mix formats: footage videos, "Who wins?"/FFA, towers, quizzes; never the same format two days in a row.
 
 ## Difference videos (format 6)
 - "Jaguar or leopard: can you tell the difference?" (user, 2026-12-27, after a WildFacts short with 500k views). An entry in
@@ -190,7 +192,7 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   stays private without a date (ids in `old` in the state).
 - `cleanup [--dry-run]` deletes private uploads that have no publish date and were replaced (never public ones).
 - Queue filled through 2027-01-31 (user, 2026-12-27); then compare the formats and keep the best.
-- New stories go first (user left it to us, 2026-12-24): `promote --every 12 --start 2026-12-25T06:00 [--dry-run]` gives
+- Early slots (first made for stories, now for any named video): `promote --every 12 --start 2026-12-25T06:00 [--dry-run]` gives
   each new story an early slot (>= 48 h between stories) and moves that ranking or fight to the end of the queue.
 
 ## Notes
