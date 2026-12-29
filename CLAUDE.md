@@ -150,6 +150,13 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   (400-1500 views each until all titles became the same). Text stands above or below the footage. `edition1` goes public 2026-12-30.
 - `python3 quiz.py zoom1 --storyboard` / `python3 quiz.py zoom1` → `out/videos/quiz_zoom1.mp4`.
 
+## Fight reasons need variety (user, 2026-12-29: for future videos; do not change the queued ones)
+- "It's heavier" as the reason in every fight is boring. Cause: `matchup.main_reason` takes the largest factor, and `weight ** (2/3)`
+  nearly always is; 18 of the 20 queued "Who wins?" fights end with it. Weight may stay a reason, but not video after video.
+- Before making new fights: tell the win through something specific to that animal (weapon, bite, hide, speed, tactic, home turf),
+  sourced where it is a fact and true to how the winner was chosen; never the same reason in two fights in a row.
+- Also pick match-ups where the lighter animal can really win or it is close, and vary the course of the fight, not only the sentence.
+
 ## Dinosaurs (idea for later: make nothing until the user says so, 2026-12-29)
 - The user wants dinosaurs mixed into the existing genres (also instead of living animals), after TierZoo's short "Who Would Win?
   Allosaurus VS Elephant" (377k views in 13 days, 2:36). Keep alternating formats: dinosaurs are a theme, not a new daily series.
