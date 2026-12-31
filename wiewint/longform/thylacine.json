@@ -1125,9 +1125,15 @@
       ]
      ],
      "clock": "ago"
+    },
+    {
+     "clip": "317982",
+     "at": 1,
+     "grade": "warm",
+     "on": "young"
     }
    ],
-   "hold": 1.2
+   "hold": 0.6
   },
   {
    "say": "So who did it? There are three suspects.",
