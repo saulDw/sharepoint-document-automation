@@ -23,6 +23,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 import montage as M
+import music
 import photos
 import voice
 
@@ -158,7 +159,7 @@ class Seg:
 
 class Video:
     def __init__(self, animal: str):
-        self.d = load(animal)
+        self.key, self.d = animal, load(animal)
         self.cs = self.d["countries"]
         self.n = len(self.cs)
         sec = lambda s: int(round(s * FPS))
@@ -362,8 +363,7 @@ class Video:
             elif s.kind == "overview":
                 ev.append((t0, voice.sfx_whoosh(0.6), 0.5))
         out = voice.mix(total, ev)
-        bed = M.beat(total, bpm=128)[: len(out)]
-        return np.tanh((out * 0.9 + 0.45 * bed[: len(out)]) * 1.05) * 0.9
+        return music.under(np.tanh(out * 0.75), music.pick("ranking", f"pop_{self.key}"), loud=1.0, quiet=0.8)
 
 
 def wrap(txt: str, size: int, maxw: int) -> list[str]:

@@ -28,6 +28,7 @@ import numpy as np
 from PIL import Image
 
 import montage as M
+import music
 import voice
 
 HERE = Path(__file__).resolve().parent
@@ -418,7 +419,7 @@ class Story:
 
     # ------------------------------------------------------------------ sound
     def audio(self) -> np.ndarray:
-        ev = [(0, pad(self.total, self.d.get("chords", "hope")), 0.16)]
+        ev = []
         for g in self.segs:
             ev.append((g.start + LEAD, g.line.audio, 1.0))
             fx = g.scene.get("fx", [])
@@ -426,24 +427,8 @@ class Story:
                 ev.append((g.start, wind(g.dur + FADE, 0.5 if "rain" in fx else 0.12), 0.3))
             if "lightning" in fx:
                 ev += [(g.start + f0, M.sfx_boom(1.6), 0.4) for f0 in FLASHES[1:]]
-        return voice.mix(self.total, ev)
-
-
-def pad(total: float, mood: str) -> np.ndarray:
-    """Slow, soft chords (self-made, so no music licence is needed)."""
-    prog = {"hope": [(57, 60, 64), (53, 57, 60), (48, 55, 64), (55, 59, 62)],
-            "mystery": [(50, 53, 57), (46, 53, 58), (48, 51, 55), (45, 52, 57)]}[mood]
-    n = int(total * voice.SR)
-    out, L = np.zeros(n + voice.SR, np.float32), int(5.0 * voice.SR)
-    tt = np.arange(L) / voice.SR
-    env = np.minimum(1, np.minimum(tt / 1.4, (5.0 - tt) / 1.4))
-    for k in range(int(total / 3.6) + 1):
-        i = int(k * 3.6 * voice.SR)
-        c = sum(np.sin(2 * np.pi * 440 * 2 ** ((m - 69) / 12) * r * tt) / 3 for m in prog[k % 4] for r in (1, 1.003))
-        j = min(len(out), i + L)
-        if j > i:
-            out[i:j] += (c * env)[: j - i].astype(np.float32)
-    return out[:n]
+        name = f"{self.d.get('format', 'story')}_{self.key}"
+        return music.under(voice.mix(self.total, ev), music.pick(self.d.get("chords", "hope"), name))
 
 
 def wind(dur: float, bright: float) -> np.ndarray:

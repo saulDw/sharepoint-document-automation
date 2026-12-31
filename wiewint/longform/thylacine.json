@@ -1,0 +1,2412 @@
+{
+ "yt_title": "The Last Tasmanian Tiger Was Not the Last One",
+ "intro": "The wrong ending",
+ "text": "How the Tasmanian tiger (thylacine) lost a continent, then an island, and why the famous “last one” was not the last one. With an animated map of its shrinking range. The maps are simplified reconstructions; ranges between fossil sites and records are estimates.",
+ "hashtags": [
+  "TasmanianTiger",
+  "Thylacine",
+  "ExtinctAnimals",
+  "Documentary",
+  "History"
+ ],
+ "voice": "bm_george",
+ "speed": 1.0,
+ "ranges": {
+  "mainland": {
+   "ago": true,
+   "keep": -39.25,
+   "area": "sahul",
+   "home": [
+    -120,
+    134,
+    -25
+   ],
+   "wobble": 350,
+   "soft": 420,
+   "anchors": [
+    [
+     141,
+     -5,
+     3900
+    ],
+    [
+     137,
+     -4,
+     3800
+    ],
+    [
+     146,
+     -7,
+     4000
+    ],
+    [
+     133,
+     -24,
+     4300
+    ],
+    [
+     140,
+     -24,
+     4700
+    ],
+    [
+     145,
+     -19,
+     5000
+    ],
+    [
+     143,
+     -13,
+     5600
+    ],
+    [
+     122,
+     -20,
+     4600
+    ],
+    [
+     128,
+     -17,
+     4400
+    ],
+    [
+     118,
+     -23,
+     4100
+    ],
+    [
+     133,
+     -13,
+     3650
+    ],
+    [
+     116.5,
+     -32.5,
+     3350
+    ],
+    [
+     126,
+     -31.3,
+     3300
+    ],
+    [
+     138,
+     -33,
+     3800
+    ],
+    [
+     143,
+     -34,
+     4000
+    ],
+    [
+     149,
+     -32,
+     3700
+    ],
+    [
+     146.5,
+     -37.2,
+     3420
+    ],
+    [
+     152,
+     -28,
+     4400
+    ]
+   ]
+  },
+  "southeast": {
+   "ago": true,
+   "area": "strait",
+   "home": [
+    -75,
+    146.6,
+    -42
+   ],
+   "wobble": 0,
+   "soft": 100,
+   "anchors": [
+    [
+     146,
+     -37,
+     1
+    ],
+    [
+     146.6,
+     -42,
+     1
+    ]
+   ]
+  },
+  "tasmania": {
+   "area": "tasmania",
+   "home": [
+    0,
+    146.6,
+    -42
+   ],
+   "wobble": 5,
+   "soft": 7,
+   "anchors": [
+    [
+     147.35,
+     -42.8,
+     1838
+    ],
+    [
+     147.4,
+     -42.2,
+     1850
+    ],
+    [
+     147.2,
+     -41.6,
+     1852
+    ],
+    [
+     147.9,
+     -42.4,
+     1872
+    ],
+    [
+     148.1,
+     -41.6,
+     1893
+    ],
+    [
+     147.8,
+     -41.2,
+     1888
+    ],
+    [
+     146.5,
+     -41.25,
+     1886
+    ],
+    [
+     146.7,
+     -41.9,
+     1909
+    ],
+    [
+     146.2,
+     -41.7,
+     1912
+    ],
+    [
+     145.3,
+     -41.0,
+     1926
+    ],
+    [
+     144.9,
+     -41.2,
+     1927
+    ],
+    [
+     145.2,
+     -41.8,
+     1920
+    ],
+    [
+     146.35,
+     -42.55,
+     1946
+    ],
+    [
+     145.7,
+     -42.4,
+     1921
+    ],
+    [
+     146,
+     -43.1,
+     1923
+    ],
+    [
+     146.7,
+     -43.3,
+     1908
+    ],
+    [
+     146.9,
+     -42.9,
+     1890
+    ],
+    [
+     147,
+     -43.4,
+     1885
+    ]
+   ]
+  }
+ },
+ "sources": [
+  "Brook et al. (2023), Resolving when (and where) the Thylacine went extinct, Science of the Total Environment",
+  "White, Mitchell & Austin (2018), High-quality fossil dates support a synchronous, Late Holocene extinction of devils and thylacines in mainland Australia, Biology Letters",
+  "White et al. (2018), Ancient mitochondrial genomes reveal the demographic history and phylogeography of the extinct, enigmatic thylacine, Journal of Biogeography",
+  "Rovinsky et al. (2020), Did the thylacine violate the costs of carnivory?, Proceedings of the Royal Society B",
+  "Attard et al. (2011), on the skull and prey size of the thylacine, Journal of Zoology",
+  "Feigin et al. (2017), Genome of the Tasmanian tiger, Nature Ecology & Evolution",
+  "Robert Paddle (2000), The Last Tasmanian Tiger: The History and Extinction of the Thylacine",
+  "Eric Guiler (1985), Thylacine: The Tragedy of the Tasmanian Tiger",
+  "Carol Freeman (2005), Is this picture worth a thousand words?, Australian Zoologist",
+  "Tasmanian Museum and Art Gallery, announcement of December 2022",
+  "National Museum of Australia: Extinction of thylacine; Separation of Tasmania; Mummified thylacine",
+  "Griffith University (March 2026), thylacine rock art in Arnhem Land",
+  "National Film and Sound Archive of Australia, thylacine footage"
+ ],
+ "scenes": [
+  {
+   "say": "This animal is dead. Every one of them. And almost everything you have heard about its last days is wrong.",
+   "shots": [
+    {
+     "photo": "yawn",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ]
+    },
+    {
+     "photo": "pair",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "almost"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "EVERYTHING YOU HEARD|*IS WRONG*",
+     "on": "almost"
+    }
+   ],
+   "music": "swan_lake",
+   "lead": 0.6
+  },
+  {
+   "say": "Its name was not Benjamin. The famous film does not show the last one. And the real last one, an old female, lay forgotten in a cupboard for eighty-five years, after a tour of local schools.",
+   "shots": [
+    {
+     "photo": "film1933",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ]
+    },
+    {
+     "clip": "51771",
+     "at": 8,
+     "grade": "cold",
+     "on": "real"
+    },
+    {
+     "photo": "skin",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "tour"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "NOT BENJAMIN",
+     "on": "Benjamin",
+     "off": "real"
+    },
+    {
+     "kind": "big",
+     "text": "LOST FOR|*85 YEARS*",
+     "on": "eighty-five"
+    }
+   ]
+  },
+  {
+   "say": "This is how the Tasmanian tiger lost a continent. Then an island. Then its life, in a cage in a zoo.",
+   "shots": [
+    {
+     "map": "sahul",
+     "view": [
+      [
+       136,
+       -24,
+       104
+      ],
+      [
+       140,
+       -31,
+       64
+      ]
+     ],
+     "range": "mainland",
+     "time": [
+      21000,
+      2600
+     ],
+     "pause": [
+      0.0,
+      0.75
+     ],
+     "sim": false
+    },
+    {
+     "map": "tasmania",
+     "fly": [
+      [
+       146.6,
+       -42.3,
+       900,
+       1300,
+       -12
+      ],
+      [
+       146.6,
+       -42.3,
+       640,
+       1000,
+       6
+      ]
+     ],
+     "range": "tasmania",
+     "time": [
+      1890,
+      1931
+     ],
+     "on": "island",
+     "sim": false
+    },
+    {
+     "clip": "51771",
+     "at": 10,
+     "grade": "cold",
+     "on": "cage"
+    }
+   ]
+  },
+  {
+   "say": "And stay for the end. Because there is one question scientists only answered with numbers in 2023: when did the last tiger really die? The answer may be: during your lifetime.",
+   "shots": [
+    {
+     "clip": "73290",
+     "at": 4,
+     "grade": "cold"
+    },
+    {
+     "clip": "11721",
+     "at": 2,
+     "grade": "",
+     "on": "when"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "WHEN DID THE LAST ONE|REALLY DIE?",
+     "on": "when",
+     "off": "answer",
+     "offnth": 1
+    },
+    {
+     "kind": "mid",
+     "text": "DURING|*YOUR LIFETIME?*",
+     "on": "during"
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "Chapter one. The wolf that was not a wolf.",
+   "shots": [
+    {
+     "clip": "49981",
+     "at": 6,
+     "grade": "dark"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "no": "CHAPTER ONE",
+     "text": "The wolf that was not a wolf",
+     "at": 0.2
+    }
+   ],
+   "music": "morning_mood",
+   "hold": 0.8
+  },
+  {
+   "say": "Look at it. The head of a wolf. The stripes of a tiger. A stiff tail, like a kangaroo.",
+   "shots": [
+    {
+     "photo": "head",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": null
+    },
+    {
+     "photo": "stripes",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "stripes"
+    },
+    {
+     "photo": "tail",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "tail"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Thylacinus cynocephalus: “the pouched one with the dog's head”"
+    }
+   ]
+  },
+  {
+   "say": "So here is a question. Which of these three is its closest living relative? The dingo? The red kangaroo? Or the numbat, a termite eater not much bigger than a squirrel? You have five seconds.",
+   "shots": [
+    {
+     "three": [
+      {
+       "clip": "45023",
+       "at": 1,
+       "cx": 0.44,
+       "cy": 0.42,
+       "h": 0.45
+      },
+      {
+       "clip": "285702",
+       "at": 1,
+       "cx": 0.4,
+       "cy": 0.5,
+       "h": 0.86
+      },
+      {
+       "clip": "22538",
+       "at": 0.2,
+       "cx": 0.42,
+       "cy": 0.45,
+       "h": 0.8
+      }
+     ]
+    }
+   ],
+   "over": [
+    {
+     "kind": "options",
+     "text": "DINGO|KANGAROO|NUMBAT",
+     "on": "dingo"
+    },
+    {
+     "kind": "timer",
+     "sec": 5,
+     "on": "seconds",
+     "delay": 0.7
+    }
+   ],
+   "hold": 5.4
+  },
+  {
+   "say": "If you said the dingo, you are wrong by more than a hundred and twenty million years. It is the little numbat.",
+   "shots": [
+    {
+     "three": [
+      {
+       "clip": "45023",
+       "at": 1,
+       "cx": 0.44,
+       "cy": 0.42,
+       "h": 0.45
+      },
+      {
+       "clip": "285702",
+       "at": 1,
+       "cx": 0.4,
+       "cy": 0.5,
+       "h": 0.86
+      },
+      {
+       "clip": "22538",
+       "at": 0.2,
+       "cx": 0.42,
+       "cy": 0.45,
+       "h": 0.8
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "over": [
+    {
+     "kind": "options",
+     "text": "DINGO|KANGAROO|NUMBAT",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "The thylacine was a marsupial. Its babies grew up in a pouch. Even the males had one, facing backwards, to protect their most delicate parts while they ran through the bush.",
+   "shots": [
+    {
+     "clip": "190814",
+     "at": 3,
+     "grade": "warm",
+     "cam": [
+      [
+       0.42,
+       0.5,
+       0.95
+      ],
+      [
+       0.42,
+       0.45,
+       0.8
+      ]
+     ]
+    },
+    {
+     "photo": "pouch",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "males"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "EVEN THE MALES|*HAD A POUCH*",
+     "on": "males"
+    }
+   ]
+  },
+  {
+   "say": "Evolution had built the same animal twice. Once from the ancestors of the wolf. And once, on the other side of the world, from something with a pouch.",
+   "shots": [
+    {
+     "clip": "216196",
+     "at": 2,
+     "grade": "",
+     "cam": [
+      [
+       0.45,
+       0.45,
+       1
+      ],
+      [
+       0.47,
+       0.38,
+       0.8
+      ]
+     ]
+    },
+    {
+     "photo": "head2",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "other"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "THE SAME IDEA, TWICE",
+     "on": "twice",
+     "off": "other",
+     "y": 880,
+     "size": 84
+    }
+   ]
+  },
+  {
+   "say": "But it had one trick no wolf has. It could open its jaws up to eighty degrees. That looks terrifying. And that look would cost it dearly.",
+   "shots": [
+    {
+     "clip": "138688",
+     "at": 3,
+     "grade": "",
+     "cam": [
+      [
+       0.62,
+       0.4,
+       0.9
+      ],
+      [
+       0.62,
+       0.36,
+       0.75
+      ]
+     ]
+    },
+    {
+     "photo": "yawn",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.45,
+       0.7
+      ]
+     ],
+     "on": "open"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "80°",
+     "on": "eighty",
+     "size": 170
+    }
+   ]
+  },
+  {
+   "say": "So how big was this monster? For more than a century, books said about thirty kilos. Then, in 2020, scientists scanned ninety-three specimens in six countries. The real average was under seventeen. Remember that number. Seventeen kilos. It will matter when we get to the sheep.",
+   "shots": [
+    {
+     "photo": "body",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "grade": "old"
+    },
+    {
+     "dark": 1,
+     "on": "century"
+    }
+   ],
+   "over": [
+    {
+     "kind": "bars",
+     "on": "century",
+     "hot": 1,
+     "y": 330,
+     "bars": [
+      [
+       "What the books said",
+       29.5,
+       "29.5 kg"
+      ],
+      [
+       "93 specimens, 3D scanned (Rovinsky et al., 2020)",
+       16.7,
+       "16.7 kg"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Chapter two. The lost continent.",
+   "shots": [
+    {
+     "clip": "317982",
+     "at": 4,
+     "grade": "dark"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "no": "CHAPTER TWO",
+     "text": "The lost continent",
+     "at": 0.2
+    }
+   ],
+   "music": "greensleeves",
+   "hold": 0.8
+  },
+  {
+   "say": "Go back twenty-one thousand years, to the coldest part of the last ice age. So much water was frozen that the sea stood a hundred and twenty metres lower. Australia, New Guinea and Tasmania were one single land.",
+   "shots": [
+    {
+     "map": "sahul",
+     "view": [
+      [
+       134,
+       -27,
+       86
+      ],
+      [
+       136,
+       -23.5,
+       102
+      ]
+     ],
+     "sea": [
+      0,
+      -120
+     ],
+     "pause": [
+      0.3,
+      0.7
+     ],
+     "places": [
+      [
+       "~NEW GUINEA",
+       141,
+       -5.5,
+       0.72
+      ],
+      [
+       "~AUSTRALIA",
+       134,
+       -25,
+       0.78
+      ],
+      [
+       "~TASMANIA",
+       146.6,
+       -44.8,
+       0.84
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "And the tiger lived all over it. Its bones have been found in every Australian state, and in New Guinea.",
+   "shots": [
+    {
+     "map": "sahul",
+     "view": [
+      [
+       136,
+       -23.5,
+       102
+      ],
+      [
+       137,
+       -24.5,
+       94
+      ]
+     ],
+     "sea": -120,
+     "range": "mainland",
+     "keys": [
+      [
+       0,
+       60000
+      ],
+      [
+       0.45,
+       21000
+      ],
+      [
+       1,
+       20500
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "In the far north, people painted it on the rocks. More than a hundred and sixty of those paintings are known. Some were touched up again, long after they were made. You do not do that for a pest. You do that for something that matters.",
+   "shots": [
+    {
+     "clip": "317982",
+     "at": 9,
+     "grade": "warm"
+    },
+    {
+     "photo": "rockart",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "painted"
+    },
+    {
+     "clip": "110727",
+     "at": 2,
+     "grade": "warm",
+     "on": "touched"
+    },
+    {
+     "clip": "257593",
+     "at": 1,
+     "grade": "",
+     "on": "pest"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "160+|*ROCK PAINTINGS*",
+     "on": "hundred",
+     "off": "touched"
+    }
+   ]
+  },
+  {
+   "say": "Then the ice melted, and the sea came back. New Guinea was cut off. And in the south, about twelve thousand years ago, the water closed behind the tigers of the south. Tasmania had become an island.",
+   "shots": [
+    {
+     "map": "sahul",
+     "view": [
+      [
+       136,
+       -23.5,
+       102
+      ],
+      [
+       139,
+       -25,
+       90
+      ]
+     ],
+     "sea": [
+      -120,
+      -40
+     ],
+     "pause": [
+      0.1,
+      0.95
+     ],
+     "range": "mainland",
+     "time": [
+      14500,
+      12500
+     ],
+     "clock": "ago"
+    },
+    {
+     "map": "strait",
+     "view": [
+      [
+       146.2,
+       -40.6,
+       20
+      ],
+      [
+       146.2,
+       -40.9,
+       15
+      ]
+     ],
+     "sea": [
+      -75,
+      0
+     ],
+     "range": "southeast",
+     "time": [
+      12800,
+      11500
+     ],
+     "pause": [
+      0.05,
+      0.8
+     ],
+     "on": "south",
+     "places": [
+      [
+       "~BASS STRAIT",
+       145.6,
+       -39.75,
+       0.72
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "It must have looked like a prison. It turned out to be a lifeboat.",
+   "shots": [
+    {
+     "map": "tasmania",
+     "fly": [
+      [
+       146.5,
+       -41.9,
+       820,
+       1250,
+       20
+      ],
+      [
+       146.5,
+       -41.9,
+       620,
+       1050,
+       -4
+      ]
+     ],
+     "range": "tasmania",
+     "time": [
+      1700,
+      1700
+     ],
+     "sim": false
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "NOT A PRISON.|*A LIFEBOAT.*",
+     "on": "lifeboat"
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "say": "Because on the mainland, something went terribly wrong. Watch the map.",
+   "shots": [
+    {
+     "map": "sahul",
+     "view": [
+      [
+       134,
+       -28.5,
+       76
+      ],
+      [
+       134,
+       -28.5,
+       76
+      ]
+     ],
+     "range": "mainland",
+     "time": [
+      8000,
+      5200
+     ],
+     "pause": [
+      0.3,
+      1
+     ],
+     "clock": "ago"
+    }
+   ],
+   "music": "dies_irae"
+  },
+  {
+   "say": "One region after another falls silent. By about three thousand two hundred years ago, the last tiger of mainland Australia is gone. A continent, lost.",
+   "shots": [
+    {
+     "map": "sahul",
+     "view": [
+      [
+       134,
+       -28.5,
+       76
+      ],
+      [
+       136,
+       -30.5,
+       64
+      ]
+     ],
+     "range": "mainland",
+     "keys": [
+      [
+       0,
+       5200
+      ],
+      [
+       0.62,
+       3250
+      ],
+      [
+       1,
+       3150
+      ]
+     ],
+     "clock": "ago"
+    }
+   ],
+   "hold": 1.2
+  },
+  {
+   "say": "So who did it? There are three suspects.",
+   "shots": [
+    {
+     "clip": "382028",
+     "at": 2,
+     "grade": "dark"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "THREE SUSPECTS",
+     "on": "three"
+    }
+   ]
+  },
+  {
+   "say": "Suspect one: the dingo. It arrived with sailors, not long before the tiger vanished. Suspicious.",
+   "shots": [
+    {
+     "clip": "45023",
+     "at": 3,
+     "grade": "warm",
+     "cam": [
+      [
+       0.44,
+       0.42,
+       0.7
+      ],
+      [
+       0.44,
+       0.42,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "1. THE DINGO",
+     "on": "dingo"
+    }
+   ]
+  },
+  {
+   "say": "Suspect two: us. In those same centuries, the number of people was growing, with better tools for hunting.",
+   "shots": [
+    {
+     "clip": "257593",
+     "at": 3,
+     "grade": ""
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "2. PEOPLE",
+     "on": "us"
+    }
+   ]
+  },
+  {
+   "say": "Suspect three: the weather. DNA from fifty-one old bones and skins points to long droughts, that hit just then.",
+   "shots": [
+    {
+     "clip": "317977",
+     "at": 1,
+     "grade": "warm"
+    },
+    {
+     "clip": "398142",
+     "at": 2,
+     "grade": "warm",
+     "on": "long"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "3. DROUGHT",
+     "on": "weather"
+    }
+   ]
+  },
+  {
+   "say": "The jury is still out. It may well have been all three together. But in one dry cave under the Nullarbor desert, the evidence is still there: the head of a tiger, dried by the desert air, with the skin still on it, after more than three thousand years.",
+   "shots": [
+    {
+     "clip": "110727",
+     "at": 6,
+     "grade": "dark"
+    },
+    {
+     "clip": "398142",
+     "at": 8,
+     "grade": "dark",
+     "on": "cave"
+    },
+    {
+     "photo": "mummy",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "head"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Nullarbor Plain",
+     "on": "Nullarbor"
+    },
+    {
+     "kind": "big",
+     "text": "3,000 YEARS OLD|*STILL WITH SKIN*",
+     "on": "skin"
+    }
+   ]
+  },
+  {
+   "say": "Meanwhile, on that island in the south, there were no dingoes. There, the tiger was fine. Until, one morning in 1803, there were sails on the horizon.",
+   "shots": [
+    {
+     "clip": "207485",
+     "at": 2,
+     "grade": ""
+    },
+    {
+     "clip": "163778",
+     "at": 1,
+     "grade": "",
+     "on": "tiger"
+    },
+    {
+     "clip": "111330",
+     "at": 3,
+     "grade": "",
+     "on": "Until"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "1803",
+     "on": "1803",
+     "size": 170
+    }
+   ],
+   "music": "none",
+   "hold": 1
+  },
+  {
+   "say": "Chapter three. The scapegoat.",
+   "shots": [
+    {
+     "clip": "154677",
+     "at": 3,
+     "grade": "dark"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "no": "CHAPTER THREE",
+     "text": "The scapegoat",
+     "at": 0.2
+    }
+   ],
+   "music": "moonlight",
+   "hold": 0.8
+  },
+  {
+   "say": "The British brought sheep. Lots of sheep. And the sheep began to die. So who was to blame? In the forest lived an animal with stripes, and a very big mouth.",
+   "shots": [
+    {
+     "clip": "200245",
+     "at": 2,
+     "grade": "cold"
+    },
+    {
+     "clip": "154677",
+     "at": 8,
+     "grade": "",
+     "on": "sheep"
+    },
+    {
+     "clip": "73290",
+     "at": 10,
+     "grade": "cold",
+     "on": "blame"
+    },
+    {
+     "photo": "yawn",
+     "cam": [
+      [
+       0.5,
+       0.45,
+       0.8
+      ],
+      [
+       0.5,
+       0.45,
+       0.6
+      ]
+     ],
+     "on": "stripes"
+    }
+   ]
+  },
+  {
+   "say": "In 1830 a sheep company put the first price on its head. But here is the strange part. The diaries of that same company tell us what was killing a lot of its sheep. Dogs.",
+   "shots": [
+    {
+     "clip": "145897",
+     "at": 2,
+     "grade": "warm"
+    },
+    {
+     "clip": "99964",
+     "at": 3,
+     "grade": "",
+     "on": "strange"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Van Diemen's Land Company, bounty from 1830",
+     "on": "1830",
+     "off": "strange"
+    },
+    {
+     "kind": "mid",
+     "text": "DOGS.",
+     "on": "Dogs",
+     "size": 200
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "say": "Historian Robert Paddle thinks the company needed an excuse. The business was doing badly. A monster in the woods sounds better than bad management.",
+   "shots": [
+    {
+     "clip": "73548",
+     "at": 3,
+     "grade": "dark"
+    },
+    {
+     "clip": "203449",
+     "at": 3,
+     "grade": "dark",
+     "on": "monster"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Robert Paddle, “The Last Tasmanian Tiger”"
+    }
+   ]
+  },
+  {
+   "say": "And now remember that number. Seventeen kilos. A sheep weighs three times as much. In 2011, researchers calculated what those jaws could handle. Their answer: probably nothing much bigger than a possum.",
+   "shots": [
+    {
+     "dark": 1
+    },
+    {
+     "photo": "skull",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "researchers"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "*17 KILOS*",
+     "on": "Seventeen",
+     "off": "researchers",
+     "size": 190
+    },
+    {
+     "kind": "big",
+     "text": "PREY: PROBABLY|*POSSUM-SIZED*",
+     "on": "nothing"
+    }
+   ]
+  },
+  {
+   "say": "It did not help. In 1888 the government joined in. One pound for every adult. Ten shillings for every pup. Take a guess: how many did they pay for? Five hundred? A thousand?",
+   "shots": [
+    {
+     "photo": "bagged",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ]
+    },
+    {
+     "photo": "hunter",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "pound"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "£1 PER ADULT|*10 SHILLINGS PER PUP*",
+     "on": "pound",
+     "off": "Take"
+    },
+    {
+     "kind": "mid",
+     "text": "HOW MANY?",
+     "on": "Take",
+     "size": 170
+    }
+   ],
+   "music": "mountain_king"
+  },
+  {
+   "say": "Every little tiger on this screen is one that was paid for. Two thousand, one hundred and eighty-four. And those are only the ones in the books. The real number may be twice as high.",
+   "shots": [
+    {
+     "tally": 1,
+     "grid": [
+      78,
+      28
+     ]
+    }
+   ],
+   "over": [
+    {
+     "kind": "count",
+     "to": 2184,
+     "on": "Two",
+     "sec": 2.6,
+     "y": 370,
+     "boom": true
+    }
+   ],
+   "hold": 1.2
+  },
+  {
+   "say": "What does that do to a whole island? Watch. First the farmland in the middle and the south-east. Then the coast. Then the highlands.",
+   "shots": [
+    {
+     "map": "tasmania",
+     "view": [
+      [
+       146.6,
+       -41.9,
+       8.6
+      ],
+      [
+       146.5,
+       -42.0,
+       7.6
+      ]
+     ],
+     "range": "tasmania",
+     "time": [
+      1803,
+      1900
+     ],
+     "clock": "TASMANIA",
+     "pause": [
+      0.1,
+      1
+     ],
+     "places": [
+      [
+       "Hobart",
+       147.33,
+       -42.88,
+       0.1
+      ],
+      [
+       "Launceston",
+       147.14,
+       -41.44,
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "In 1900, the government still paid for a hundred and fifty-three tigers. Nine years later, the number was zero. Not because the hunters had stopped. Because they could not find any more.",
+   "shots": [
+    {
+     "map": "tasmania",
+     "fly": [
+      [
+       146.3,
+       -42.1,
+       760,
+       1200,
+       -25
+      ],
+      [
+       146.2,
+       -42.1,
+       560,
+       980,
+       5
+      ]
+     ],
+     "range": "tasmania",
+     "time": [
+      1900,
+      1912
+     ],
+     "clock": "TASMANIA"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "1900: 153|*1909: 0*",
+     "on": "zero"
+    }
+   ]
+  },
+  {
+   "say": "Some researchers believe a disease finished what the guns began. We will never know for sure. But we do know what people were being told.",
+   "shots": [
+    {
+     "clip": "34608",
+     "at": 2,
+     "grade": "cold"
+    },
+    {
+     "clip": "99964",
+     "at": 1,
+     "grade": "",
+     "on": "told"
+    }
+   ],
+   "music": "fur_elise"
+  },
+  {
+   "say": "Take this photo, printed in 1921. A tiger with a chicken in its mouth. A thief, caught in the act. There is only one problem. One researcher studied the glass negative, and concluded that this tiger was stuffed.",
+   "shots": [
+    {
+     "photo": "chicken",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ]
+    },
+    {
+     "photo": "chicken",
+     "cam": [
+      [
+       0.45,
+       0.45,
+       0.6
+      ],
+      [
+       0.45,
+       0.45,
+       0.45
+      ]
+     ],
+     "on": "problem"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Photo: Henry Burrell, 1921"
+    },
+    {
+     "kind": "big",
+     "text": "STUFFED?",
+     "on": "stuffed",
+     "size": 150
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "Others say it was alive, but locked in a cage for the picture. They still fight about it today. Either way, it was no wild thief.",
+   "shots": [
+    {
+     "photo": "chicken",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.8
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ]
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Freeman (2005) against Paddle and Roberts",
+     "on": "fight"
+    }
+   ]
+  },
+  {
+   "say": "Chapter four. The wrong tiger.",
+   "shots": [
+    {
+     "clip": "203449",
+     "at": 8,
+     "grade": "dark"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "no": "CHAPTER FOUR",
+     "text": "The wrong tiger",
+     "at": 0.2
+    }
+   ],
+   "music": "none",
+   "hold": 0.8
+  },
+  {
+   "say": "By 1930, a wild tiger was so rare that shooting one made history. It was the last one ever recorded.",
+   "shots": [
+    {
+     "photo": "batty",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ]
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "1930",
+     "on": "1930",
+     "size": 170
+    }
+   ],
+   "music": "swan_lake"
+  },
+  {
+   "say": "Three years later, a man with a camera walks into the zoo in Hobart. He films for less than eighty seconds. It is still the longest film we have of a living tiger.",
+   "shots": [
+    {
+     "photo": "film1933",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ]
+    },
+    {
+     "photo": "film1933b",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "films"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Hobart Zoo, December 1933. Film: David Fleay"
+    },
+    {
+     "kind": "big",
+     "text": "LESS THAN|*80 SECONDS*",
+     "on": "eighty"
+    }
+   ]
+  },
+  {
+   "say": "The world calls this animal Benjamin, the last Tasmanian tiger. But that name comes from one man, who said on the radio in 1968 that he had been its keeper. The daughter of the zoo's curator said that nobody there had ever used it.",
+   "shots": [
+    {
+     "photo": "film1933b",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.9
+      ],
+      [
+       0.5,
+       0.5,
+       0.7
+      ]
+     ]
+    },
+    {
+     "photo": "zoo",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "radio"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "“BENJAMIN”",
+     "on": "Benjamin",
+     "off": "radio"
+    },
+    {
+     "kind": "big",
+     "text": "NOBODY AT THE ZOO|*USED THAT NAME*",
+     "on": "daughter"
+    }
+   ]
+  },
+  {
+   "say": "And here is the twist. This was not the last one. So who was?",
+   "shots": [
+    {
+     "clip": "51771",
+     "at": 9,
+     "grade": "cold"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "NOT THE LAST ONE",
+     "on": "not"
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "In May 1936, a trapper called Elias Churchill came out of the Florentine Valley with an old female, and sold her to the zoo. Hardly anyone knew she was there.",
+   "shots": [
+    {
+     "map": "tasmania",
+     "fly": [
+      [
+       146.4,
+       -42.55,
+       420,
+       700,
+       -30
+      ],
+      [
+       146.4,
+       -42.55,
+       260,
+       470,
+       0
+      ]
+     ],
+     "range": "tasmania",
+     "time": [
+      1931,
+      1935
+     ],
+     "sim": false
+    },
+    {
+     "clip": "203449",
+     "at": 2,
+     "grade": "dark",
+     "on": "old"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Florentine Valley, Tasmania, May 1936",
+     "on": "Florentine"
+    }
+   ]
+  },
+  {
+   "say": "On the tenth of July, after all those years, the government finally protected the tiger by law. It helped for fifty-nine days.",
+   "shots": [
+    {
+     "clip": "99964",
+     "at": 5,
+     "grade": ""
+    },
+    {
+     "dark": 1,
+     "on": "helped"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "PROTECTED FOR|*59 DAYS*",
+     "on": "helped",
+     "size": 140
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "say": "The seventh of September, 1936. A freezing night in Hobart. The story goes that the door to her shelter was shut, with the tiger on the wrong side. In the morning, she was dead.",
+   "shots": [
+    {
+     "clip": "11721",
+     "at": 6,
+     "grade": "cold"
+    },
+    {
+     "clip": "51771",
+     "at": 8,
+     "grade": "cold",
+     "on": "shelter"
+    },
+    {
+     "clip": "161060",
+     "at": 4,
+     "grade": "",
+     "on": "morning"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Hobart Zoo, 7 September 1936"
+    }
+   ],
+   "music": "moonlight",
+   "hold": 1.2
+  },
+  {
+   "say": "The last known tiger on Earth. You would expect headlines. A statue. At least a label. But the museum that got her body did not even write it down.",
+   "shots": [
+    {
+     "photo": "zoo",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.9
+      ],
+      [
+       0.5,
+       0.5,
+       0.7
+      ]
+     ]
+    },
+    {
+     "clip": "99964",
+     "at": 3,
+     "grade": "dark",
+     "on": "museum"
+    }
+   ]
+  },
+  {
+   "say": "So for years, her skin travelled from school to school. Children could touch it. No one in the room knew what they were holding. Then she ended up in a cupboard, and the world spent decades asking the same question: where is the last tiger?",
+   "shots": [
+    {
+     "photo": "skin",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ]
+    },
+    {
+     "dark": 1,
+     "on": "Then"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "LOST FOR|*85 YEARS*",
+     "on": "decades",
+     "size": 140
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "say": "Until 2022. Two researchers found an old, unpublished note, by the man who had stuffed animals for the museum. They followed it, and opened a cupboard. There she was.",
+   "shots": [
+    {
+     "clip": "99964",
+     "at": 0,
+     "grade": "warm"
+    },
+    {
+     "clip": "51771",
+     "at": 10,
+     "grade": "",
+     "on": "opened"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "2022",
+     "on": "2022",
+     "off": "unpublished",
+     "size": 170
+    },
+    {
+     "kind": "mid",
+     "text": "THERE SHE WAS.",
+     "on": "There"
+    }
+   ],
+   "hold": 1
+  },
+  {
+   "say": "Chapter five. The ghost.",
+   "shots": [
+    {
+     "clip": "73290",
+     "at": 16,
+     "grade": "night"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "no": "CHAPTER FIVE",
+     "text": "The ghost",
+     "at": 0.2
+    }
+   ],
+   "music": "greensleeves",
+   "hold": 0.8
+  },
+  {
+   "say": "But if she was the last one, somebody forgot to tell the people of Tasmania. They kept seeing tigers.",
+   "shots": [
+    {
+     "clip": "163778",
+     "at": 6,
+     "grade": "dark"
+    },
+    {
+     "clip": "203449",
+     "at": 4,
+     "grade": "dark",
+     "on": "kept"
+    }
+   ]
+  },
+  {
+   "say": "1982. Two o'clock in the morning, pouring rain. A wildlife ranger, Hans Naarding, is asleep in his car. He wakes up, and shines his torch into the dark. And there, in the beam, stands an animal.",
+   "shots": [
+    {
+     "clip": "161060",
+     "at": 2,
+     "grade": ""
+    },
+    {
+     "clip": "84916",
+     "at": 3,
+     "grade": "night",
+     "on": "ranger"
+    },
+    {
+     "clip": "73290",
+     "at": 2,
+     "grade": "night",
+     "on": "shines"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "North-west Tasmania, 1982"
+    }
+   ],
+   "music": "none"
+  },
+  {
+   "say": "He does not scream. He does not run. He counts. Twelve stripes. Then it walks off into the rain, and it is gone.",
+   "shots": [
+    {
+     "clip": "73290",
+     "at": 8,
+     "grade": "night"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "12 STRIPES",
+     "on": "Twelve",
+     "off": "Then",
+     "size": 150
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "say": "The head of the wildlife service called it the best sighting in its history. They searched the whole area. They found nothing.",
+   "shots": [
+    {
+     "clip": "34608",
+     "at": 8,
+     "grade": "cold"
+    }
+   ],
+   "music": "swan_lake"
+  },
+  {
+   "say": "In 2023, scientists put every report they could find into one big database. One thousand, two hundred and thirty-seven of them. Each report got a score for how believable it was. And then they let the numbers speak.",
+   "shots": [
+    {
+     "clip": "34608",
+     "at": 1,
+     "grade": "dark"
+    },
+    {
+     "dark": 1,
+     "on": "thousand"
+    }
+   ],
+   "over": [
+    {
+     "kind": "count",
+     "to": 1237,
+     "on": "thousand",
+     "sec": 2.2
+    },
+    {
+     "kind": "mid",
+     "text": "*SIGHTINGS SINCE 1910*",
+     "on": "hundred",
+     "y": 690,
+     "size": 60
+    }
+   ]
+  },
+  {
+   "say": "The tiger most likely did not die out in 1936. If you only trust the best evidence, it was somewhere between the forties and the seventies. If you give the good sightings a chance, it was as late as the end of the eighties, or even the start of this century.",
+   "shots": [
+    {
+     "map": "tasmania",
+     "view": [
+      [
+       146.5,
+       -42.0,
+       7.6
+      ],
+      [
+       146.0,
+       -42.7,
+       5.4
+      ]
+     ]
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "BEST EVIDENCE ONLY|*1940s TO 1970s*",
+     "on": "best",
+     "off": "give"
+    },
+    {
+     "kind": "big",
+     "text": "WITH THE GOOD SIGHTINGS|*LATE 1980s TO EARLY 2000s*",
+     "on": "give"
+    }
+   ]
+  },
+  {
+   "say": "Think about that. How old were you in the year 2000? You, or your parents, may have shared this planet with the Tasmanian tiger. And everyone thought it was already gone.",
+   "shots": [
+    {
+     "clip": "163778",
+     "at": 2,
+     "grade": "dark"
+    },
+    {
+     "clip": "204564",
+     "at": 2,
+     "grade": "cold",
+     "on": "shared"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "HOW OLD WERE YOU|*IN 2000?*",
+     "on": "old",
+     "off": "shared"
+    }
+   ],
+   "hold": 1.1
+  },
+  {
+   "say": "Could one still be out there today? The same study leaves the door open. A very small chance, in the empty south-west.",
+   "shots": [
+    {
+     "map": "tasmania",
+     "fly": [
+      [
+       145.9,
+       -42.9,
+       300,
+       560,
+       -40
+      ],
+      [
+       146.0,
+       -43.0,
+       240,
+       480,
+       5
+      ]
+     ]
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "A VERY SMALL CHANCE",
+     "on": "small"
+    }
+   ],
+   "music": "gymnopedie"
+  },
+  {
+   "say": "And if not, some people want to make a new one. A baby tiger, kept in alcohol for a hundred and eight years, gave us its DNA. A company is now changing the cells of a tiny relative the size of a mouse, step by step, into something like a tiger. No tiger has been born. And if one ever is, it will be a copy, that never had a mother to learn from.",
+   "shots": [
+    {
+     "photo": "pup",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ]
+    },
+    {
+     "clip": "141412",
+     "at": 3,
+     "grade": "",
+     "on": "DNA"
+    },
+    {
+     "clip": "262188",
+     "at": 2,
+     "grade": "",
+     "on": "company"
+    },
+    {
+     "clip": "197486",
+     "at": 2,
+     "grade": "",
+     "on": "born"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Fat-tailed dunnart cells, work in progress",
+     "on": "mouse"
+    }
+   ]
+  },
+  {
+   "say": "The tiger lost a continent, and we still argue about why. It lost an island, and there we do not have to argue at all. It was killed by a story. A good story, about sheep.",
+   "shots": [
+    {
+     "map": "sahul",
+     "view": [
+      [
+       136,
+       -29,
+       74
+      ],
+      [
+       143,
+       -37.5,
+       38
+      ]
+     ],
+     "range": "mainland",
+     "time": [
+      6000,
+      3100
+     ],
+     "pause": [
+      0,
+      0.5
+     ],
+     "sim": false
+    },
+    {
+     "photo": "pair",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "island"
+    },
+    {
+     "clip": "154677",
+     "at": 14,
+     "grade": "dark",
+     "on": "story"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "KILLED BY|*A STORY*",
+     "on": "killed"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "Every year, on the seventh of September, the day she died, Australia thinks about the animals that are next. That day exists because of her. The one nobody wrote down.",
+   "shots": [
+    {
+     "photo": "last",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.45,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "National Threatened Species Day, since 1996"
+    }
+   ],
+   "hold": 1
+  },
+  {
+   "say": "So, one last question, for you. Do you believe Hans Naarding? Did he see a tiger that night, or did he want to see one? Tell me below. And next time: a bird that was hunted to the very last pair, by men who knew exactly what they were doing.",
+   "shots": [
+    {
+     "clip": "73290",
+     "at": 2,
+     "grade": "night"
+    },
+    {
+     "clip": "208945",
+     "at": 3,
+     "grade": "cold",
+     "on": "next"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "DID HE SEE IT?",
+     "on": "believe",
+     "off": "next"
+    },
+    {
+     "kind": "mid",
+     "text": "NEXT:|*THE GREAT AUK*",
+     "on": "next"
+    }
+   ],
+   "hold": 3
+  }
+ ]
+}

@@ -24,6 +24,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import matchup  # noqa: E402
+import music  # noqa: E402
 import photos  # noqa: E402
 import voice  # noqa: E402
 
@@ -1032,18 +1033,12 @@ class Video:
         ev.append((res.start / FPS + 0.1, voice.sfx_ding(), 0.6, "s"))
         total = self.total / FPS
         out = np.zeros(int(total * voice.SR) + voice.SR, np.float32)
-        vmask = np.zeros_like(out)
         for t0, clip, g, kind in ev:
             i = max(0, int(t0 * voice.SR))
             j = min(len(out), i + len(clip))
             out[i:j] += g * clip[: j - i]
-            if kind == "v":
-                vmask[i:j] = 1
-        # music bed, ducked under the voice
-        bed = beat(total, bpm=132)[: len(out)]
-        duck = np.convolve(vmask, np.ones(4000) / 4000, mode="same")
-        out[: len(bed)] += bed * (0.32 - 0.18 * duck[: len(bed)])
-        return np.tanh(out * 1.1) * 0.9
+        key = f"{self.ka}_{self.kb}_photo" if self.match is None else f"awc_{self.match.number:02d}_{self.ka}_{self.kb}"
+        return music.under(np.tanh(out * 1.1) * 0.9, music.pick("fight", key))
 
 
 # ----------------------------------------------------------------------------- sound
@@ -1060,28 +1055,6 @@ def sfx_bell(dur=1.2):
     t = np.arange(n) / voice.SR
     tone = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((830, 1), (1990, 0.5), (3010, 0.3), (4150, 0.15)))
     return (0.4 * tone * np.exp(-t * 3.2) * np.minimum(t / 0.002, 1)).astype(np.float32)
-
-
-def beat(total_s, bpm=124):
-    """Simple driving beat: kick on every beat, hats on the off-beats, a low pulse."""
-    SR = voice.SR
-    out = np.zeros(int(total_s * SR) + SR, np.float32)
-    step = 60 / bpm
-    kick = sfx_boom(0.35) * 0.9
-    rnd = np.random.default_rng(3)
-    hat = (rnd.standard_normal(int(0.05 * SR)) * np.exp(-np.arange(int(0.05 * SR)) / 300)).astype(np.float32)
-    hat = np.diff(hat, prepend=0) * 0.5
-    t, k = 0.0, 0
-    while t < total_s:
-        i = int(t * SR)
-        out[i:i + len(kick)] += kick[: len(out) - i]
-        j = int((t + step / 2) * SR)
-        out[j:j + len(hat)] += hat[: max(0, len(out) - j)]
-        t += step
-        k += 1
-    tt = np.arange(len(out)) / SR
-    pulse = 0.12 * np.sin(2 * np.pi * 55 * tt) * (0.5 + 0.5 * np.sin(2 * np.pi * tt / step / 2))
-    return out + pulse.astype(np.float32)
 
 
 # ----------------------------------------------------------------------------- output

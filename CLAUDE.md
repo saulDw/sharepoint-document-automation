@@ -148,6 +148,21 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   use it before rendering. `cam` with two x-centres follows a moving animal. Tags stand under the caption, never on a head.
   Download slowly: bursts give 429. Look at frames first: heads in view, no black bars, no wounds. Portrait clips are the sharpest.
 
+## Music (user, 2026-12-31: "every video has the same tune, not the same two notes for minutes")
+- `wiewint/music.py`: 16 well-known public-domain pieces (Grieg, Bizet, Tchaikovsky, Satie...) written out as notes, played with FluidSynth
+  (`apt-get install -y fluidsynth musescore-general-soundfont`, not kept between containers). Subtle: `music.under()` lowers it under the voice.
+- `music_plan.json` fixes a piece per video, never the same within four videos: run `python3 remix.py plan` after scheduling new ones.
+  `python3 remix.py mix [names]` gives finished mp4s a new sound track without rendering the pictures again. Never go back to `beat()`/`pad()`.
+
+## Long documentaries (format 8; user, 2026-12-31: real videos, not Shorts, about extinct animals)
+- A separate project (user, 2026-12-31): hooks, cliffhangers etc. belong here; the Shorts stay as they were, apart from the music.
+- `wiewint/longform/`: `doc.py` (engine, 1920x1080), `maps.py` (relief maps with sea level and a shrinking range, flat or flying over), one
+  `<key>.json` per film. From `wiewint/`: `python3 -m longform.doc thylacine --storyboard | --range 60 140 |` (nothing = whole film + .txt + .srt).
+- Recipe: 8-12 min, cold open that breaks what people believe, open loops ("remember that number"), a guess with a timer, chapters, a question
+  or twist at least every 80 s (`tests/test_longform.py`), numbers only with sources, maps say "simplified reconstruction".
+- Texts and cuts follow the voice: `"on": "word"`. Real pictures only (Commons in `assets/longform/<key>/`, Pixabay footage), no AI pictures.
+- Next ideas: great auk, dodo, Falkland wolf (warrah), cave bear, Australian megafauna, passenger pigeon, Steller's sea cow, moa.
+
 ## Quizzes (format 5)
 - `wiewint/quiz.py` + `wiewint/quizzes.json`: three games: `zoom` (guess the animal from a close-up), `versus`
   (heavier/faster/harder bite, numbers from `animals.json`), `truefalse` (spoken claims, with `sources`). > 60 s.
