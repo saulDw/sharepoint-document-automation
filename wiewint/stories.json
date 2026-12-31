@@ -10625,5 +10625,340 @@
     "say": "Today, most historians say: wolves. More than one. So maybe every witness was right. They just never saw the same animal."
    }
   ]
+ },
+ "shark1916": {
+  "format": "clip",
+  "title": "How did a shark end up in a creek?",
+  "structure": "an ignored warning: opens on the captain nobody believed, counts the days until the danger reaches his town, and gives him the last word",
+  "summary": "In July 1916 sharks attacked five people in New Jersey, and three of them were in Matawan Creek, miles from the open sea. Inspired by a true story: the telling is dramatized, and which species did it was never proven. The shark photos show other animals.",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "shark",
+   "matawan",
+   "1916",
+   "truestory",
+   "mystery",
+   "animals",
+   "shorts"
+  ],
+  "photos": {
+   "mural": "File:Sharkmuralmatawan.jpg",
+   "swimmer": "File:Great White Shark (14917037882).jpg",
+   "breach": "File:Great White Shark (Carcharodon carcharias) (32532118720).jpg",
+   "fin": "File:Great White Shark (Carcharodon carcharias) 04.jpg",
+   "town": "File:Glenwood Institute.png",
+   "murky": "File:Bull Shark Aquarium of the Pacific.jpg",
+   "station": "File:Matawan Station.jpg",
+   "plaque": "File:Shark2.jpg",
+   "surge": "File:Great White Shark (Carcharodon carcharias) (32787946661).jpg",
+   "paper": "File:The Philadelphia Inquirer report on Jersey Shore shark attacks.jpg",
+   "bull": "File:Bullshark.JPG",
+   "bullside": "File:Bullshark Bahamas2.jpg",
+   "white": "File:White shark.jpg"
+  },
+  "sources": [
+   "Smithsonian Magazine: The Shark Attacks That Were the Inspiration for Jaws",
+   "National Geographic, 2015: 2 weeks, 4 deaths, and the start of America's fear of sharks",
+   "HISTORY: The Real-Life Jaws That Terrorized the Jersey Shore",
+   "HistoryNet: 1916 Jersey Shore shark attacks",
+   "Centennial plaque, Matawan, New Jersey (2016)",
+   "Wikipedia: Jersey Shore shark attacks of 1916"
+  ],
+  "scenes": [
+   {
+    "image": "01_hook",
+    "photo": "mural",
+    "cam": [
+     [
+      0.6,
+      0.55,
+      1.0
+     ],
+     [
+      0.6,
+      0.62,
+      0.62
+     ]
+    ],
+    "say": "In 1916, a captain saw a shark in this creek. Miles from the open sea. Nobody believed him.",
+    "tag": "MATAWAN, NEW JERSEY"
+   },
+   {
+    "image": "02_beach",
+    "photo": "swimmer",
+    "cam": [
+     [
+      0.66,
+      0.5,
+      1.0
+     ],
+     [
+      0.67,
+      0.52,
+      0.9
+     ]
+    ],
+    "say": "Eleven days earlier. A swimmer is killed, close to the beach.",
+    "tag": "JULY 1: THE BEACH",
+    "note": "Photo: another great white"
+   },
+   {
+    "image": "03_doubt",
+    "photo": "breach",
+    "cam": [
+     [
+      0.52,
+      0.5,
+      1.0
+     ],
+     [
+      0.51,
+      0.42,
+      0.85
+     ]
+    ],
+    "say": "Many experts doubt it. A shark, attacking a person? Impossible.",
+    "tag": "\"IT CAN'T BE A SHARK\""
+   },
+   {
+    "image": "04_north",
+    "photo": "fin",
+    "cam": [
+     [
+      0.42,
+      0.4,
+      0.8
+     ],
+     [
+      0.42,
+      0.38,
+      0.6
+     ]
+    ],
+    "say": "Five days later, forty-five miles north. A second man. Now the whole coast is watching the sea.",
+    "tag": "JULY 6: 45 MILES NORTH"
+   },
+   {
+    "image": "05_town",
+    "photo": "town",
+    "cam": [
+     [
+      0.3,
+      0.5,
+      1.0
+     ],
+     [
+      0.66,
+      0.5,
+      1.0
+     ]
+    ],
+    "say": "But not Matawan. This town has no beach. Only a creek.",
+    "tag": "THE TOWN WITHOUT A BEACH"
+   },
+   {
+    "image": "06_captain",
+    "photo": "murky",
+    "cam": [
+     [
+      0.42,
+      0.5,
+      1.0
+     ],
+     [
+      0.42,
+      0.5,
+      0.85
+     ]
+    ],
+    "say": "Then Thomas Cottrell, a retired captain, sees a long, dark shape in the water. Swimming inland.",
+    "tag": "JULY 12: THE CREEK",
+    "note": "Photo: a bull shark"
+   },
+   {
+    "image": "07_warn",
+    "photo": "station",
+    "cam": [
+     [
+      0.34,
+      0.5,
+      1.0
+     ],
+     [
+      0.62,
+      0.5,
+      1.0
+     ]
+    ],
+    "say": "He warns the town. A shark, in the creek! They send him away.",
+    "tag": "NOBODY LISTENS"
+   },
+   {
+    "image": "08_plaque",
+    "photo": "plaque",
+    "cam": [
+     [
+      0.5,
+      0.3,
+      0.55
+     ],
+     [
+      0.5,
+      0.23,
+      0.36
+     ]
+    ],
+    "say": "That afternoon, it took a boy who was swimming there. And Stanley Fisher, who jumped in to save him.",
+    "tag": "THE TOWN REMEMBERS THEM"
+   },
+   {
+    "image": "09_third",
+    "photo": "surge",
+    "cam": [
+     [
+      0.38,
+      0.45,
+      0.9
+     ],
+     [
+      0.4,
+      0.45,
+      0.9
+     ]
+    ],
+    "say": "Half an hour later, another boy was bitten, further down the creek. He survived.",
+    "tag": "30 MINUTES LATER"
+   },
+   {
+    "image": "10_hunt",
+    "photo": "paper",
+    "cam": [
+     [
+      0.14,
+      0.305,
+      0.38
+     ],
+     [
+      0.52,
+      0.305,
+      0.38
+     ]
+    ],
+    "say": "This is the real creek, in a newspaper from that week. They tried nets, and even dynamite. No shark.",
+    "tag": "THE REAL CREEK, 1916"
+   },
+   {
+    "image": "11_caught",
+    "photo": "paper",
+    "cam": [
+     [
+      0.8,
+      0.38,
+      0.52
+     ],
+     [
+      0.8,
+      0.35,
+      0.48
+     ]
+    ],
+    "say": "Two days later, a great white was caught in the bay nearby.",
+    "tag": "TWO DAYS LATER",
+    "note": "Photo: another shark caught that week"
+   },
+   {
+    "image": "11b_remains",
+    "photo": "paper",
+    "cam": [
+     [
+      0.52,
+      0.745,
+      0.42
+     ],
+     [
+      0.52,
+      0.745,
+      0.39
+     ]
+    ],
+    "say": "Newspapers said there were human remains inside.",
+    "tag": "CASE CLOSED?",
+    "note": "Photo: another shark caught that week"
+   },
+   {
+    "image": "12_bull",
+    "photo": "bull",
+    "cam": [
+     [
+      0.4,
+      0.5,
+      1.0
+     ],
+     [
+      0.37,
+      0.52,
+      0.88
+     ]
+    ],
+    "say": "Maybe not. Great whites hardly ever leave the sea. But the bull shark does. It can even live in rivers.",
+    "tag": "SUSPECT 2: BULL SHARK"
+   },
+   {
+    "image": "13_answer",
+    "photo": "bullside",
+    "cam": [
+     [
+      0.64,
+      0.5,
+      1.0
+     ],
+     [
+      0.6,
+      0.5,
+      1.0
+     ]
+    ],
+    "say": "So how did it get there? The creek is connected to the sea, and it rises with the tide. The door was open.",
+    "tag": "THE DOOR WAS OPEN"
+   },
+   {
+    "image": "14_open",
+    "photo": "white",
+    "cam": [
+     [
+      0.26,
+      0.5,
+      1.0
+     ],
+     [
+      0.35,
+      0.5,
+      1.0
+     ]
+    ],
+    "say": "Which shark was it? More than a hundred years later, scientists still disagree.",
+    "tag": "NEVER PROVEN"
+   },
+   {
+    "image": "15_end",
+    "photo": "mural",
+    "cam": [
+     [
+      0.6,
+      0.62,
+      0.62
+     ],
+     [
+      0.6,
+      0.55,
+      1.0
+     ]
+    ],
+    "say": "Only one thing is certain. The captain was right.",
+    "tag": "HE WAS RIGHT"
+   }
+  ]
  }
 }

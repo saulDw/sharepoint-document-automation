@@ -78,7 +78,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   (0 portrait, 1 body, 2 action) and set `montage.FACING`; then `python3 photos.py fetch` and
   `python3 photos.py cut` (rembg cut-outs into `assets/photos/cut/`).
 - `python3 montage.py lion tiger --storyboard` / `python3 montage.py lion tiger`.
-- Wikimedia rate-limits: use standard thumbnail widths (1920) and a descriptive User-Agent.
+- Wikimedia rate-limits: use standard thumbnail widths (1920) and a descriptive User-Agent. After a 429: one request at a time, wait >= 90 s;
+  the thumbnails on thumb.wikimedia.org work when originals on upload.wikimedia.org are refused.
 
 ## Animal World Cup (tournament series)
 - `wiewint/tournament.py`: 8 animals (7 core + first reserve with all 3 photos), seeded by power,
@@ -112,7 +113,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - The user put Gustave (real photos, question as title) online on 2026-12-31: 1179 views in 10 h. The AI-picture stories (B6, Inky, Tsavo) got
   7-9 each. So: **new stories like Gustave are welcome; no more AI pictures.** One video is no proof yet: compare again after a month.
 - Recipe: a notorious or mysterious real animal, real photos or footage, a question as title, > 60 s. `champawat` (6 Jan) and
-  `gevaudan` (8 Jan) use Pixabay footage (`"format": "clip"`); `shark1916` (1916 New Jersey) is the third idea.
+  `gevaudan` (8 Jan) use Pixabay footage (`"format": "clip"`); `shark1916` (4 Jan) uses Commons photos, among them a 1916
+  newspaper page with the real creek.
 - The user does not want videos sitting private without a date: schedule everything that is finished, so that it gives data.
 - Togo and Wojtek (AI pictures) still wait in `out/videos/hold/`; remake them with real photos rather than uploading them. History:
 - `wiewint/story.py` + `wiewint/stories.json`: narrated true stories (evolution, migration, behaviour...).
