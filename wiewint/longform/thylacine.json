@@ -9,7 +9,7 @@
   "Documentary",
   "History"
  ],
- "voice": "bm_george",
+ "voice": "narrator_A",
  "speed": 1.0,
  "ranges": {
   "mainland": {
@@ -899,7 +899,7 @@
      "grade": "warm"
     },
     {
-     "photo": "rockart",
+     "photo": "ubirr_cave",
      "cam": [
       [
        0.5,
@@ -907,32 +907,71 @@
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.62,
+       0.62,
+       0.75
       ]
      ],
-     "on": "painted"
+     "on": "painted",
+     "grade": ""
     },
     {
-     "clip": "110727",
-     "at": 2,
-     "grade": "warm",
-     "on": "touched"
+     "photo": "ubirr_fish",
+     "cam": [
+      [
+       0.5,
+       0.42,
+       0.95
+      ],
+      [
+       0.42,
+       0.4,
+       0.7
+      ]
+     ],
+     "on": "known",
+     "grade": ""
     },
     {
-     "clip": "257593",
-     "at": 1,
-     "grade": "",
-     "on": "few"
+     "photo": "ubirr_red",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.95
+      ],
+      [
+       0.5,
+       0.48,
+       0.75
+      ]
+     ],
+     "on": "touched",
+     "grade": ""
+    },
+    {
+     "photo": "ubirr_yellow",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.52,
+       0.55,
+       0.7
+      ]
+     ],
+     "on": "few",
+     "grade": ""
     }
    ],
    "over": [
     {
-     "kind": "big",
-     "text": "160+|*ROCK PAINTINGS*",
-     "on": "hundred",
-     "off": "touched"
+     "kind": "tag",
+     "text": "Rock art at Ubirr, Kakadu: other animals",
+     "on": "painted"
     }
    ]
   },
@@ -1123,13 +1162,31 @@
      "grade": ""
     },
     {
-     "clip": "317982",
-     "at": 1,
-     "grade": "warm",
-     "on": "young"
+     "photo": "ubirr_cave",
+     "cam": [
+      [
+       0.62,
+       0.6,
+       0.75
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "on": "young",
+     "grade": ""
     }
    ],
-   "hold": 0.6
+   "hold": 0.6,
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Rock art at Ubirr, Kakadu: other animals",
+     "on": "young"
+    }
+   ]
   },
   {
    "say": "What happened to them is still being argued about. There are three explanations.",
