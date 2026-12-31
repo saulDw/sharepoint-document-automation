@@ -186,6 +186,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   environment variables, set by the user in the environment settings; never ask for them in chat.
 - `python3 youtube_upload.py auth` (code for google.com/device; refresh token saved in
   `~/.config/whowins/`, outside the repo) → `plan --start 2026-12-14T18:00` → `upload --start ...`.
+- `invalid_grant` = link expired (2026-12-30, 7 days after linking): Google ends links of an app in "Testing" after 7 days. The user
+  publishes the app (Google Auth Platform > Audience > Publish app), then `auth` again. Scheduled videos still go public meanwhile.
 - Uploads as private + `publishAt` (one per day); state in `out/videos/uploaded.json`.
   Quota: at least 25 uploads in one day worked (2026-12-24), it resets at 09:00 Brussels. Unaudited API projects can only make private videos.
 - **Posting rhythm (user, 2026-12-23): one video every 12 hours, all genres mixed**, 2-4 weeks queued, to learn what
