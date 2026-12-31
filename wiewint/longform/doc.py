@@ -6,7 +6,7 @@
     python3 -m longform.doc thylacine                       # the film -> out/longform/thylacine.mp4 + .txt + .srt
 
 The film is described in longform/<key>.json: scenes with one spoken text (`say`), one or more `shots` and `over` (texts that
-appear when a word is spoken: `"on": "word"`). Kinds of shots: `clip` (Pixabay), `photo` (Commons), `map`, `fly`, `tally`, `dark`.
+appear when a word is spoken: `"on": "word"`). Kinds of shots: `clip` (Pixabay), `photo` and `film` (Commons), `map`, `fly`, `tally`, `dark`.
 """
 from __future__ import annotations
 
@@ -114,17 +114,17 @@ def grade(img: np.ndarray, name: str) -> np.ndarray:
 
 
 def frames_dir(q: dict) -> Path:
-    return CLIPS / "wide" / f"{q['clip']}_{q.get('at', 0)}"
+    return CLIPS / "wide" / f"{q.get('clip') or 'film_' + q['film']}_{q.get('at', 0)}"
 
 
-def unpack(q: dict, dur: float):
+def unpack(q: dict, dur: float, key: str = ""):
     d = frames_dir(q)
-    n = int(dur * FPS) + 2
+    n = int(min(dur, q.get("len", 1e9)) * FPS) + 2               # `len`: only this many seconds, to and fro (three_shot)
     if d.exists() and len(list(d.glob("*.jpg"))) >= n:
         return
     d.mkdir(parents=True, exist_ok=True)
     slow = q.get("speed", 1.0)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(q.get("at", 0)), "-i", str(CLIPS / f"{q['clip']}.mp4"), "-vf",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(q.get("at", 0)), "-i", str(CLIPS / f"{q['clip']}.mp4" if "clip" in q else PICS / key / f"{q['film']}.mp4"), "-vf",
                     f"setpts=PTS/{slow},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", "-frames:v", str(n),
                     "-q:v", "3", str(d / "%05d.jpg")], check=True)
 
@@ -139,7 +139,7 @@ def clip_shot(d, q, u, t):
     n = count(str(p))
     i = min(n, int(t * FPS) + 1)
     img = cv2.imread(str(p / f"{i:05d}.jpg"))[..., ::-1].astype(np.float32)
-    return maps.vignette(grade(crop(img, *cam_box(q.get("cam", [[.5, .5, 1], [.5, .5, .94]]), u)), q.get("grade", "")))
+    return maps.vignette(grade(crop(img, *cam_box(q.get("cam", [[.5, .5, 1], [.5, .5, .94]]), u)), q.get("grade", "old" if "film" in q else "")))
 
 
 @functools.lru_cache(maxsize=6)
@@ -309,8 +309,8 @@ def clip_view(q, t):
 
 
 def draw_shot(d, q, u, t):
-    kind = next(k for k in ("clip", "photo", "map", "tally", "three", "dark") if k in q)
-    return {"clip": clip_shot, "photo": photo_shot, "map": map_shot, "tally": tally_shot, "three": three_shot, "dark": dark_shot}[kind](d, q, u, t)
+    kind = next(k for k in ("clip", "film", "photo", "map", "tally", "three", "dark") if k in q)
+    return {"clip": clip_shot, "film": clip_shot, "photo": photo_shot, "map": map_shot, "tally": tally_shot, "three": three_shot, "dark": dark_shot}[kind](d, q, u, t)
 
 
 # ----------------------------------------------------------------------------- the film
@@ -381,8 +381,8 @@ class Film:
         for g in self.segs:
             for i, q in enumerate(g.scene["shots"]):
                 end = g.cuts[i + 1] if i + 1 < len(g.cuts) else g.dur + FADE
-                for p in [q] if "clip" in q else q.get("three", []):
-                    unpack(p, end - g.cuts[i])
+                for p in [q] if "clip" in q or "film" in q else q.get("three", []):
+                    unpack(p, end - g.cuts[i], self.d["key"])
 
     # ---- one scene
     def scene(self, g: Seg, t: float) -> np.ndarray:
@@ -534,7 +534,7 @@ def render(f: Film, path: Path, t0: float = 0.0, t1: float | None = None):
     wav = path.with_suffix(".wav")
     voice.write_wav(wav, f.audio()[int(t0 * voice.SR): int(t1 * voice.SR)])
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-i", str(wav), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                           "-i", str(wav), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-14.5:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
                            "-shortest", "-movflags", "+faststart", str(path)], stdin=subprocess.PIPE)
     with Pool(4) as pool:
         for k, b in enumerate(pool.imap(_frame, range(int(t0 * FPS), int(t1 * FPS)), chunksize=6)):
@@ -591,7 +591,7 @@ def description(f: Film) -> str:
         for o in g.scene.get("over", []):
             if o["kind"] == "chapter":
                 chap.append(f"{int(g.start) // 60}:{int(g.start) % 60:02d} {o['text']}")
-    names = {q["photo"] for s in d["scenes"] for q in s["shots"] if "photo" in q}
+    names = {q.get("photo") or q["film"] for s in d["scenes"] for q in s["shots"] if "photo" in q or "film" in q}
     return "\n\n".join([d["yt_title"], d["text"], "Chapters:\n" + "\n".join(chap), "Sources:\n" + "\n".join("- " + s for s in d["sources"]),
                         "Pictures:\n" + "\n".join(f"- {pics[n]['title']} ({pics[n]['artist']}), {pics[n]['lic']}" for n in sorted(names) if n in pics),
                         "Footage from Pixabay (Pixabay Content License):\n" + "\n".join(sorted({f"- {cat[c]['user']}: {cat[c]['page']}" for c in used})),

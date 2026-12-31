@@ -531,30 +531,33 @@
    ]
   },
   {
-   "say": "So here is a question. Which of these three is its closest living relative? The dingo? The red kangaroo? Or the numbat, a termite eater not much bigger than a squirrel? You have five seconds.",
+   "say": "So here is a question. Which of these three is its closest living relative? The dingo? The kangaroo? Or the numbat, a termite eater not much bigger than a squirrel? You have five seconds.",
    "shots": [
     {
      "three": [
       {
        "clip": "45023",
-       "at": 1,
-       "cx": 0.44,
-       "cy": 0.42,
-       "h": 0.45
+       "at": 8,
+       "len": 6,
+       "cx": 0.46,
+       "cy": 0.62,
+       "h": 0.62
       },
       {
        "clip": "285702",
-       "at": 1,
-       "cx": 0.4,
+       "at": 8,
+       "len": 6,
+       "cx": 0.42,
        "cy": 0.5,
-       "h": 0.86
+       "h": 0.98
       },
       {
        "clip": "22538",
-       "at": 0.2,
-       "cx": 0.42,
-       "cy": 0.45,
-       "h": 0.8
+       "at": 2,
+       "len": 2.6,
+       "cx": 0.45,
+       "cy": 0.5,
+       "h": 0.85
       }
      ]
     }
@@ -581,24 +584,27 @@
      "three": [
       {
        "clip": "45023",
-       "at": 1,
-       "cx": 0.44,
-       "cy": 0.42,
-       "h": 0.45
+       "at": 8,
+       "len": 6,
+       "cx": 0.46,
+       "cy": 0.62,
+       "h": 0.62
       },
       {
        "clip": "285702",
-       "at": 1,
-       "cx": 0.4,
+       "at": 8,
+       "len": 6,
+       "cx": 0.42,
        "cy": 0.5,
-       "h": 0.86
+       "h": 0.98
       },
       {
        "clip": "22538",
-       "at": 0.2,
-       "cx": 0.42,
-       "cy": 0.45,
-       "h": 0.8
+       "at": 2,
+       "len": 2.6,
+       "cx": 0.45,
+       "cy": 0.5,
+       "h": 0.85
       }
      ],
      "answer": 2
@@ -901,7 +907,7 @@
    ]
   },
   {
-   "say": "In the far north, people painted it on the rocks. More than a hundred and sixty of those paintings are known. Some were touched up again, long after they were made. You do not do that for a pest. You do that for something that matters.",
+   "say": "In the far north, people painted it on the rocks. More than a hundred and sixty of those paintings are known. Some were touched up again, long after they were made. You do not do that for a pest. You do that for something that matters. And a few of them may be less than a thousand years old. Remember that, too.",
    "shots": [
     {
      "clip": "317982",
@@ -1087,7 +1093,7 @@
    "music": "dies_irae"
   },
   {
-   "say": "One region after another falls silent. By about three thousand two hundred years ago, the last tiger of mainland Australia is gone. A continent, lost.",
+   "say": "One region after another falls silent. By about three thousand two hundred years ago, the bones stop. The last tiger of mainland Australia is gone. A continent, lost. But what about those young paintings? Either people remembered this animal for two thousand years, or a few tigers held on in the north, much longer than we think.",
    "shots": [
     {
      "map": "sahul",
@@ -1703,7 +1709,7 @@
    "hold": 0.8
   },
   {
-   "say": "By 1930, a wild tiger was so rare that shooting one made history. It was the last one ever recorded.",
+   "say": "By 1930, a wild tiger was so rare that shooting one made history. This is a farmer called Wilf Batty. It is the last confirmed killing of a wild tiger.",
    "shots": [
     {
      "photo": "batty",
@@ -1779,7 +1785,7 @@
    ]
   },
   {
-   "say": "The world calls this animal Benjamin, the last Tasmanian tiger. But that name comes from one man, who said on the radio in 1968 that he had been its keeper. The daughter of the zoo's curator said that nobody there had ever used it.",
+   "say": "The world calls this animal Benjamin, the last Tasmanian tiger. But that name comes from one man, who told a newspaper in 1968 that he had looked after it at the zoo. The daughter of the zoo's curator said that nobody there had ever used it.",
    "shots": [
     {
      "photo": "film1933b",
@@ -1810,7 +1816,7 @@
        0.85
       ]
      ],
-     "on": "radio"
+     "on": "newspaper"
     }
    ],
    "over": [
@@ -1818,7 +1824,7 @@
      "kind": "big",
      "text": "“BENJAMIN”",
      "on": "Benjamin",
-     "off": "radio"
+     "off": "newspaper"
     },
     {
      "kind": "big",
@@ -2117,7 +2123,7 @@
    "hold": 0.7
   },
   {
-   "say": "The head of the wildlife service called it the best sighting in its history. They searched the whole area. They found nothing.",
+   "say": "The head of the wildlife service called his report irrefutable and conclusive. Rangers searched the area for about a year. They found nothing.",
    "shots": [
     {
      "clip": "34608",
@@ -2151,7 +2157,7 @@
      "kind": "mid",
      "text": "*SIGHTINGS SINCE 1910*",
      "on": "hundred",
-     "y": 690,
+     "y": 790,
      "size": 60
     }
    ]
@@ -2379,7 +2385,7 @@
    "hold": 1
   },
   {
-   "say": "So, one last question, for you. Do you believe Hans Naarding? Did he see a tiger that night, or did he want to see one? Tell me below. And next time: a bird that was hunted to the very last pair, by men who knew exactly what they were doing.",
+   "say": "So, one last question, for you. Do you believe Hans Naarding? Did he see a tiger that night, or did he want to see one? Tell me below. And next time: a bird that could not fly, and three men who climbed a rock in the sea, and found what may have been the very last pair.",
    "shots": [
     {
      "clip": "73290",
