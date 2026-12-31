@@ -1,5 +1,6 @@
 import json
 
+import numpy as np
 import pytest
 
 import music
@@ -30,3 +31,13 @@ def test_plan_never_repeats_a_piece_within_four_videos():
 def test_notation():
     assert music.midi("A4") == 69 and music.midi("Bb3") == 58
     assert music.parse("C4+E4:2 r:1 G4:1") == [(0.0, 2.0, 60), (0.0, 2.0, 64), (3.0, 1.0, 67)]
+
+
+def test_music_stays_far_below_the_voice():
+    """The user, 2026-12-31: "much too loud, it drowns the voice"."""
+    sr, rng = music.voice.SR, np.random.default_rng(1)
+    voice = np.concatenate([rng.normal(0, 0.12, 4 * sr), np.zeros(3 * sr), rng.normal(0, 0.12, 4 * sr)]).astype(np.float32)
+    bed = np.sin(np.arange(len(voice)) * 440 * 2 * np.pi / sr).astype(np.float32)
+    added = music.under(voice, bed) - voice
+    db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) / 0.12)
+    assert db(added[sr:3 * sr]) < -25 and -24 < db(added[5 * sr:6 * sr]) < -17

@@ -363,7 +363,7 @@ class Video:
             elif s.kind == "overview":
                 ev.append((t0, voice.sfx_whoosh(0.6), 0.5))
         out = voice.mix(total, ev)
-        return music.under(np.tanh(out * 0.75), music.pick("ranking", f"pop_{self.key}"), loud=1.0, quiet=0.8)
+        return music.under(np.tanh(out * 0.75), music.pick("ranking", f"pop_{self.key}"), below=14, gap=12)
 
 
 def wrap(txt: str, size: int, maxw: int) -> list[str]:

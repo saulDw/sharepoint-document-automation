@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import fcntl
 import json
 import subprocess
 import sys
@@ -98,8 +99,10 @@ def main():
             r = mix(n)
             print(r, flush=True)
             if r.startswith("ok"):
-                done = json.loads(DONE.read_text()) if DONE.exists() else []
-                DONE.write_text(json.dumps(done + [n]))
+                with open(DONE.with_suffix(".lock"), "w") as lock:       # several runs may work side by side
+                    fcntl.flock(lock, fcntl.LOCK_EX)
+                    done = json.loads(DONE.read_text()) if DONE.exists() else []
+                    DONE.write_text(json.dumps(done + [n]))
     else:
         raise SystemExit(__doc__)
 

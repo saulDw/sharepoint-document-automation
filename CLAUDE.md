@@ -150,7 +150,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 
 ## Music (user, 2026-12-31: "every video has the same tune, not the same two notes for minutes")
 - `wiewint/music.py`: 16 well-known public-domain pieces (Grieg, Bizet, Tchaikovsky, Satie...) written out as notes, played with FluidSynth
-  (`apt-get install -y fluidsynth musescore-general-soundfont`, not kept between containers). Subtle: `music.under()` lowers it under the voice.
+  (`apt-get install -y fluidsynth musescore-general-soundfont`, not kept between containers). **Really subtle** (user, 2026-12-31:
+  the first mix, 13 dB under the voice, was "much too loud"): `music.under()` keeps it 27 dB under the voice, 21 dB in the pauses.
 - `music_plan.json` fixes a piece per video, never the same within four videos: run `python3 remix.py plan` after scheduling new ones.
   `python3 remix.py mix [names]` gives finished mp4s a new sound track without rendering the pictures again. Never go back to `beat()`/`pad()`.
 
