@@ -217,6 +217,10 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - Realistic AI scenes need the "AI use" disclosure when uploading; disclosure does not reduce reach or income.
 - Keep proof of the making (scripts, sources, storyboards, git history) for an appeal: 21 days; new application after 30 days, later 90.
   Do not delete public videos during a review.
+- User, 2026-12-31: leave the January queue as it is (still testing what gets views); review the channel before applying. Caution: YouTube's
+  "Creator integrity" rule forbids gathering engagement on non-compliant content and then deleting or hiding it, and hours/views of deleted or
+  private videos do not count. So no mass clean-up at the threshold: after the January evaluation shift new videos to varied formats, and
+  go through the channel well before applying (at about 500 subscribers). Weigh each risky video: improve, keep or remove, the user decides.
 
 ## YouTube upload
 - `wiewint/youtube_upload.py` (YouTube Data API v3, OAuth device flow, plain `requests`).
