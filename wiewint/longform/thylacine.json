@@ -350,7 +350,7 @@
     {
      "clip": "51771",
      "at": 8,
-     "grade": "cold",
+     "grade": "",
      "on": "sad"
     }
    ],
@@ -362,7 +362,7 @@
     {
      "clip": "51771",
      "at": 10,
-     "grade": "cold"
+     "grade": ""
     },
     {
      "map": "sahul",
