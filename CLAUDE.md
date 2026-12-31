@@ -157,6 +157,9 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   nearly always is; 18 of the 20 queued "Who wins?" fights end with it. Weight may stay a reason, but not video after video.
 - Before making new fights: tell the win through something specific to that animal (weapon, bite, hide, speed, tactic, home turf),
   sourced where it is a fact and true to how the winner was chosen; never the same reason in two fights in a row.
+- **The winner must be believable (viewers, 2026-12-31):** in the World Cup final the hippo beat the elephant and the comments disagreed
+  ("Nope", "Hell nah", "Ele woopin his ah"). They have a point: only the river scores (hippo x1.5, elephant x0.8) turned it; without an
+  arena the elephant wins clearly. An arena may decide a close fight, not overturn a big gap. Check every result by common sense first.
 - Also pick match-ups where the lighter animal can really win or it is close, and vary the course of the fight, not only the sentence.
 
 ## Dinosaurs (idea for later: make nothing until the user says so, 2026-12-29)
