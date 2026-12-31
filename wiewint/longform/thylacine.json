@@ -2313,9 +2313,9 @@
        7.6
       ],
       [
-       145.9,
-       -41.8,
-       5.6
+       146.2,
+       -42.3,
+       6.8
       ]
      ],
      "places": [
@@ -2343,7 +2343,7 @@
     {
      "clip": "87259",
      "at": 1,
-     "grade": "dark"
+     "grade": ""
     },
     {
      "clip": "163778",
@@ -2419,6 +2419,11 @@
      "kind": "tag",
      "text": "Hartz Mountains, November 2018",
      "off": "cubs"
+    },
+    {
+     "kind": "tag",
+     "text": "Archive photo: a mother with three pups",
+     "on": "cubs"
     }
    ],
    "hold": 0.8
@@ -2483,14 +2488,14 @@
      ]
     },
     {
-     "clip": "34608",
-     "at": 1,
+     "clip": "207485",
+     "at": 2,
      "grade": "cold",
      "on": "wilderness"
     },
     {
-     "clip": "204564",
-     "at": 0,
+     "clip": "34608",
+     "at": 1,
      "grade": "cold",
      "on": "study"
     }
@@ -2577,16 +2582,10 @@
      "on": "forests"
     },
     {
-     "clip": "73290",
+     "clip": "210305",
      "at": 2,
      "grade": "dark",
      "on": "striped"
-    },
-    {
-     "clip": "234735",
-     "at": 14,
-     "grade": "cold",
-     "on": "habit"
     }
    ],
    "over": [],
@@ -2663,8 +2662,8 @@
     },
     {
      "clip": "234735",
-     "at": 6,
-     "grade": "dark",
+     "at": 14,
+     "grade": "cold",
      "on": "forests"
     }
    ],
@@ -2681,21 +2680,15 @@
    "say": "Those are small animals, in places where hardly anyone goes. A tiger is the size of a dog. In Tasmania there are cameras in the forest, and cars on the roads at night, and the devils and the wombats are seen all the time. In ninety years, the tiger has never once left a proof that everyone could accept. One of the scientists behind the study puts the chance that it is gone at ninety-nine per cent.",
    "shots": [
     {
-     "clip": "234735",
-     "at": 3,
-     "grade": "dark"
+     "clip": "210305",
+     "at": 22,
+     "grade": "cold"
     },
     {
      "clip": "332439",
      "at": 1,
      "grade": "dark",
      "on": "cars"
-    },
-    {
-     "clip": "286064",
-     "at": 2,
-     "grade": "",
-     "on": "devils"
     },
     {
      "clip": "271008",
