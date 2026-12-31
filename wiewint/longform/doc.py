@@ -501,7 +501,7 @@ class Film:
                 elif o.get("boom"):
                     ev.append((t0, M.sfx_boom(1.6), 0.4))
         track = voice.mix(self.total, ev)
-        return music.under(track, self.bed(), loud=0.8, quiet=0.30)
+        return music.under(track, self.bed(), below=26, gap=18)
 
     def srt(self) -> str:
         """Subtitles for YouTube, cut at sentence ends."""

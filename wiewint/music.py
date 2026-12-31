@@ -344,15 +344,35 @@ def bed(total: float, piece: str) -> np.ndarray:
     return x
 
 
-def under(track: np.ndarray, piece, loud: float = 0.75, quiet: float = 0.27) -> np.ndarray:
-    """Put a piece (its name, or a finished bed) under a track of voice and effects: softly present in the gaps, well below the voice."""
-    k = int(0.35 * voice.SR)
+def soften(x: np.ndarray) -> np.ndarray:
+    """Room for the voice: less in the speech range (1-4 kHz), nothing sharp above it, no single loud notes; RMS 0.1 again."""
+    X, f = np.fft.rfft(x), np.fft.rfftfreq(len(x), 1 / voice.SR)
+    dip = 1 - 0.55 * np.exp(-(np.log2(np.maximum(f, 1) / 2000) / 1.1) ** 2)
+    y = np.fft.irfft(X * dip / np.sqrt(1 + (f / 4500) ** 4), len(x)).astype(np.float32)
+    y /= max(1e-6, float(np.sqrt(np.mean(y ** 2))))
+    y = np.tanh(y / 2) * 2
+    return y * (0.1 / max(1e-6, float(np.sqrt(np.mean(y ** 2)))))
+
+
+def speech_level(track: np.ndarray) -> float:
+    """RMS of the loud (spoken) parts: the 0.1 s windows within 15 dB of the loudest ones."""
+    n = int(0.1 * voice.SR)
+    r = np.sqrt(np.mean(track[: len(track) // n * n].reshape(-1, n) ** 2, 1))
+    top = float(np.percentile(r, 95))
+    return float(np.sqrt(np.mean(r[r > top * 0.18] ** 2))) if top > 0 else 0.1
+
+
+def under(track: np.ndarray, piece, below: float = 27, gap: float = 21) -> np.ndarray:
+    """Put a piece (its name, or a finished bed) softly under a track of voice and effects: `below` dB under the voice while
+    somebody speaks, `gap` dB in the pauses. The user found 13 dB far too loud (2026-12-31)."""
+    k = int(0.5 * voice.SR)
     env = np.convolve(np.abs(track), np.ones(k, np.float32) / k, "same")
-    talk = np.clip(env / max(1e-6, 0.35 * float(np.percentile(env, 95))), 0, 1)
+    talk = np.clip(env / max(1e-6, 0.25 * float(np.percentile(env, 95))), 0, 1)
     talk = np.convolve(talk, np.ones(k, np.float32) / k, "same")
     b = bed(len(track) / voice.SR - 1, piece) if isinstance(piece, str) else piece      # every mixer adds one spare second
-    b = np.pad(b, (0, max(0, len(track) - len(b))))[:len(track)]
-    out = track + b * (loud - (loud - quiet) * talk)
+    b = soften(np.pad(b, (0, max(0, len(track) - len(b))))[:len(track)])
+    gain = 10 ** (-(gap + (below - gap) * talk) / 20) * speech_level(track) / 0.1
+    out = track + b * gain
     return (out / max(1.0, float(np.abs(out).max()) / 0.95)).astype(np.float32)
 
 
