@@ -159,8 +159,12 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - A separate project (user, 2026-12-31): hooks, cliffhangers etc. belong here; the Shorts stay as they were, apart from the music.
 - `wiewint/longform/`: `doc.py` (engine, 1920x1080), `maps.py` (relief maps with sea level and a shrinking range, flat or flying over), one
   `<key>.json` per film. From `wiewint/`: `python3 -m longform.doc thylacine --storyboard | --range 60 140 |` (nothing = whole film + .txt + .srt).
-- Recipe: 8-12 min, cold open that breaks what people believe, open loops ("remember that number"), a guess with a timer, chapters, a question
-  or twist at least every 80 s (`tests/test_longform.py`), numbers only with sources, maps say "simplified reconstruction".
+- Recipe: 8-15 min, chapters at least every 4 min, numbers only with sources, maps say "simplified reconstruction".
+- **Subtle (user, 2026-12-31):** no "stay until the end", "the answer may surprise you", "remember that", no countdown timer (just leave the
+  choice on screen), no spoken or shown "Chapter one", only the title. Raise a question, then say what has to be cleared up first ("for that we
+  have to go back to..."), and answer it later. Few big texts on screen. The user likes the style and the pictures.
+- Voice: `longform/tools/speak.py` (Qwen3-TTS, own venv), one take per scene, voices designed from a description in `longform/voices/`. Never
+  imitate a real person (the user mentioned David Attenborough: a warm British narrator of our own, not a copy).
 - Texts and cuts follow the voice: `"on": "word"`. Real pictures only (Commons in `assets/longform/<key>/`, Pixabay footage), no AI pictures.
 - Next ideas: great auk, dodo, Falkland wolf (warrah), cave bear, Australian megafauna, passenger pigeon, Steller's sea cow, moa.
 

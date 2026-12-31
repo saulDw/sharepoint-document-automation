@@ -259,7 +259,7 @@
  ],
  "scenes": [
   {
-   "say": "This animal is dead. Every one of them. And almost everything you have heard about its last days is wrong.",
+   "say": "This is one of the last photographs of a Tasmanian tiger. It was taken in 1936, in a small zoo in Hobart. Before the year was over, there were none left that anyone could find.",
    "shots": [
     {
      "photo": "zoo36",
@@ -290,21 +290,22 @@
        0.85
       ]
      ],
-     "on": "almost"
+     "on": "none"
     }
    ],
    "over": [
     {
-     "kind": "big",
-     "text": "EVERYTHING YOU HEARD|*IS WRONG*",
-     "on": "almost"
+     "kind": "tag",
+     "text": "Hobart Zoo, 1936. Photo: Ben Sheppard",
+     "off": "none"
     }
    ],
    "music": "swan_lake",
-   "lead": 0.6
+   "lead": 0.6,
+   "hold": 0.6
   },
   {
-   "say": "Its name was not Benjamin. The famous film does not show the last one. And the real last one, an old female, lay forgotten in a cupboard for eighty-five years, after a tour of local schools.",
+   "say": "For a long time, people were fairly sure how the story ended. The last one was called Benjamin, and there is film of him, pacing in his cage. It is a sad story, and a famous one. It is also not quite what happened.",
    "shots": [
     {
      "film": "fleay",
@@ -324,51 +325,40 @@
      ]
     },
     {
-     "clip": "51771",
-     "at": 8,
-     "grade": "cold",
-     "on": "real"
-    },
-    {
-     "photo": "pelt",
+     "film": "fleay",
+     "at": 85,
+     "still": "fleay_90",
      "cam": [
       [
        0.5,
-       0.5,
+       0.4,
        1
       ],
       [
-       0.55,
-       0.55,
-       0.8
+       0.5,
+       0.4,
+       0.95
       ]
      ],
-     "on": "tour",
-     "grade": ""
+     "on": "pacing"
+    },
+    {
+     "clip": "51771",
+     "at": 8,
+     "grade": "cold",
+     "on": "sad"
     }
    ],
-   "over": [
-    {
-     "kind": "big",
-     "text": "NOT BENJAMIN",
-     "on": "Benjamin",
-     "off": "real"
-    },
-    {
-     "kind": "big",
-     "text": "LOST FOR|*85 YEARS*",
-     "on": "eighty-five"
-    },
-    {
-     "kind": "tag",
-     "text": "Another tiger's skin. National Museum of Australia",
-     "on": "tour"
-    }
-   ]
+   "over": []
   },
   {
-   "say": "This is how the Tasmanian tiger lost a continent. Then an island. Then its life, in a cage in a zoo.",
+   "say": "To understand what did happen, a cage in Hobart is the wrong place to begin. We have to go back much further, to a time when this animal lived across an entire continent.",
    "shots": [
+    {
+     "clip": "51771",
+     "at": 10,
+     "grade": "cold"
+    },
     {
      "map": "sahul",
      "view": [
@@ -392,85 +382,15 @@
       0.0,
       0.75
      ],
-     "sim": false
-    },
-    {
-     "map": "tasmania",
-     "fly": [
-      [
-       146.6,
-       -42.3,
-       900,
-       1300,
-       -12
-      ],
-      [
-       146.6,
-       -42.3,
-       640,
-       1000,
-       6
-      ]
-     ],
-     "range": "tasmania",
-     "time": [
-      1890,
-      1931
-     ],
-     "on": "island",
-     "sim": false
-    },
-    {
-     "photo": "fleay_60",
-     "cam": [
-      [
-       0.5,
-       0.42,
-       1
-      ],
-      [
-       0.45,
-       0.38,
-       0.85
-      ]
-     ],
-     "on": "cage"
-    }
-   ]
-  },
-  {
-   "say": "And stay for the end. Because there is one question scientists only answered with numbers in 2023: when did the last tiger really die? The answer may be: during your lifetime.",
-   "shots": [
-    {
-     "clip": "73290",
-     "at": 4,
-     "grade": "cold"
-    },
-    {
-     "clip": "11721",
-     "at": 2,
-     "grade": "",
-     "on": "when"
+     "sim": false,
+     "on": "further"
     }
    ],
-   "over": [
-    {
-     "kind": "mid",
-     "text": "WHEN DID THE LAST ONE|REALLY DIE?",
-     "on": "when",
-     "off": "answer",
-     "offnth": 1
-    },
-    {
-     "kind": "mid",
-     "text": "DURING|*YOUR LIFETIME?*",
-     "on": "during"
-    }
-   ],
-   "hold": 0.6
+   "over": [],
+   "hold": 0.8
   },
   {
-   "say": "Chapter one. The wolf that was not a wolf.",
+   "say": "The wolf that was not a wolf.",
    "shots": [
     {
      "clip": "49981",
@@ -481,16 +401,15 @@
    "over": [
     {
      "kind": "chapter",
-     "no": "CHAPTER ONE",
      "text": "The wolf that was not a wolf",
-     "at": 0.2
+     "at": 0.1
     }
    ],
    "music": "morning_mood",
-   "hold": 0.8
+   "hold": 1.4
   },
   {
-   "say": "Look at it. The head of a wolf. The stripes of a tiger. A stiff tail, like a kangaroo.",
+   "say": "At first glance, it makes no sense. The head is that of a wolf. The stripes belong on a tiger. And the tail is thick and stiff, like a kangaroo's.",
    "shots": [
     {
      "photo": "zoo36",
@@ -548,7 +467,7 @@
    ]
   },
   {
-   "say": "So here is a question. Which of these three is its closest living relative? The dingo? The kangaroo? Or the numbat, a termite eater not much bigger than a squirrel? You have five seconds.",
+   "say": "So what was it? Here are three animals that live in Australia today. The dingo, the kangaroo, and the numbat, which eats termites and is not much bigger than a squirrel. One of them is its closest living relative.",
    "shots": [
     {
      "three": [
@@ -584,18 +503,12 @@
      "kind": "options",
      "text": "DINGO|KANGAROO|NUMBAT",
      "on": "dingo"
-    },
-    {
-     "kind": "timer",
-     "sec": 5,
-     "on": "seconds",
-     "delay": 0.7
     }
    ],
-   "hold": 5.4
+   "hold": 3
   },
   {
-   "say": "If you said the dingo, you are wrong by more than a hundred and twenty million years. It is the little numbat.",
+   "say": "The dingo certainly looks right. But the last ancestor it shared with the tiger lived more than a hundred and twenty million years ago. The nearest relative is the numbat.",
    "shots": [
     {
      "three": [
@@ -623,8 +536,37 @@
        "cy": 0.5,
        "h": 0.85
       }
+     ]
+    },
+    {
+     "three": [
+      {
+       "clip": "45023",
+       "at": 8,
+       "len": 6,
+       "cx": 0.46,
+       "cy": 0.62,
+       "h": 0.62
+      },
+      {
+       "clip": "285702",
+       "at": 8,
+       "len": 6,
+       "cx": 0.42,
+       "cy": 0.5,
+       "h": 0.98
+      },
+      {
+       "clip": "22538",
+       "at": 2,
+       "len": 2.6,
+       "cx": 0.45,
+       "cy": 0.5,
+       "h": 0.85
+      }
      ],
-     "answer": 2
+     "answer": 2,
+     "on": "nearest"
     }
    ],
    "over": [
@@ -633,10 +575,11 @@
      "text": "DINGO|KANGAROO|NUMBAT",
      "at": 0
     }
-   ]
+   ],
+   "hold": 1
   },
   {
-   "say": "The thylacine was a marsupial. Its babies grew up in a pouch. Even the males had one, facing backwards, to protect their most delicate parts while they ran through the bush.",
+   "say": "The thylacine, to use its proper name, was a marsupial. Its babies grew up in a pouch. Even the males had one. It faced backwards, and protected the more delicate parts as they ran through the bush.",
    "shots": [
     {
      "clip": "190814",
@@ -693,16 +636,10 @@
      "on": "males"
     }
    ],
-   "over": [
-    {
-     "kind": "big",
-     "text": "EVEN THE MALES|*HAD A POUCH*",
-     "on": "males"
-    }
-   ]
+   "over": []
   },
   {
-   "say": "Evolution had built the same animal twice. Once from the ancestors of the wolf. And once, on the other side of the world, from something with a pouch.",
+   "say": "Evolution had arrived at the same animal twice. Once from the ancestors of the wolf. And once, on the other side of the world, from something with a pouch.",
    "shots": [
     {
      "clip": "216196",
@@ -741,14 +678,6 @@
    ],
    "over": [
     {
-     "kind": "mid",
-     "text": "THE SAME IDEA, TWICE",
-     "on": "twice",
-     "off": "other",
-     "y": 880,
-     "size": 84
-    },
-    {
      "kind": "tag",
      "text": "Otago Museum, New Zealand",
      "on": "other"
@@ -756,7 +685,7 @@
    ]
   },
   {
-   "say": "But it had one trick no wolf has. It could open its jaws up to eighty degrees. That looks terrifying. And that look would cost it dearly.",
+   "say": "It could do one thing that no wolf can. It could open its jaws to about eighty degrees. People who had seen that did not forget it, and it did the animal no favours.",
    "shots": [
     {
      "clip": "138688",
@@ -791,7 +720,7 @@
    ]
   },
   {
-   "say": "So how big was this monster? For more than a century, books said about thirty kilos. Then, in 2020, scientists scanned ninety-three specimens in six countries. The real average was under seventeen. Remember that number. Seventeen kilos. It will matter when we get to the sheep.",
+   "say": "For more than a century, books gave its weight as about thirty kilos. That is a large and dangerous dog. Then, in 2020, researchers scanned ninety-three specimens in six countries, and worked out how heavy they had really been. The average was under seventeen. Almost half of the animal had never existed.",
    "shots": [
     {
      "photo": "washington",
@@ -835,7 +764,7 @@
    ]
   },
   {
-   "say": "Chapter two. The lost continent.",
+   "say": "The lost continent.",
    "shots": [
     {
      "clip": "317982",
@@ -846,16 +775,15 @@
    "over": [
     {
      "kind": "chapter",
-     "no": "CHAPTER TWO",
      "text": "The lost continent",
-     "at": 0.2
+     "at": 0.1
     }
    ],
    "music": "greensleeves",
-   "hold": 0.8
+   "hold": 1.4
   },
   {
-   "say": "Go back twenty-one thousand years, to the coldest part of the last ice age. So much water was frozen that the sea stood a hundred and twenty metres lower. Australia, New Guinea and Tasmania were one single land.",
+   "say": "Twenty-one thousand years ago, the world was at the coldest point of the last ice age. So much water was locked up in ice that the sea stood a hundred and twenty metres lower than it does today. Australia, New Guinea and Tasmania were one land.",
    "shots": [
     {
      "map": "sahul",
@@ -903,7 +831,7 @@
    ]
   },
   {
-   "say": "And the tiger lived all over it. Its bones have been found in every Australian state, and in New Guinea.",
+   "say": "The tiger lived all over it. Its bones have turned up in every Australian state, and in New Guinea.",
    "shots": [
     {
      "map": "sahul",
@@ -963,7 +891,7 @@
    ]
   },
   {
-   "say": "In the far north, people painted it on the rocks. More than a hundred and sixty of those paintings are known. Some were touched up again, long after they were made. You do not do that for a pest. You do that for something that matters. And a few of them may be less than a thousand years old. Remember that, too.",
+   "say": "In the far north, people painted it on the rocks. More than a hundred and sixty of those paintings are known, and some were carefully touched up, long after they were made. A few of them may be less than a thousand years old. That is difficult to explain, and to see why, we have to follow the tiger south.",
    "shots": [
     {
      "clip": "317982",
@@ -996,7 +924,7 @@
      "clip": "257593",
      "at": 1,
      "grade": "",
-     "on": "pest"
+     "on": "few"
     }
    ],
    "over": [
@@ -1009,7 +937,7 @@
    ]
   },
   {
-   "say": "Then the ice melted, and the sea came back. New Guinea was cut off. And in the south, about twelve thousand years ago, the water closed behind the tigers of the south. Tasmania had become an island.",
+   "say": "The ice melted, and the sea came back. New Guinea was cut off. And in the south, about twelve thousand years ago, the water closed behind the last ones to walk there. Tasmania had become an island.",
    "shots": [
     {
      "map": "sahul",
@@ -1080,7 +1008,7 @@
    ]
   },
   {
-   "say": "It must have looked like a prison. It turned out to be a lifeboat.",
+   "say": "For the tigers on it, that might have been the end. Instead, it is the reason they outlived all the others.",
    "shots": [
     {
      "map": "tasmania",
@@ -1108,17 +1036,11 @@
      "sim": false
     }
    ],
-   "over": [
-    {
-     "kind": "big",
-     "text": "NOT A PRISON.|*A LIFEBOAT.*",
-     "on": "lifeboat"
-    }
-   ],
-   "hold": 0.5
+   "over": [],
+   "hold": 0.6
   },
   {
-   "say": "Because on the mainland, something went terribly wrong. Watch the map.",
+   "say": "Because on the mainland, they were disappearing.",
    "shots": [
     {
      "map": "sahul",
@@ -1149,7 +1071,7 @@
    "music": "dies_irae"
   },
   {
-   "say": "One region after another falls silent. By about three thousand two hundred years ago, the bones stop. The last tiger of mainland Australia is gone. A continent, lost. But what about those young paintings? Either people remembered this animal for two thousand years, or a few tigers held on in the north, much longer than we think.",
+   "say": "One region after another falls silent. About three thousand two hundred years ago, the bones stop, and the tiger is gone from the whole of mainland Australia. That is what makes those young paintings so strange. Either people went on painting an animal that nobody had seen for two thousand years, or a few tigers held on in the north, for much longer than the bones can tell us.",
    "shots": [
     {
      "map": "sahul",
@@ -1196,7 +1118,7 @@
        0.85
       ]
      ],
-     "on": "continent",
+     "on": "gone",
      "nth": 0,
      "grade": ""
     },
@@ -1210,7 +1132,7 @@
    "hold": 0.6
   },
   {
-   "say": "So who did it? There are three suspects.",
+   "say": "What happened to them is still being argued about. There are three explanations.",
    "shots": [
     {
      "clip": "382028",
@@ -1218,16 +1140,10 @@
      "grade": "dark"
     }
    ],
-   "over": [
-    {
-     "kind": "mid",
-     "text": "THREE SUSPECTS",
-     "on": "three"
-    }
-   ]
+   "over": []
   },
   {
-   "say": "Suspect one: the dingo. It arrived with sailors, not long before the tiger vanished. Suspicious.",
+   "say": "The first is the dingo. It came with people, by boat, and not very long afterwards the tiger disappeared.",
    "shots": [
     {
      "clip": "45023",
@@ -1250,13 +1166,13 @@
    "over": [
     {
      "kind": "big",
-     "text": "1. THE DINGO",
+     "text": "THE DINGO",
      "on": "dingo"
     }
    ]
   },
   {
-   "say": "Suspect two: us. In those same centuries, the number of people was growing, with better tools for hunting.",
+   "say": "The second is us. In those same centuries the number of people was growing, and they had better tools for hunting.",
    "shots": [
     {
      "clip": "257593",
@@ -1267,13 +1183,13 @@
    "over": [
     {
      "kind": "big",
-     "text": "2. PEOPLE",
+     "text": "PEOPLE",
      "on": "us"
     }
    ]
   },
   {
-   "say": "Suspect three: the weather. DNA from fifty-one old bones and skins points to long droughts, that hit just then.",
+   "say": "The third is the climate. DNA from fifty-one old bones and skins points to a series of long droughts, at about that time.",
    "shots": [
     {
      "clip": "317977",
@@ -1290,13 +1206,13 @@
    "over": [
     {
      "kind": "big",
-     "text": "3. DROUGHT",
-     "on": "weather"
+     "text": "DROUGHT",
+     "on": "climate"
     }
    ]
   },
   {
-   "say": "The jury is still out. It may well have been all three together. But in one dry cave under the Nullarbor desert, the evidence is still there: the head of a tiger, dried by the desert air, with the skin still on it, after more than three thousand years.",
+   "say": "It may well have been all three together. In a dry cave under the Nullarbor Plain, the head of one of those mainland tigers was found. After more than three thousand years in the desert air, the skin was still on it.",
    "shots": [
     {
      "clip": "110727",
@@ -1318,18 +1234,19 @@
     {
      "kind": "tag",
      "text": "Nullarbor Plain",
-     "on": "Nullarbor"
+     "on": "Nullarbor",
+     "off": "head"
     },
     {
      "kind": "mid",
-     "text": "3,000 YEARS OLD|*STILL WITH SKIN*",
-     "on": "skin",
+     "text": "MORE THAN|*3,000 YEARS OLD*",
+     "on": "thousand",
      "y": 400
     }
    ]
   },
   {
-   "say": "Meanwhile, on that island in the south, there were no dingoes. There, the tiger was fine. Until, one morning in 1803, there were sails on the horizon.",
+   "say": "On the island in the south, there were no dingoes. People had lived alongside the tigers there for thousands of years. Then, in 1803, British ships arrived.",
    "shots": [
     {
      "clip": "207485",
@@ -1340,13 +1257,13 @@
      "clip": "163778",
      "at": 1,
      "grade": "",
-     "on": "tiger"
+     "on": "People"
     },
     {
      "clip": "111330",
      "at": 3,
      "grade": "",
-     "on": "Until"
+     "on": "Then"
     }
    ],
    "over": [
@@ -1361,7 +1278,7 @@
    "hold": 1
   },
   {
-   "say": "Chapter three. The scapegoat.",
+   "say": "The scapegoat.",
    "shots": [
     {
      "clip": "154677",
@@ -1372,16 +1289,15 @@
    "over": [
     {
      "kind": "chapter",
-     "no": "CHAPTER THREE",
      "text": "The scapegoat",
-     "at": 0.2
+     "at": 0.1
     }
    ],
    "music": "moonlight",
-   "hold": 0.8
+   "hold": 1.4
   },
   {
-   "say": "The British brought sheep. Lots of sheep. And the sheep began to die. So who was to blame? In the forest lived an animal with stripes, and a very big mouth.",
+   "say": "The British brought sheep, and a great many of the sheep died. Something had to be responsible. And in the forest lived an animal with stripes, and a very large mouth.",
    "shots": [
     {
      "clip": "200245",
@@ -1392,12 +1308,12 @@
      "clip": "154677",
      "at": 8,
      "grade": "",
-     "on": "sheep"
+     "on": "died"
     },
     {
      "photo": "slide",
      "print": 0.5,
-     "on": "blame"
+     "on": "responsible"
     },
     {
      "photo": "medland",
@@ -1423,7 +1339,7 @@
    ]
   },
   {
-   "say": "In 1830 a sheep company put the first price on its head. But here is the strange part. The diaries of that same company tell us what was killing a lot of its sheep. Dogs.",
+   "say": "In 1830, a sheep company put the first price on its head. But the company also kept diaries, and those have survived. They describe what was killing a lot of the sheep. It was dogs.",
    "shots": [
     {
      "clip": "145897",
@@ -1450,7 +1366,7 @@
      "clip": "99964",
      "at": 3,
      "grade": "",
-     "on": "strange"
+     "on": "diaries"
     }
    ],
    "over": [
@@ -1458,19 +1374,13 @@
      "kind": "tag",
      "text": "Van Diemen's Land Company, bounty from 1830",
      "on": "1830",
-     "off": "strange"
-    },
-    {
-     "kind": "mid",
-     "text": "DOGS.",
-     "on": "Dogs",
-     "size": 200
+     "off": "diaries"
     }
    ],
    "hold": 0.9
   },
   {
-   "say": "Historian Robert Paddle thinks the company needed an excuse. The business was doing badly. A monster in the woods sounds better than bad management.",
+   "say": "The historian Robert Paddle believes the company needed an excuse. The business was doing badly, and a monster in the woods is easier to explain than poor management.",
    "shots": [
     {
      "clip": "73548",
@@ -1491,10 +1401,22 @@
    ]
   },
   {
-   "say": "And now remember that number. Seventeen kilos. A sheep weighs three times as much. In 2011, researchers calculated what those jaws could handle. Their answer: probably nothing much bigger than a possum.",
+   "say": "There is also the matter of size. A sheep weighs about three times as much as the tiger did. In 2011, researchers calculated what those jaws could cope with. Probably nothing much larger than a possum.",
    "shots": [
     {
-     "dark": 1
+     "photo": "washington",
+     "cam": [
+      [
+       0.47,
+       0.52,
+       0.8
+      ],
+      [
+       0.47,
+       0.52,
+       0.62
+      ]
+     ]
     },
     {
      "photo": "skull",
@@ -1516,13 +1438,6 @@
    ],
    "over": [
     {
-     "kind": "mid",
-     "text": "*17 KILOS*",
-     "on": "Seventeen",
-     "off": "researchers",
-     "size": 190
-    },
-    {
      "kind": "big",
      "text": "PREY: PROBABLY|*POSSUM-SIZED*",
      "on": "nothing"
@@ -1530,7 +1445,7 @@
    ]
   },
   {
-   "say": "It did not help. In 1888 the government joined in. One pound for every adult. Ten shillings for every pup. Take a guess: how many did they pay for? Five hundred? A thousand?",
+   "say": "None of that made any difference. In 1888 the government joined in, with one pound for every adult, and ten shillings for every pup. The payments were entered in the books, so we can count them.",
    "shots": [
     {
      "photo": "bagged",
@@ -1544,7 +1459,7 @@
     {
      "photo": "held",
      "print": 0.5,
-     "on": "Take"
+     "on": "entered"
     }
    ],
    "over": [
@@ -1552,20 +1467,13 @@
      "kind": "big",
      "text": "£1 PER ADULT|*10 SHILLINGS PER PUP*",
      "on": "pound",
-     "off": "Take"
-    },
-    {
-     "kind": "mid",
-     "text": "HOW MANY?",
-     "on": "Take",
-     "size": 170,
-     "y": 870
+     "off": "payments"
     }
    ],
    "music": "mountain_king"
   },
   {
-   "say": "Every little tiger on this screen is one that was paid for. Two thousand, one hundred and eighty-four. And those are only the ones in the books. The real number may be twice as high.",
+   "say": "Each of these little tigers is one that was paid for. Two thousand, one hundred and eighty-four. And those are only the ones in the books. The real number may be twice as high.",
    "shots": [
     {
      "tally": 1,
@@ -1584,11 +1492,10 @@
      "y": 370,
      "boom": true
     }
-   ],
-   "hold": 1.2
+   ]
   },
   {
-   "say": "What does that do to a whole island? Watch. First the farmland in the middle and the south-east. Then the coast. Then the highlands.",
+   "say": "On the map, you can follow what that did to the island. First they went from the farmland, in the middle and the south-east. Then from the coast. Then from the highlands.",
    "shots": [
     {
      "map": "tasmania",
@@ -1632,7 +1539,7 @@
    ]
   },
   {
-   "say": "In 1900, the government still paid for a hundred and fifty-three tigers. Nine years later, the number was zero. Not because the hunters had stopped. Because they could not find any more.",
+   "say": "In 1900, the government still paid for a hundred and fifty-three tigers. Nine years later, it paid for none. The hunters had not stopped. There was almost nothing left to find.",
    "shots": [
     {
      "map": "tasmania",
@@ -1664,12 +1571,12 @@
     {
      "kind": "mid",
      "text": "1900: 153|*1909: 0*",
-     "on": "zero"
+     "on": "none"
     }
    ]
   },
   {
-   "say": "Some researchers believe a disease finished what the guns began. We will never know for sure. But we do know what people were being told.",
+   "say": "Some researchers believe that a disease finished what the guns had begun. We will probably never know. What we do have is the picture that people were given of this animal.",
    "shots": [
     {
      "clip": "34608",
@@ -1680,13 +1587,13 @@
      "clip": "99964",
      "at": 1,
      "grade": "",
-     "on": "told"
+     "on": "picture"
     }
    ],
    "music": "fur_elise"
   },
   {
-   "say": "Take this photo, printed in 1921. A tiger with a chicken in its mouth. A thief, caught in the act. There is only one problem. One researcher studied the glass negative, and concluded that this tiger was stuffed.",
+   "say": "This one was published in 1921. A tiger with a chicken in its mouth, a thief caught in the act. Much later, a researcher studied the glass negative, and concluded that the tiger was stuffed.",
    "shots": [
     {
      "photo": "chicken",
@@ -1717,25 +1624,19 @@
        0.55
       ]
      ],
-     "on": "problem"
+     "on": "later"
     }
    ],
    "over": [
     {
      "kind": "tag",
      "text": "Photo: Henry Burrell, 1921"
-    },
-    {
-     "kind": "big",
-     "text": "STUFFED?",
-     "on": "stuffed",
-     "size": 150
     }
    ],
    "hold": 0.8
   },
   {
-   "say": "Others say it was alive, but locked in a cage for the picture. They still fight about it today. Either way, it was no wild thief.",
+   "say": "Others think it was alive, but posed for the camera inside an enclosure. When you see the whole picture, there is a fence on the right. They are still arguing about it. Either way, this was not a thief in the wild.",
    "shots": [
     {
      "photo": "chicken_full",
@@ -1757,12 +1658,12 @@
     {
      "kind": "tag",
      "text": "Freeman (2005) against Paddle and Roberts",
-     "on": "fight"
+     "on": "arguing"
     }
    ]
   },
   {
-   "say": "Chapter four. The wrong tiger.",
+   "say": "The wrong tiger.",
    "shots": [
     {
      "clip": "203449",
@@ -1773,16 +1674,15 @@
    "over": [
     {
      "kind": "chapter",
-     "no": "CHAPTER FOUR",
      "text": "The wrong tiger",
-     "at": 0.2
+     "at": 0.1
     }
    ],
    "music": "none",
-   "hold": 0.8
+   "hold": 1.4
   },
   {
-   "say": "By 1930, a wild tiger was so rare that shooting one made history. This is a farmer called Wilf Batty. It is the last confirmed killing of a wild tiger.",
+   "say": "By 1930, wild tigers were so rare that shooting one was news. This is Wilf Batty, a farmer. It is the last confirmed killing of a tiger in the wild.",
    "shots": [
     {
      "photo": "batty",
@@ -1811,7 +1711,7 @@
    "music": "swan_lake"
   },
   {
-   "say": "Three years later, a man with a camera walks into the zoo in Hobart. He films for less than eighty seconds. It is still the longest film we have of a living tiger.",
+   "say": "Three years later, a naturalist called David Fleay walked into the zoo in Hobart with a film camera. He filmed for less than eighty seconds. It is still the longest film there is of a living tiger.",
    "shots": [
     {
      "film": "fleay",
@@ -1846,23 +1746,18 @@
        0.95
       ]
      ],
-     "on": "films"
+     "on": "filmed"
     }
    ],
    "over": [
     {
      "kind": "tag",
      "text": "Hobart Zoo, December 1933. Film: David Fleay"
-    },
-    {
-     "kind": "big",
-     "text": "LESS THAN|*80 SECONDS*",
-     "on": "eighty"
     }
    ]
   },
   {
-   "say": "The world calls this animal Benjamin, the last Tasmanian tiger. But that name comes from one man, who told a newspaper in 1968 that he had looked after it at the zoo. The daughter of the zoo's curator said that nobody there had ever used it.",
+   "say": "This is the animal that the world came to know as Benjamin. The name comes from one man, who told a newspaper in 1968 that he had looked after it at the zoo. The daughter of the zoo's curator said that nobody there had ever used it.",
    "shots": [
     {
      "film": "fleay",
@@ -1898,22 +1793,10 @@
      "on": "newspaper"
     }
    ],
-   "over": [
-    {
-     "kind": "big",
-     "text": "“BENJAMIN”",
-     "on": "Benjamin",
-     "off": "newspaper"
-    },
-    {
-     "kind": "big",
-     "text": "NOBODY AT THE ZOO|*USED THAT NAME*",
-     "on": "daughter"
-    }
-   ]
+   "over": []
   },
   {
-   "say": "And here is the twist. This was not the last one. So who was?",
+   "say": "And it was not the last one, either. There was a tiger after this one, and we know remarkably little about her.",
    "shots": [
     {
      "film": "fleay",
@@ -1933,18 +1816,11 @@
      ]
     }
    ],
-   "over": [
-    {
-     "kind": "mid",
-     "text": "NOT THE LAST ONE",
-     "on": "not",
-     "y": 860
-    }
-   ],
+   "over": [],
    "hold": 0.6
   },
   {
-   "say": "In May 1936, a trapper called Elias Churchill came out of the Florentine Valley with an old female, and sold her to the zoo. Hardly anyone knew she was there.",
+   "say": "In May 1936, a trapper called Elias Churchill came out of the Florentine Valley with an old female, and sold her to the zoo. Hardly anyone knew that she was there.",
    "shots": [
     {
      "map": "tasmania",
@@ -1987,7 +1863,7 @@
    ]
   },
   {
-   "say": "On the tenth of July, after all those years, the government finally protected the tiger by law. It helped for fifty-nine days.",
+   "say": "On the tenth of July, after all those years, the government finally protected the tiger by law. She lived for another fifty-nine days.",
    "shots": [
     {
      "photo": "tucker",
@@ -2006,21 +1882,21 @@
     },
     {
      "dark": 1,
-     "on": "helped"
+     "on": "lived"
     }
    ],
    "over": [
     {
      "kind": "mid",
-     "text": "PROTECTED FOR|*59 DAYS*",
-     "on": "helped",
+     "text": "59 DAYS",
+     "on": "lived",
      "size": 140
     }
    ],
    "hold": 0.9
   },
   {
-   "say": "The seventh of September, 1936. A freezing night in Hobart. The story goes that the door to her shelter was shut, with the tiger on the wrong side. In the morning, she was dead.",
+   "say": "The seventh of September, 1936, was a freezing night in Hobart. The story goes that the door to her shelter had been shut, with the tiger on the wrong side of it. In the morning, she was dead.",
    "shots": [
     {
      "clip": "11721",
@@ -2046,11 +1922,10 @@
      "text": "Hobart Zoo, 7 September 1936"
     }
    ],
-   "music": "moonlight",
-   "hold": 1.2
+   "music": "moonlight"
   },
   {
-   "say": "The last known tiger on Earth. You would expect headlines. A statue. At least a label. But the museum that got her body did not even write it down. Even this photo, taken at the zoo that same year, probably shows another tiger.",
+   "say": "She was the last known tiger on Earth. You would expect a headline, or at least a label. But the museum that received her body did not even write it down. And the photograph we began with, taken at the zoo that same year? It probably shows another tiger.",
    "shots": [
     {
      "photo": "washington",
@@ -2087,7 +1962,7 @@
        0.65
       ]
      ],
-     "on": "photo"
+     "on": "photograph"
     }
    ],
    "over": [
@@ -2099,7 +1974,7 @@
    ]
   },
   {
-   "say": "So for years, her skin travelled from school to school. Children could touch it. No one in the room knew what they were holding. Then she ended up in a cupboard, and the world spent decades asking the same question: where is the last tiger?",
+   "say": "So for years, her skin travelled from school to school. Children could touch it, and no one in the room knew what they were holding. Then it went into a cupboard, and for decades people wondered what had become of the last tiger.",
    "shots": [
     {
      "photo": "pelt",
@@ -2118,17 +1993,13 @@
      "grade": ""
     },
     {
-     "dark": 1,
+     "clip": "51771",
+     "at": 9,
+     "grade": "dark",
      "on": "Then"
     }
    ],
    "over": [
-    {
-     "kind": "mid",
-     "text": "LOST FOR|*85 YEARS*",
-     "on": "decades",
-     "size": 140
-    },
     {
      "kind": "tag",
      "text": "Another tiger's skin. National Museum of Australia",
@@ -2138,7 +2009,7 @@
    "hold": 0.4
   },
   {
-   "say": "Until 2022. Two researchers found an old, unpublished note, by the man who had stuffed animals for the museum. They followed it, and opened a cupboard. There she was.",
+   "say": "In 2022, two researchers came across an old, unpublished note by the museum's taxidermist. They followed it, and found her, in a cupboard, in the museum itself.",
    "shots": [
     {
      "clip": "99964",
@@ -2159,7 +2030,7 @@
        1
       ]
      ],
-     "on": "There",
+     "on": "found",
      "grade": ""
     }
    ],
@@ -2172,21 +2043,15 @@
      "size": 170
     },
     {
-     "kind": "mid",
-     "text": "THERE SHE WAS.",
-     "on": "There",
-     "y": 900
-    },
-    {
      "kind": "tag",
      "text": "Another tiger's skin. National Museum of Australia",
-     "on": "There"
+     "on": "found"
     }
    ],
    "hold": 1
   },
   {
-   "say": "Chapter five. The ghost.",
+   "say": "The ghost.",
    "shots": [
     {
      "clip": "73290",
@@ -2197,16 +2062,15 @@
    "over": [
     {
      "kind": "chapter",
-     "no": "CHAPTER FIVE",
      "text": "The ghost",
-     "at": 0.2
+     "at": 0.1
     }
    ],
    "music": "greensleeves",
-   "hold": 0.8
+   "hold": 1.4
   },
   {
-   "say": "But if she was the last one, somebody forgot to tell the people of Tasmania. They kept seeing tigers.",
+   "say": "That could be the end of the story. Except that people in Tasmania went on seeing tigers.",
    "shots": [
     {
      "clip": "163778",
@@ -2217,12 +2081,12 @@
      "clip": "203449",
      "at": 4,
      "grade": "dark",
-     "on": "kept"
+     "on": "went"
     }
    ]
   },
   {
-   "say": "1982. Two o'clock in the morning, pouring rain. A wildlife ranger, Hans Naarding, is asleep in his car. He wakes up, and shines his torch into the dark. And there, in the beam, stands an animal.",
+   "say": "In 1982, at two o'clock in the morning, in pouring rain, a wildlife ranger called Hans Naarding was asleep in his car. He woke up, and shone his torch into the dark. There was an animal in the beam.",
    "shots": [
     {
      "clip": "161060",
@@ -2239,7 +2103,7 @@
      "clip": "73290",
      "at": 2,
      "grade": "night",
-     "on": "shines"
+     "on": "shone"
     }
    ],
    "over": [
@@ -2251,7 +2115,7 @@
    "music": "none"
   },
   {
-   "say": "He does not scream. He does not run. He counts. Twelve stripes. Then it walks off into the rain, and it is gone.",
+   "say": "He looked at it carefully, and counted the stripes. There were twelve. Then it walked off into the rain.",
    "shots": [
     {
      "clip": "73290",
@@ -2272,7 +2136,7 @@
        0.42
       ]
      ],
-     "on": "Twelve",
+     "on": "counted",
      "grade": "night"
     },
     {
@@ -2282,16 +2146,7 @@
      "on": "Then"
     }
    ],
-   "over": [
-    {
-     "kind": "mid",
-     "text": "12 STRIPES",
-     "on": "Twelve",
-     "off": "Then",
-     "size": 150,
-     "y": 860
-    }
-   ],
+   "over": [],
    "hold": 0.7
   },
   {
@@ -2306,7 +2161,7 @@
    "music": "swan_lake"
   },
   {
-   "say": "In 2023, scientists put every report they could find into one big database. One thousand, two hundred and thirty-seven of them. Each report got a score for how believable it was. And then they let the numbers speak.",
+   "say": "There are a great many reports like his. In 2023, scientists put every one they could find into a single database. One thousand, two hundred and thirty-seven of them. Each was given a score for how believable it was.",
    "shots": [
     {
      "clip": "34608",
@@ -2335,7 +2190,7 @@
    ]
   },
   {
-   "say": "The tiger most likely did not die out in 1936. If you only trust the best evidence, it was somewhere between the forties and the seventies. If you give the good sightings a chance, it was as late as the end of the eighties, or even the start of this century.",
+   "say": "If you accept only the strongest evidence, the tiger most likely died out some time between the forties and the seventies. If you give the better sightings some weight, it may have been as late as the end of the eighties, or even the start of this century.",
    "shots": [
     {
      "map": "tasmania",
@@ -2356,19 +2211,19 @@
    "over": [
     {
      "kind": "big",
-     "text": "BEST EVIDENCE ONLY|*1940s TO 1970s*",
-     "on": "best",
+     "text": "STRONGEST EVIDENCE ONLY|*1940s TO 1970s*",
+     "on": "strongest",
      "off": "give"
     },
     {
      "kind": "big",
-     "text": "WITH THE GOOD SIGHTINGS|*LATE 1980s TO EARLY 2000s*",
+     "text": "WITH THE BETTER SIGHTINGS|*LATE 1980s TO EARLY 2000s*",
      "on": "give"
     }
    ]
   },
   {
-   "say": "Think about that. How old were you in the year 2000? You, or your parents, may have shared this planet with the Tasmanian tiger. And everyone thought it was already gone.",
+   "say": "Which would mean that for years, perhaps for decades, while everyone spoke of the last tiger in the past tense, there were others, still out there in the forest.",
    "shots": [
     {
      "clip": "163778",
@@ -2379,21 +2234,13 @@
      "clip": "204564",
      "at": 2,
      "grade": "cold",
-     "on": "shared"
+     "on": "others"
     }
    ],
-   "over": [
-    {
-     "kind": "mid",
-     "text": "HOW OLD WERE YOU|*IN 2000?*",
-     "on": "old",
-     "off": "shared"
-    }
-   ],
-   "hold": 1.1
+   "over": []
   },
   {
-   "say": "Could one still be out there today? The same study leaves the door open. A very small chance, in the empty south-west.",
+   "say": "The same study does not quite rule out that one is alive today, somewhere in the empty south-west. But the chance is very small.",
    "shots": [
     {
      "map": "tasmania",
@@ -2415,17 +2262,11 @@
      ]
     }
    ],
-   "over": [
-    {
-     "kind": "big",
-     "text": "A VERY SMALL CHANCE",
-     "on": "small"
-    }
-   ],
+   "over": [],
    "music": "gymnopedie"
   },
   {
-   "say": "And if not, some people want to make a new one. A baby tiger, kept in alcohol for a hundred and eight years, gave us its DNA. A company is now changing the cells of a tiny relative the size of a mouse, step by step, into something like a tiger. No tiger has been born. And if one ever is, it will be a copy, that never had a mother to learn from.",
+   "say": "There are also people who want to bring it back. A pup, kept in alcohol for a hundred and eight years, gave us its DNA. A company is now changing the cells of a distant relative, the size of a mouse, step by step, into something like a tiger. None has been born. And if one ever is, there will be no mother to show it how to live.",
    "shots": [
     {
      "photo": "pup",
@@ -2465,7 +2306,7 @@
    ]
   },
   {
-   "say": "The tiger lost a continent, and we still argue about why. It lost an island, and there we do not have to argue at all. It was killed by a story. A good story, about sheep.",
+   "say": "The tiger lost a continent, and we are still not certain why. On the island, we are. The sheep were dying, and people needed something to blame. It was a smaller animal than they thought, and the story was better than the evidence.",
    "shots": [
     {
      "map": "sahul",
@@ -2512,20 +2353,30 @@
      "clip": "154677",
      "at": 14,
      "grade": "dark",
-     "on": "story"
-    }
-   ],
-   "over": [
+     "on": "sheep"
+    },
     {
-     "kind": "big",
-     "text": "KILLED BY|*A STORY*",
-     "on": "killed"
+     "photo": "pair",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.45,
+       0.42,
+       0.85
+      ]
+     ],
+     "on": "smaller"
     }
    ],
+   "over": [],
    "hold": 0.8
   },
   {
-   "say": "Every year, on the seventh of September, the day she died, Australia thinks about the animals that are next. That day exists because of her. The one nobody wrote down.",
+   "say": "Every year, on the seventh of September, the day she died, Australia thinks about the animals that could be next. She is the reason for that date. The one nobody wrote down.",
    "shots": [
     {
      "film": "film35",
@@ -2554,7 +2405,7 @@
    "hold": 1
   },
   {
-   "say": "So, one last question, for you. Do you believe Hans Naarding? Did he see a tiger that night, or did he want to see one? Tell me below. And next time: a bird that could not fly, and three men who climbed a rock in the sea, and found what may have been the very last pair.",
+   "say": "And Hans Naarding, that night in the rain? Perhaps he saw a tiger. Perhaps he saw what he was hoping to see. I would like to know what you think. Next time, a bird that could not fly, and three men who climbed a rock in the sea, and found what may have been the very last pair.",
    "shots": [
     {
      "clip": "73290",
@@ -2565,23 +2416,17 @@
      "clip": "208945",
      "at": 3,
      "grade": "cold",
-     "on": "next"
+     "on": "bird"
     }
    ],
    "over": [
     {
      "kind": "mid",
-     "text": "DID HE SEE IT?",
-     "on": "believe",
-     "off": "next"
-    },
-    {
-     "kind": "mid",
      "text": "NEXT:|*THE GREAT AUK*",
-     "on": "next"
+     "on": "bird"
     }
    ],
-   "hold": 3
+   "hold": 2.5
   }
  ]
 }

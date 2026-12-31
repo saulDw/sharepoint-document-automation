@@ -13,12 +13,14 @@ def film(request):
     return doc.Film(request.param, speech=False)         # estimated timing: also proves that every `on` word is really spoken
 
 
-def test_length_and_hooks(film):
+def test_length_and_quiet_hooks(film):
     assert 8 * 60 < film.total < 16 * 60
     chapters = [g.start for g in film.segs for o in g.scene.get("over", []) if o["kind"] == "chapter"]
     assert len(chapters) >= 4
-    marks = [0] + [g.start for g in film.segs if "?" in g.scene["say"] or any(o["kind"] == "chapter" for o in g.scene.get("over", []))] + [film.total]
-    assert max(np.diff(marks)) < 80                      # never long without a question or a new chapter
+    assert max(np.diff([0] + chapters + [film.total])) < 240       # a new chapter at least every four minutes
+    say = " ".join(g.scene["say"] for g in film.segs).lower()
+    for loud in ("remember that", "stay for the end", "stay until", "you have five seconds", "here is the twist", "chapter one"):
+        assert loud not in say                                       # hooks are subtle (user, 2026-12-31)
 
 
 def test_every_overlay_word_and_shot_order(film):

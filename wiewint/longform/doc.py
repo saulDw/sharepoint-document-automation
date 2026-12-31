@@ -358,7 +358,7 @@ class Film:
         self.d["key"] = key
         lines = [voice.Line(str(i), s["say"]) for i, s in enumerate(self.d["scenes"])]
         if speech:
-            self._speak(key, lines)
+            (self._takes if (HERE / "voices" / f"{self.d['voice']}.wav").exists() else self._speak)(key, lines)
         for ln in lines:
             if ln.audio is None:
                 ln.audio = np.zeros(int(len(ln.text) * 0.066 * voice.SR), np.float32)
@@ -373,6 +373,18 @@ class Film:
             self.segs.append(Seg(s, ln, t, dur, cuts))
             t += dur
         self.total = t
+
+    def _takes(self, key, lines):
+        """Takes made by tools/speak.py: a whole scene in one breath, with measured word times."""
+        import zlib
+        import soundfile as sf
+        for ln in lines:
+            p = PICS / key / "takes" / f"{zlib.crc32((self.d['voice'] + ln.text).encode()):08x}.wav"
+            if not p.exists():
+                raise SystemExit(f"no take for scene {ln.key}: run longform/tools/speak.py {key}")
+            a, sr = sf.read(p, dtype="float32")
+            ln.audio = a if sr == voice.SR else np.interp(np.arange(int(len(a) * voice.SR / sr)) * sr / voice.SR, np.arange(len(a)), a).astype(np.float32)
+            ln.words = [tuple(w) for w in json.loads(p.with_suffix(".json").read_text())]
 
     def _speak(self, key, lines):
         """Speech is kept per sentence, so that a change in one scene does not cost everything again."""
@@ -436,7 +448,6 @@ class Film:
         up = 26 * (1 - ease((t - t0) / 0.45))
         kind = o["kind"]
         if kind == "chapter":
-            lay(c, label(o["no"], 40, AMBER, "Bold", 14), W / 2, 380 + up, a, "m")
             lay(c, label(o["text"], 110, weight="Black"), W / 2, 420 + up, a, "m")
         elif kind == "big":                                   # one to three lines, bottom left; *...* = amber
             lines, size = o["text"].split("|"), o.get("size", 84)
