@@ -276,5 +276,29 @@
   "07_giraffe_engineer": 5.79,
   "08_giraffe_engineer": 5.1,
   "09_giraffe_engineer": 3.96
+ },
+ "elephant_names": {
+  "01_elephant_names": 5.94,
+  "02_elephant_names": 5.0,
+  "03_elephant_names": 7.31,
+  "04_elephant_names": 5.18,
+  "05_elephant_names": 6.14,
+  "06_elephant_names": 6.14,
+  "07_elephant_names": 6.24,
+  "08_elephant_names": 8.16,
+  "09_elephant_names": 5.69,
+  "10_elephant_names": 6.2
+ },
+ "chameleon_mood": {
+  "01_chameleon_mood": 6.42,
+  "02_chameleon_mood": 4.74,
+  "03_chameleon_mood": 6.06,
+  "04_chameleon_mood": 5.63,
+  "05_chameleon_mood": 7.15,
+  "06_chameleon_mood": 6.21,
+  "07_chameleon_mood": 4.48,
+  "08_chameleon_mood": 8.68,
+  "09_chameleon_mood": 5.91,
+  "10_chameleon_mood": 6.73
  }
 }
