@@ -1235,5 +1235,381 @@
     ]
    }
   ]
+ },
+ "edition2": {
+  "mode": "edition",
+  "title": [
+   "ANIMAL QUIZ",
+   "NIGHT EDITION"
+  ],
+  "yt_title": "Animal Quiz - Night Edition",
+  "say": "Who comes out at night?",
+  "ask": "How many did you get?",
+  "rank": "0/3   1/3   2/3   3/3",
+  "text": "Three animals of the night: easy, medium, hard. Can you name them all before the timer runs out?\n\nComment your score: 0/3, 1/3, 2/3 or 3/3.",
+  "hashtags": [
+   "animalquiz",
+   "guesstheanimal",
+   "quiz",
+   "animals",
+   "wildlife",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 116,
+  "rounds": [
+   {
+    "clip": "314637",
+    "at": 0,
+    "name": "Raccoon",
+    "cam": [
+     [
+      0.49,
+      0.5,
+      1
+     ],
+     [
+      0.38,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "27149",
+    "at": 0,
+    "name": "Badger",
+    "cam": [
+     [
+      0.57,
+      0.5,
+      1
+     ],
+     [
+      0.42,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "91186",
+    "at": 2,
+    "name": "Long-eared owl",
+    "cam": [
+     [
+      0.3,
+      0.5,
+      1
+     ],
+     [
+      0.3,
+      0.5,
+      1
+     ]
+    ],
+    "gamma": 0.8
+   }
+  ]
+ },
+ "edition3": {
+  "mode": "edition",
+  "title": [
+   "ANIMAL QUIZ",
+   "OCEAN EDITION"
+  ],
+  "yt_title": "Animal Quiz - Ocean Edition",
+  "say": "Three animals from the deep. Name them!",
+  "ask": "What's your score?",
+  "rank": "0/3   1/3   2/3   3/3",
+  "text": "Three sea animals, a few seconds each. The last one looks like it came from another planet.\n\nComment your score: 0/3, 1/3, 2/3 or 3/3.",
+  "hashtags": [
+   "animalquiz",
+   "guesstheanimal",
+   "quiz",
+   "animals",
+   "wildlife",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 120,
+  "rounds": [
+   {
+    "clip": "109332",
+    "at": 0,
+    "name": "Seahorse",
+    "cam": [
+     [
+      0.52,
+      0.5,
+      1
+     ],
+     [
+      0.52,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "277228",
+    "at": 0,
+    "name": "Cuttlefish",
+    "cam": [
+     [
+      0.5,
+      0.5,
+      1
+     ],
+     [
+      0.5,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "216290",
+    "at": 1,
+    "name": "Mantis shrimp",
+    "cam": [
+     [
+      0.66,
+      0.5,
+      1
+     ],
+     [
+      0.66,
+      0.5,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "edition4": {
+  "mode": "edition",
+  "title": [
+   "ANIMAL QUIZ",
+   "BABY EDITION"
+  ],
+  "yt_title": "Animal Quiz - Baby Edition",
+  "say": "Whose baby is this?",
+  "ask": "Did you get all three?",
+  "rank": "0/3   1/3   2/3   3/3",
+  "text": "Three baby animals. Some of them look nothing like their parents! Can you name all three?\n\nComment your score: 0/3, 1/3, 2/3 or 3/3.",
+  "hashtags": [
+   "animalquiz",
+   "guesstheanimal",
+   "quiz",
+   "animals",
+   "wildlife",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 128,
+  "rounds": [
+   {
+    "clip": "205259",
+    "at": 0,
+    "name": "Baby seal",
+    "cam": [
+     [
+      0.5,
+      0.5,
+      1
+     ],
+     [
+      0.5,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "31978",
+    "at": 49.5,
+    "name": "Baby fox",
+    "cam": [
+     [
+      0.52,
+      0.5,
+      1
+     ],
+     [
+      0.52,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "94442",
+    "at": 0,
+    "name": "Baby wild boar",
+    "cam": [
+     [
+      0.66,
+      0.5,
+      1
+     ],
+     [
+      0.66,
+      0.5,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "edition5": {
+  "mode": "edition",
+  "title": [
+   "ANIMAL QUIZ",
+   "ARCTIC EDITION"
+  ],
+  "yt_title": "Animal Quiz - Arctic Edition",
+  "say": "Three animals from the frozen north.",
+  "ask": "What's your score?",
+  "rank": "0/3   1/3   2/3   3/3",
+  "text": "Three animals of the far north: easy, medium, hard. The last one is missing its most famous feature.\n\nComment your score: 0/3, 1/3, 2/3 or 3/3.",
+  "hashtags": [
+   "animalquiz",
+   "guesstheanimal",
+   "quiz",
+   "animals",
+   "wildlife",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 112,
+  "rounds": [
+   {
+    "clip": "17715",
+    "at": 6,
+    "name": "Polar bear",
+    "cam": [
+     [
+      0.36,
+      0.5,
+      1
+     ],
+     [
+      0.36,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "319736",
+    "at": 0,
+    "name": "Arctic fox",
+    "cam": [
+     [
+      0.38,
+      0.5,
+      1
+     ],
+     [
+      0.37,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "6640",
+    "at": 7,
+    "name": "Walrus",
+    "cam": [
+     [
+      0.55,
+      0.5,
+      1
+     ],
+     [
+      0.55,
+      0.5,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "edition6": {
+  "mode": "edition",
+  "title": [
+   "ANIMAL QUIZ",
+   "WILD CAT EDITION"
+  ],
+  "yt_title": "Animal Quiz - Wild Cat Edition",
+  "say": "Which wild cat is this?",
+  "ask": "How many did you get?",
+  "rank": "0/3   1/3   2/3   3/3",
+  "text": "Three wild cats: easy, medium, hard. Most people miss the last one. Can you name all three?\n\nComment your score: 0/3, 1/3, 2/3 or 3/3.",
+  "hashtags": [
+   "animalquiz",
+   "guesstheanimal",
+   "quiz",
+   "animals",
+   "wildlife",
+   "trivia",
+   "shorts"
+  ],
+  "bpm": 126,
+  "rounds": [
+   {
+    "clip": "202278",
+    "at": 6.5,
+    "name": "Cheetah",
+    "cam": [
+     [
+      0.6,
+      0.5,
+      1
+     ],
+     [
+      0.6,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "176597",
+    "at": 8,
+    "name": "Lynx",
+    "cam": [
+     [
+      0.52,
+      0.5,
+      1
+     ],
+     [
+      0.52,
+      0.5,
+      1
+     ]
+    ]
+   },
+   {
+    "clip": "140768",
+    "at": 11,
+    "name": "Serval",
+    "cam": [
+     [
+      0.48,
+      0.5,
+      1
+     ],
+     [
+      0.48,
+      0.5,
+      1
+     ]
+    ]
+   }
+  ]
  }
 }
