@@ -202,6 +202,22 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   check both: is the whole head in view, and is it free of text?
 - Zoom quizzes start on `at` (a point on the animal, never background) and end on the head. Look at the stills before rendering.
 
+## Monetization (YPP) rules: every new video, Shorts and long (user, 2026-12-31; read from YouTube Help that day)
+- Entry from 2027-02-01: 1,000 subscribers + 8,000 watch hours in 365 days (long videos only, Shorts do not count) or 20M Shorts views in
+  90 days. Shorts pay only with 10M views in the last 90 days. So **long videos are the realistic way to income**; Shorts bring viewers.
+- Reviewers (and automatic systems) look at the whole channel: main theme, most viewed, newest, most watch time, titles/thumbnails/descriptions, About.
+- Not allowed: videos that look made with a template or are interchangeable; same situation, same outcome; slideshows or scrolling text without
+  real commentary; AI content without own insight; repeated scenes of animals in exaggerated distress or peril; footage stitched without a story.
+  Allowed: a fixed intro/outro or a series, if the substance of each video differs. Reused footage needs our own story and commentary.
+- Most at risk here: towers (music only, same shape), "Who wins?" fights (same course, same reason), quizzes in large numbers.
+- Check before making a video: (1) which one thing does the viewer learn only here? (2) would it still differ from the last five of the format
+  with the animal names removed? (3) own angle or conclusion in the script? (4) sources and footage credited? If not: do not make it.
+- Google's papers (S-CTS, SAFE, 2026) describe automatic screening for networks of related channels: shared devices/IPs, bursts and synchronized uploads,
+  repeated scripts, synthetic patterns. Keep one channel. **We meet the rules, we do not hide from the screening** (no disguising AI use or templates).
+- Realistic AI scenes need the "AI use" disclosure when uploading; disclosure does not reduce reach or income.
+- Keep proof of the making (scripts, sources, storyboards, git history) for an appeal: 21 days; new application after 30 days, later 90.
+  Do not delete public videos during a review.
+
 ## YouTube upload
 - `wiewint/youtube_upload.py` (YouTube Data API v3, OAuth device flow, plain `requests`).
   Needs `YT_CLIENT_ID` / `YT_CLIENT_SECRET` (OAuth client "TVs and Limited Input devices") as
