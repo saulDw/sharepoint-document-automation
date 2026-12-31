@@ -146,7 +146,7 @@
     146.6,
     -42
    ],
-   "wobble": 5,
+   "wobble": 7,
    "soft": 7,
    "anchors": [
     [
@@ -262,17 +262,17 @@
    "say": "This animal is dead. Every one of them. And almost everything you have heard about its last days is wrong.",
    "shots": [
     {
-     "photo": "yawn",
+     "photo": "zoo36",
      "cam": [
       [
-       0.5,
+       0.55,
        0.5,
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.72,
+       0.3,
+       0.55
       ]
      ]
     },
@@ -285,8 +285,8 @@
        1
       ],
       [
-       0.5,
-       0.5,
+       0.45,
+       0.42,
        0.85
       ]
      ],
@@ -307,7 +307,9 @@
    "say": "Its name was not Benjamin. The famous film does not show the last one. And the real last one, an old female, lay forgotten in a cupboard for eighty-five years, after a tour of local schools.",
    "shots": [
     {
-     "photo": "film1933",
+     "film": "fleay",
+     "at": 28,
+     "still": "fleay_30",
      "cam": [
       [
        0.5,
@@ -315,8 +317,8 @@
        1
       ],
       [
-       0.5,
-       0.5,
+       0.45,
+       0.45,
        0.85
       ]
      ]
@@ -328,7 +330,7 @@
      "on": "real"
     },
     {
-     "photo": "skin",
+     "photo": "pelt",
      "cam": [
       [
        0.5,
@@ -336,12 +338,13 @@
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.55,
+       0.55,
+       0.8
       ]
      ],
-     "on": "tour"
+     "on": "tour",
+     "grade": ""
     }
    ],
    "over": [
@@ -355,6 +358,11 @@
      "kind": "big",
      "text": "LOST FOR|*85 YEARS*",
      "on": "eighty-five"
+    },
+    {
+     "kind": "tag",
+     "text": "Another tiger's skin. National Museum of Australia",
+     "on": "tour"
     }
    ]
   },
@@ -413,9 +421,19 @@
      "sim": false
     },
     {
-     "clip": "51771",
-     "at": 10,
-     "grade": "cold",
+     "photo": "fleay_60",
+     "cam": [
+      [
+       0.5,
+       0.42,
+       1
+      ],
+      [
+       0.45,
+       0.38,
+       0.85
+      ]
+     ],
      "on": "cage"
     }
    ]
@@ -475,49 +493,48 @@
    "say": "Look at it. The head of a wolf. The stripes of a tiger. A stiff tail, like a kangaroo.",
    "shots": [
     {
-     "photo": "head",
+     "photo": "zoo36",
      "cam": [
       [
-       0.5,
-       0.5,
-       1
+       0.72,
+       0.32,
+       0.6
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.76,
+       0.27,
+       0.46
       ]
-     ],
-     "on": null
+     ]
     },
     {
-     "photo": "stripes",
+     "photo": "zoo28",
      "cam": [
       [
+       0.69,
        0.5,
-       0.5,
-       1
+       0.55
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.66,
+       0.46,
+       0.46
       ]
      ],
      "on": "stripes"
     },
     {
-     "photo": "tail",
+     "photo": "pair",
      "cam": [
       [
-       0.5,
-       0.5,
-       1
+       0.72,
+       0.6,
+       0.75
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.78,
+       0.62,
+       0.62
       ]
      ],
      "on": "tail"
@@ -639,7 +656,28 @@
      ]
     },
     {
+     "photo": "family",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.45,
+       0.85
+      ]
+     ],
+     "on": "babies"
+    },
+    {
      "photo": "pouch",
+     "print": 0.5,
+     "on": "pouch"
+    },
+    {
+     "photo": "zoo28",
      "cam": [
       [
        0.5,
@@ -684,7 +722,7 @@
      ]
     },
     {
-     "photo": "head2",
+     "photo": "otago",
      "cam": [
       [
        0.5,
@@ -692,12 +730,13 @@
        1
       ],
       [
-       0.5,
-       0.5,
+       0.58,
+       0.48,
        0.85
       ]
      ],
-     "on": "other"
+     "on": "other",
+     "grade": ""
     }
    ],
    "over": [
@@ -708,6 +747,11 @@
      "off": "other",
      "y": 880,
      "size": 84
+    },
+    {
+     "kind": "tag",
+     "text": "Otago Museum, New Zealand",
+     "on": "other"
     }
    ]
   },
@@ -732,19 +776,8 @@
      ]
     },
     {
-     "photo": "yawn",
-     "cam": [
-      [
-       0.5,
-       0.5,
-       1
-      ],
-      [
-       0.5,
-       0.45,
-       0.7
-      ]
-     ],
+     "photo": "jaws",
+     "print": 0.62,
      "on": "open"
     }
    ],
@@ -761,7 +794,7 @@
    "say": "So how big was this monster? For more than a century, books said about thirty kilos. Then, in 2020, scientists scanned ninety-three specimens in six countries. The real average was under seventeen. Remember that number. Seventeen kilos. It will matter when we get to the sheep.",
    "shots": [
     {
-     "photo": "body",
+     "photo": "washington",
      "cam": [
       [
        0.5,
@@ -769,12 +802,11 @@
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.47,
+       0.52,
+       0.7
       ]
-     ],
-     "grade": "old"
+     ]
     },
     {
      "dark": 1,
@@ -903,6 +935,30 @@
        20500
       ]
      ]
+    },
+    {
+     "photo": "fossils",
+     "cam": [
+      [
+       0.42,
+       0.8,
+       0.5
+      ],
+      [
+       0.42,
+       0.8,
+       0.4
+      ]
+     ],
+     "on": "bones",
+     "grade": ""
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Thylacine fossils, Naracoorte Caves, South Australia",
+     "on": "bones"
     }
    ]
   },
@@ -1127,6 +1183,24 @@
      "clock": "ago"
     },
     {
+     "photo": "bones",
+     "cam": [
+      [
+       0.45,
+       0.5,
+       1
+      ],
+      [
+       0.36,
+       0.5,
+       0.85
+      ]
+     ],
+     "on": "continent",
+     "nth": 0,
+     "grade": ""
+    },
+    {
      "clip": "317982",
      "at": 1,
      "grade": "warm",
@@ -1236,19 +1310,7 @@
      "on": "cave"
     },
     {
-     "photo": "mummy",
-     "cam": [
-      [
-       0.5,
-       0.5,
-       1
-      ],
-      [
-       0.5,
-       0.5,
-       0.85
-      ]
-     ],
+     "dark": 1,
      "on": "head"
     }
    ],
@@ -1259,9 +1321,10 @@
      "on": "Nullarbor"
     },
     {
-     "kind": "big",
+     "kind": "mid",
      "text": "3,000 YEARS OLD|*STILL WITH SKIN*",
-     "on": "skin"
+     "on": "skin",
+     "y": 400
     }
    ]
   },
@@ -1332,26 +1395,30 @@
      "on": "sheep"
     },
     {
-     "clip": "73290",
-     "at": 10,
-     "grade": "cold",
+     "photo": "slide",
+     "print": 0.5,
      "on": "blame"
     },
     {
-     "photo": "yawn",
+     "photo": "medland",
      "cam": [
       [
        0.5,
-       0.45,
-       0.8
+       0.5,
+       1
       ],
       [
        0.5,
        0.45,
-       0.6
+       0.85
       ]
      ],
      "on": "stripes"
+    },
+    {
+     "photo": "jaws",
+     "print": 0.5,
+     "on": "mouth"
     }
    ]
   },
@@ -1362,6 +1429,22 @@
      "clip": "145897",
      "at": 2,
      "grade": "warm"
+    },
+    {
+     "photo": "trap",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.4,
+       0.6,
+       0.85
+      ]
+     ],
+     "on": "price"
     },
     {
      "clip": "99964",
@@ -1395,9 +1478,8 @@
      "grade": "dark"
     },
     {
-     "clip": "203449",
-     "at": 3,
-     "grade": "dark",
+     "photo": "emu",
+     "print": 0.6,
      "on": "monster"
     }
    ],
@@ -1428,7 +1510,8 @@
        0.85
       ]
      ],
-     "on": "researchers"
+     "on": "researchers",
+     "grade": ""
     }
    ],
    "over": [
@@ -1451,34 +1534,17 @@
    "shots": [
     {
      "photo": "bagged",
-     "cam": [
-      [
-       0.5,
-       0.5,
-       1
-      ],
-      [
-       0.5,
-       0.5,
-       0.85
-      ]
-     ]
+     "print": 0.68
     },
     {
      "photo": "hunter",
-     "cam": [
-      [
-       0.5,
-       0.5,
-       1
-      ],
-      [
-       0.5,
-       0.5,
-       0.85
-      ]
-     ],
+     "print": 0.62,
      "on": "pound"
+    },
+    {
+     "photo": "held",
+     "print": 0.5,
+     "on": "Take"
     }
    ],
    "over": [
@@ -1492,7 +1558,8 @@
      "kind": "mid",
      "text": "HOW MANY?",
      "on": "Take",
-     "size": 170
+     "size": 170,
+     "y": 870
     }
    ],
    "music": "mountain_king"
@@ -1625,12 +1692,12 @@
      "photo": "chicken",
      "cam": [
       [
-       0.5,
+       0.55,
        0.5,
        1
       ],
       [
-       0.5,
+       0.6,
        0.5,
        0.85
       ]
@@ -1640,14 +1707,14 @@
      "photo": "chicken",
      "cam": [
       [
+       0.68,
        0.45,
-       0.45,
-       0.6
+       0.7
       ],
       [
-       0.45,
-       0.45,
-       0.45
+       0.7,
+       0.42,
+       0.55
       ]
      ],
      "on": "problem"
@@ -1671,12 +1738,12 @@
    "say": "Others say it was alive, but locked in a cage for the picture. They still fight about it today. Either way, it was no wild thief.",
    "shots": [
     {
-     "photo": "chicken",
+     "photo": "chicken_full",
      "cam": [
       [
-       0.5,
-       0.5,
-       0.8
+       0.42,
+       0.68,
+       0.6
       ],
       [
        0.5,
@@ -1726,9 +1793,9 @@
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.4,
+       0.45,
+       0.8
       ]
      ]
     }
@@ -1747,7 +1814,9 @@
    "say": "Three years later, a man with a camera walks into the zoo in Hobart. He films for less than eighty seconds. It is still the longest film we have of a living tiger.",
    "shots": [
     {
-     "photo": "film1933",
+     "film": "fleay",
+     "at": 28,
+     "still": "fleay_30",
      "cam": [
       [
        0.5,
@@ -1755,24 +1824,26 @@
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.45,
+       0.45,
+       0.9
       ]
      ]
     },
     {
-     "photo": "film1933b",
+     "film": "fleay",
+     "at": 85,
+     "still": "fleay_90",
      "cam": [
       [
        0.5,
-       0.5,
+       0.4,
        1
       ],
       [
        0.5,
-       0.5,
-       0.85
+       0.4,
+       0.95
       ]
      ],
      "on": "films"
@@ -1794,22 +1865,24 @@
    "say": "The world calls this animal Benjamin, the last Tasmanian tiger. But that name comes from one man, who told a newspaper in 1968 that he had looked after it at the zoo. The daughter of the zoo's curator said that nobody there had ever used it.",
    "shots": [
     {
-     "photo": "film1933b",
+     "film": "fleay",
+     "at": 118,
+     "still": "fleay_120",
      "cam": [
       [
        0.5,
-       0.5,
-       0.9
+       0.45,
+       1
       ],
       [
-       0.5,
-       0.5,
-       0.7
+       0.45,
+       0.45,
+       0.9
       ]
      ]
     },
     {
-     "photo": "zoo",
+     "photo": "zoo28",
      "cam": [
       [
        0.5,
@@ -1817,8 +1890,8 @@
        1
       ],
       [
-       0.5,
-       0.5,
+       0.42,
+       0.45,
        0.85
       ]
      ],
@@ -1843,16 +1916,29 @@
    "say": "And here is the twist. This was not the last one. So who was?",
    "shots": [
     {
-     "clip": "51771",
-     "at": 9,
-     "grade": "cold"
+     "film": "fleay",
+     "at": 100,
+     "still": "fleay_60",
+     "cam": [
+      [
+       0.5,
+       0.45,
+       1
+      ],
+      [
+       0.45,
+       0.42,
+       0.9
+      ]
+     ]
     }
    ],
    "over": [
     {
      "kind": "mid",
      "text": "NOT THE LAST ONE",
-     "on": "not"
+     "on": "not",
+     "y": 860
     }
    ],
    "hold": 0.6
@@ -1904,9 +1990,19 @@
    "say": "On the tenth of July, after all those years, the government finally protected the tiger by law. It helped for fifty-nine days.",
    "shots": [
     {
-     "clip": "99964",
-     "at": 5,
-     "grade": ""
+     "photo": "tucker",
+     "cam": [
+      [
+       0.5,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0.5,
+       0.85
+      ]
+     ]
     },
     {
      "dark": 1,
@@ -1954,20 +2050,20 @@
    "hold": 1.2
   },
   {
-   "say": "The last known tiger on Earth. You would expect headlines. A statue. At least a label. But the museum that got her body did not even write it down.",
+   "say": "The last known tiger on Earth. You would expect headlines. A statue. At least a label. But the museum that got her body did not even write it down. Even this photo, taken at the zoo that same year, probably shows another tiger.",
    "shots": [
     {
-     "photo": "zoo",
+     "photo": "washington",
      "cam": [
       [
+       0.45,
        0.5,
-       0.5,
-       0.9
+       0.8
       ],
       [
+       0.45,
        0.5,
-       0.5,
-       0.7
+       0.65
       ]
      ]
     },
@@ -1976,14 +2072,9 @@
      "at": 3,
      "grade": "dark",
      "on": "museum"
-    }
-   ]
-  },
-  {
-   "say": "So for years, her skin travelled from school to school. Children could touch it. No one in the room knew what they were holding. Then she ended up in a cupboard, and the world spent decades asking the same question: where is the last tiger?",
-   "shots": [
+    },
     {
-     "photo": "skin",
+     "photo": "zoo36",
      "cam": [
       [
        0.5,
@@ -1991,11 +2082,40 @@
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.68,
+       0.32,
+       0.65
       ]
-     ]
+     ],
+     "on": "photo"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Hobart Zoo, 1936. Photo: Ben Sheppard",
+     "on": "photo"
+    }
+   ]
+  },
+  {
+   "say": "So for years, her skin travelled from school to school. Children could touch it. No one in the room knew what they were holding. Then she ended up in a cupboard, and the world spent decades asking the same question: where is the last tiger?",
+   "shots": [
+    {
+     "photo": "pelt",
+     "cam": [
+      [
+       0.45,
+       0.45,
+       0.6
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "grade": ""
     },
     {
      "dark": 1,
@@ -2008,6 +2128,11 @@
      "text": "LOST FOR|*85 YEARS*",
      "on": "decades",
      "size": 140
+    },
+    {
+     "kind": "tag",
+     "text": "Another tiger's skin. National Museum of Australia",
+     "off": "Then"
     }
    ],
    "hold": 0.4
@@ -2021,10 +2146,21 @@
      "grade": "warm"
     },
     {
-     "clip": "51771",
-     "at": 10,
-     "grade": "",
-     "on": "opened"
+     "photo": "pelt",
+     "cam": [
+      [
+       0.72,
+       0.78,
+       0.35
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "on": "There",
+     "grade": ""
     }
    ],
    "over": [
@@ -2038,6 +2174,12 @@
     {
      "kind": "mid",
      "text": "THERE SHE WAS.",
+     "on": "There",
+     "y": 900
+    },
+    {
+     "kind": "tag",
+     "text": "Another tiger's skin. National Museum of Australia",
      "on": "There"
     }
    ],
@@ -2115,6 +2257,29 @@
      "clip": "73290",
      "at": 8,
      "grade": "night"
+    },
+    {
+     "photo": "zoo28",
+     "cam": [
+      [
+       0.69,
+       0.45,
+       0.5
+      ],
+      [
+       0.66,
+       0.42,
+       0.42
+      ]
+     ],
+     "on": "Twelve",
+     "grade": "night"
+    },
+    {
+     "clip": "73290",
+     "at": 12,
+     "grade": "night",
+     "on": "Then"
     }
    ],
    "over": [
@@ -2123,7 +2288,8 @@
      "text": "12 STRIPES",
      "on": "Twelve",
      "off": "Then",
-     "size": 150
+     "size": 150,
+     "y": 860
     }
    ],
    "hold": 0.7
@@ -2263,18 +2429,8 @@
    "shots": [
     {
      "photo": "pup",
-     "cam": [
-      [
-       0.5,
-       0.5,
-       1
-      ],
-      [
-       0.5,
-       0.5,
-       0.85
-      ]
-     ]
+     "print": 0.6,
+     "grade": ""
     },
     {
      "clip": "141412",
@@ -2299,7 +2455,12 @@
     {
      "kind": "tag",
      "text": "Fat-tailed dunnart cells, work in progress",
-     "on": "mouse"
+     "on": "company"
+    },
+    {
+     "kind": "tag",
+     "text": "Preserved pup, Melbourne Museum",
+     "off": "DNA"
     }
    ]
   },
@@ -2332,7 +2493,7 @@
      "sim": false
     },
     {
-     "photo": "pair",
+     "photo": "cubs",
      "cam": [
       [
        0.5,
@@ -2341,8 +2502,8 @@
       ],
       [
        0.5,
-       0.5,
-       0.85
+       0.45,
+       0.8
       ]
      ],
      "on": "island"
@@ -2367,17 +2528,19 @@
    "say": "Every year, on the seventh of September, the day she died, Australia thinks about the animals that are next. That day exists because of her. The one nobody wrote down.",
    "shots": [
     {
-     "photo": "last",
+     "film": "film35",
+     "at": 2,
+     "still": "film35_20",
      "cam": [
       [
        0.5,
        0.5,
-       1
+       0.72
       ],
       [
        0.5,
-       0.45,
-       0.75
+       0.5,
+       0.6
       ]
      ]
     }
@@ -2385,7 +2548,7 @@
    "over": [
     {
      "kind": "tag",
-     "text": "National Threatened Species Day, since 1996"
+     "text": "National Threatened Species Day, since 1996. Film: Hobart Zoo, 1935"
     }
    ],
    "hold": 1

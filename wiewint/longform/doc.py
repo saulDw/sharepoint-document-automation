@@ -135,6 +135,8 @@ def count(d: str) -> int:
 
 
 def clip_shot(d, q, u, t):
+    if "still" in q and not (PICS / d["key"] / f"{q['film']}.mp4").exists():      # the film itself is not here (yet)
+        return photo_shot(d, {"photo": q["still"], "cam": [[.5, .42, 1], [.5, .4, .9]]}, u, t)
     p = frames_dir(q)
     n = count(str(p))
     i = min(n, int(t * FPS) + 1)
@@ -168,9 +170,27 @@ def photo_shot(d, q, u, t):
     p = PICS / d["key"] / f"{q['photo']}.jpg"
     if not p.exists():
         return dark_shot(d, q, u, t)
-    img = picture(str(p))
-    img = crop(img, *cam_box(q["cam"], u))
-    return maps.vignette(old_film(grade(img, q.get("grade", "old")), t), 0.7)
+    img = print_on_table(str(p), q["print"], u) if "print" in q else crop(picture(str(p)), *cam_box(q["cam"], u))
+    img = grade(img, q.get("grade", "old"))
+    return maps.vignette(old_film(img, t) if q.get("grade", "old") == "old" else img, 0.7)
+
+
+def print_on_table(p: str, x: float, u: float) -> np.ndarray:
+    """A small or upright photo in full, as a print with a white border around `x` (0-1), on a dark blurred copy of itself."""
+    img = picture(p)
+    ih, iw = img.shape[:2]
+    back = cv2.GaussianBlur(cv2.resize(crop(img, .5, .5, 1), (W // 8, H // 8), interpolation=cv2.INTER_AREA), (0, 0), 9)
+    back = cv2.resize(back, (W, H), interpolation=cv2.INTER_CUBIC) * 0.28
+    s = min(1640 / iw, 900 / ih) * (0.96 + 0.05 * u)
+    m = np.array([[s, 0, x * W - s * iw / 2], [0, s, H / 2 - s * ih / 2]], np.float32)
+    x0, y0, x1, y1 = (int(v) for v in (m[0, 2], m[1, 2], m[0, 2] + s * iw, m[1, 2] + s * ih))
+    shade = np.zeros((H, W), np.float32)
+    cv2.rectangle(shade, (x0 - 10, y0 + 6), (x1 + 22, y1 + 34), 1.0, -1)
+    back *= 1 - 0.75 * cv2.GaussianBlur(shade, (0, 0), 16)[..., None]
+    cv2.rectangle(back, (x0 - 12, y0 - 12), (x1 + 12, y1 + 12), (226, 221, 208), -1)
+    pic = cv2.warpAffine(img, m, (W, H), flags=cv2.INTER_CUBIC if s > 0.8 else cv2.INTER_AREA)
+    back[max(0, y0):y1, max(0, x0):x1] = pic[max(0, y0):y1, max(0, x0):x1]
+    return back
 
 
 @functools.lru_cache(maxsize=3)
@@ -382,7 +402,8 @@ class Film:
             for i, q in enumerate(g.scene["shots"]):
                 end = g.cuts[i + 1] if i + 1 < len(g.cuts) else g.dur + FADE
                 for p in [q] if "clip" in q or "film" in q else q.get("three", []):
-                    unpack(p, end - g.cuts[i], self.d["key"])
+                    if "film" not in p or (PICS / self.d["key"] / f"{p['film']}.mp4").exists():
+                        unpack(p, end - g.cuts[i], self.d["key"])
 
     # ---- one scene
     def scene(self, g: Seg, t: float) -> np.ndarray:
