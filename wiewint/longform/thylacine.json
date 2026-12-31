@@ -255,7 +255,12 @@
   "Tasmanian Museum and Art Gallery, announcement of December 2022",
   "National Museum of Australia: Extinction of thylacine; Separation of Tasmania; Mummified thylacine",
   "Griffith University (March 2026), thylacine rock art in Arnhem Land",
-  "National Film and Sound Archive of Australia, thylacine footage"
+  "National Film and Sound Archive of Australia, thylacine footage",
+  "Tasmanian Government (DPIPWE, 2019), Thylacine sighting reports, 1 September 2016 to 19 September 2019",
+  "University of Tasmania (2023), New study reveals that the Tasmanian tiger might have survived to 1980s or later",
+  "University of Oxford (November 2023), Attenborough's long-beaked echidna rediscovered in the Cyclops Mountains",
+  "Flannery et al. (March 2026), Records of the Australian Museum 78(1), two marsupials thought extinct found alive in the Vogelkop",
+  "Karl Shuker (2013), The New Guinea thylacine (unconfirmed reports)"
  ],
  "scenes": [
   {
@@ -2297,7 +2302,166 @@
    "over": []
   },
   {
-   "say": "The same study does not quite rule out that one is alive today, somewhere in the empty south-west. But the chance is very small.",
+   "say": "And the reports have not stopped. Between 2016 and 2019 alone, the government of Tasmania received eight of them.",
+   "shots": [
+    {
+     "map": "tasmania",
+     "view": [
+      [
+       146.5,
+       -42.0,
+       7.6
+      ],
+      [
+       145.9,
+       -41.8,
+       5.6
+      ]
+     ],
+     "places": [
+      [
+       "Corinna",
+       145.08,
+       -41.65,
+       0.35
+      ],
+      [
+       "Hartz Mountains",
+       146.75,
+       -43.2,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "over": [],
+   "music": "gymnopedie"
+  },
+  {
+   "say": "In February 2018, a couple were driving near Corinna, a tiny settlement at the edge of the north-western rainforest. An animal crossed the road in front of them. Its tail was stiff, and thick at the base. It turned to look at the car, more than once. They had it in clear view for twelve to fifteen seconds, and both of them were a hundred per cent certain of what it was.",
+   "shots": [
+    {
+     "clip": "87259",
+     "at": 1,
+     "grade": "dark"
+    },
+    {
+     "clip": "163778",
+     "at": 3,
+     "grade": "dark",
+     "on": "rainforest"
+    },
+    {
+     "photo": "zoo28",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.42,
+       0.45,
+       0.85
+      ]
+     ],
+     "on": "stiff",
+     "grade": "night"
+    },
+    {
+     "clip": "73290",
+     "at": 18,
+     "grade": "night",
+     "on": "clear"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Near Corinna, February 2018",
+     "off": "stiff"
+    },
+    {
+     "kind": "tag",
+     "text": "Archive photo, Hobart Zoo, 1928",
+     "on": "stiff",
+     "off": "clear"
+    }
+   ]
+  },
+  {
+   "say": "Later that year, a woman in the Hartz Mountains, in the south, reported a tiger with two cubs. If she was right, that was not the last of anything. It was a family.",
+   "shots": [
+    {
+     "clip": "204564",
+     "at": 0,
+     "grade": "cold"
+    },
+    {
+     "photo": "cubs",
+     "cam": [
+      [
+       0.5,
+       0.45,
+       0.8
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "on": "cubs"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Hartz Mountains, November 2018",
+     "off": "cubs"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "The department that keeps these reports says there is no evidence that the tiger still exists. But suppose, for a moment, that those people saw what they say they saw. Where could it have been, all this time?",
+   "shots": [
+    {
+     "clip": "34608",
+     "at": 4,
+     "grade": "dark"
+    },
+    {
+     "clip": "203449",
+     "at": 5,
+     "grade": "dark",
+     "on": "Where"
+    }
+   ],
+   "over": [],
+   "hold": 0.8
+  },
+  {
+   "say": "Where it could be.",
+   "shots": [
+    {
+     "clip": "386675",
+     "at": 1,
+     "grade": "dark"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "text": "Where it could be",
+     "at": 0.1
+    }
+   ],
+   "music": "moonlight",
+   "hold": 1.4
+  },
+  {
+   "say": "The first place is the one the scientists arrived at. When they put all the sightings on a map, the last tigers seemed to have held out here, in the south-west. The protected wilderness on this side of the island covers almost a quarter of Tasmania. The study does not quite rule out that one is still alive in there. But the chance is very small.",
    "shots": [
     {
      "map": "tasmania",
@@ -2317,10 +2481,249 @@
        5
       ]
      ]
+    },
+    {
+     "clip": "34608",
+     "at": 1,
+     "grade": "cold",
+     "on": "wilderness"
+    },
+    {
+     "clip": "204564",
+     "at": 0,
+     "grade": "cold",
+     "on": "study"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "South-west Tasmania",
+     "off": "wilderness"
+    }
+   ]
+  },
+  {
+   "say": "The second is further north, in the forests called the Tarkine. There is probably more for a tiger to eat there. And it is the same corner of the island where Hans Naarding slept in his car, and where the couple were driving near Corinna.",
+   "shots": [
+    {
+     "map": "tasmania",
+     "view": [
+      [
+       145.9,
+       -42.0,
+       6.4
+      ],
+      [
+       145.2,
+       -41.35,
+       3.6
+      ]
+     ],
+     "places": [
+      [
+       "~THE TARKINE",
+       145.25,
+       -41.3,
+       0.12
+      ],
+      [
+       "Naarding, 1982",
+       144.88,
+       -40.93,
+       0.55
+      ],
+      [
+       "Corinna, 2018",
+       145.08,
+       -41.65,
+       0.72
+      ]
+     ]
+    }
+   ],
+   "over": []
+  },
+  {
+   "say": "The third is a place that hardly anyone thinks of. New Guinea. Tigers lived there too, and it still has mountain forests that few scientists have ever walked through. Now and then, a story comes out of those mountains, of a striped animal, something like a dog, but not a dog. They are only stories. But New Guinea has a habit of giving animals back.",
+   "shots": [
+    {
+     "map": "sahul",
+     "view": [
+      [
+       138,
+       -20,
+       80
+      ],
+      [
+       139,
+       -6,
+       34
+      ]
+     ],
+     "places": [
+      [
+       "~NEW GUINEA",
+       141,
+       -5.8,
+       0.4
+      ]
+     ]
+    },
+    {
+     "clip": "234735",
+     "at": 2,
+     "grade": "dark",
+     "on": "forests"
+    },
+    {
+     "clip": "73290",
+     "at": 2,
+     "grade": "dark",
+     "on": "striped"
+    },
+    {
+     "clip": "234735",
+     "at": 14,
+     "grade": "cold",
+     "on": "habit"
+    }
+   ],
+   "over": [],
+   "music": "swan_lake",
+   "hold": 0.6
+  },
+  {
+   "say": "In 2023, an expedition put up more than eighty cameras in the Cyclops Mountains, to look for an echidna that had not been recorded since 1961. For almost four weeks, there was nothing. It appeared on the very last day.",
+   "shots": [
+    {
+     "map": "sahul",
+     "view": [
+      [
+       140,
+       -5,
+       22
+      ],
+      [
+       140.5,
+       -3.5,
+       13
+      ]
+     ],
+     "places": [
+      [
+       "Cyclops Mountains",
+       140.5,
+       -2.5,
+       0.3
+      ]
+     ]
+    },
+    {
+     "clip": "197962",
+     "at": 1,
+     "grade": "",
+     "on": "echidna"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "A close relative: the short-beaked echidna, Australia",
+     "on": "echidna"
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "And in March 2026, scientists announced that two marsupials, a small possum and a glider, were living in the forests at the western end of the island. Until then, they had been thought extinct for six thousand years.",
+   "shots": [
+    {
+     "map": "sahul",
+     "view": [
+      [
+       136,
+       -4,
+       24
+      ],
+      [
+       132.8,
+       -1.8,
+       12
+      ]
+     ],
+     "places": [
+      [
+       "Vogelkop Peninsula",
+       132.4,
+       -1.2,
+       0.3
+      ]
+     ]
+    },
+    {
+     "clip": "234735",
+     "at": 6,
+     "grade": "dark",
+     "on": "forests"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "\"EXTINCT\" FOR|*6,000 YEARS*",
+     "on": "extinct"
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "say": "Those are small animals, in places where hardly anyone goes. A tiger is the size of a dog. In Tasmania there are cameras in the forest, and cars on the roads at night, and the devils and the wombats are seen all the time. In ninety years, the tiger has never once left a proof that everyone could accept. One of the scientists behind the study puts the chance that it is gone at ninety-nine per cent.",
+   "shots": [
+    {
+     "clip": "234735",
+     "at": 3,
+     "grade": "dark"
+    },
+    {
+     "clip": "332439",
+     "at": 1,
+     "grade": "dark",
+     "on": "cars"
+    },
+    {
+     "clip": "286064",
+     "at": 2,
+     "grade": "",
+     "on": "devils"
+    },
+    {
+     "clip": "271008",
+     "at": 2,
+     "grade": "",
+     "on": "wombats"
+    },
+    {
+     "clip": "73290",
+     "at": 10,
+     "grade": "night",
+     "on": "ninety"
     }
    ],
    "over": [],
    "music": "gymnopedie"
+  },
+  {
+   "say": "Which leaves one per cent, and a great deal of forest.",
+   "shots": [
+    {
+     "clip": "163778",
+     "at": 8,
+     "grade": "dark"
+    }
+   ],
+   "over": [],
+   "hold": 1.6
   },
   {
    "say": "There are also people who want to bring it back. A pup, kept in alcohol for a hundred and eight years, gave us its DNA. A company is now changing the cells of a distant relative, the size of a mouse, step by step, into something like a tiger. None has been born. And if one ever is, there will be no mother to show it how to live.",
@@ -2462,7 +2865,7 @@
    "hold": 1
   },
   {
-   "say": "And Hans Naarding, that night in the rain? Perhaps he saw a tiger. Perhaps he saw what he was hoping to see. I would like to know what you think. Next time, a bird that could not fly, and three men who climbed a rock in the sea, and found what may have been the very last pair.",
+   "say": "And Hans Naarding, that night in the rain? Perhaps he saw what he was hoping to see. Perhaps he saw a tiger. I would like to know what you think. Next time, a bird that could not fly, and three men who climbed a rock in the sea, and found what may have been the very last pair.",
    "shots": [
     {
      "clip": "73290",
