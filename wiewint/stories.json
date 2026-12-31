@@ -9866,5 +9866,764 @@
    "The Buffalo History Museum: theories about the name of the city",
    "US Department of the Interior: 15 facts about our national mammal, the American bison (hump as a snow plow)"
   ]
+ },
+ "champawat": {
+  "format": "clip",
+  "title": "Why did this tiger hunt people?",
+  "structure": "medical file read backwards: it starts at the body, goes back through her life, and the wound in the first scene turns out to be the cause",
+  "summary": "The Champawat tigress was blamed for 436 deaths in Nepal and India before Jim Corbett shot her in 1907. Based on a true story: the number comes from Corbett and was never fully checked, and the broken teeth as the cause are his explanation. The footage shows other tigers.",
+  "voice": "bf_emma",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "tiger",
+   "champawat",
+   "truestory",
+   "mystery",
+   "animals",
+   "wildlife",
+   "shorts"
+  ],
+  "sources": [
+   "Jim Corbett: Man-Eaters of Kumaon (1944), chapter The Champawat Man-eater",
+   "Guinness World Records: tiger attack, most fatalities",
+   "Science News: How a tiger transforms into a man-eater"
+  ],
+  "scenes": [
+   {
+    "image": "01_hook",
+    "shots": [
+     {
+      "clip": "143892",
+      "at": 13.4,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1.0
+       ],
+       [
+        0.4,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "109826",
+      "at": 7.4,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1.0
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "LOOK AT HER TEETH",
+    "say": "In 1907, a tigress was shot in India. Then somebody looked inside her mouth. And everything made sense.",
+    "note": "Footage: other tigers"
+   },
+   {
+    "image": "02_number",
+    "shots": [
+     {
+      "clip": "80796",
+      "at": 24,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1.0
+       ],
+       [
+        0.45,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "174896",
+      "at": 9.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "436 PEOPLE (REPORTED)",
+    "say": "First, the number. Four hundred and thirty-six people. That is what this one tiger was blamed for."
+   },
+   {
+    "image": "03_nepal",
+    "shots": [
+     {
+      "clip": "384230",
+      "at": 3,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "145320",
+      "at": 2,
+      "cam": [
+       [
+        0.54,
+        0.5,
+        1.0
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "NEPAL",
+    "say": "It started in Nepal. After about two hundred victims, the hunters gave up. So they sent the army."
+   },
+   {
+    "image": "04_army",
+    "shots": [
+     {
+      "clip": "244920",
+      "at": 1.2,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1.0
+       ],
+       [
+        0.68,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "267689",
+      "at": 5,
+      "cam": [
+       [
+        0.65,
+        0.5,
+        1.0
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "ACROSS THE BORDER",
+    "say": "The soldiers never got her. But they did push her out. Straight across the border, into India."
+   },
+   {
+    "image": "05_village",
+    "shots": [
+     {
+      "clip": "117842",
+      "at": 4,
+      "cam": [
+       [
+        0.4,
+        0.5,
+        1.0
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "213130",
+      "at": 0
+     }
+    ],
+    "tag": "NOBODY WENT OUTSIDE",
+    "say": "There, she hunted in broad daylight. In one village, people stayed behind locked doors for days."
+   },
+   {
+    "image": "06_corbett",
+    "shots": [
+     {
+      "clip": "103363",
+      "at": 3,
+      "cam": [
+       [
+        0.46,
+        0.5,
+        1.0
+       ],
+       [
+        0.46,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "JIM CORBETT, 1907",
+    "say": "Then a man called Jim Corbett arrived. He had never hunted a man-eater before."
+   },
+   {
+    "image": "07_noise",
+    "shots": [
+     {
+      "clip": "117842",
+      "at": 16,
+      "cam": [
+       [
+        0.7,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "145320",
+      "at": 10,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.42,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "298 VILLAGERS",
+    "say": "He put almost three hundred villagers on a hill. Drums, pans, old guns. As much noise as they could make."
+   },
+   {
+    "image": "08_run",
+    "shots": [
+     {
+      "clip": "213971",
+      "at": 8
+     }
+    ],
+    "tag": "THE LAST CHASE",
+    "say": "The tigress ran from the noise. Right towards Corbett. And that was the end of the hunt."
+   },
+   {
+    "image": "09_teeth",
+    "shots": [
+     {
+      "clip": "143892",
+      "at": 16.4,
+      "cam": [
+       [
+        0.37,
+        0.5,
+        1.0
+       ],
+       [
+        0.37,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "109826",
+      "at": 7.4,
+      "cam": [
+       [
+        0.62,
+        0.5,
+        1.0
+       ],
+       [
+        0.62,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "TWO BROKEN TEETH",
+    "say": "So, back to her mouth. On the right side, one big tooth was broken in half. The other one, down to the bone."
+   },
+   {
+    "image": "10_bullet",
+    "shots": [
+     {
+      "clip": "102632",
+      "at": 1,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "AN OLD BULLET",
+    "say": "Corbett blamed an old gunshot. With teeth like that, she could not kill deer any more."
+   },
+   {
+    "image": "11_open",
+    "shots": [
+     {
+      "clip": "141631",
+      "at": 14.5,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1.0
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "141631",
+      "at": 24,
+      "cam": [
+       [
+        0.55,
+        0.5,
+        1.0
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "WHO MADE THE MONSTER?",
+    "say": "So she went for the slowest animal in the forest. Us. Maybe a hunter did not end the man-eater. Maybe a hunter made her."
+   }
+  ]
+ },
+ "gevaudan": {
+  "format": "clip",
+  "title": "What was the beast that terrorised France?",
+  "structure": "composite sketch: every witness adds a different animal to the monster, until the sketch explains itself",
+  "summary": "The Beast of Gevaudan killed around a hundred people in France between 1764 and 1767. Based on a true story: the descriptions are from the time, what the animal really was is still debated. The footage shows living wolves, hyenas and lions.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "chords": "mystery",
+  "hashtags": [
+   "wolf",
+   "beastofgevaudan",
+   "truestory",
+   "mystery",
+   "animals",
+   "history",
+   "shorts"
+  ],
+  "sources": [
+   "Smithsonian Magazine: When the Beast of Gevaudan Terrorized France",
+   "National Geographic History: Did a 'werewolf' really terrorize France in the 1700s?",
+   "History.com: The Beast of Gevaudan, theories (Lafont, Duhamel)",
+   "Karl-Hans Taake: the Beast as an immature lion (theory)"
+  ],
+  "scenes": [
+   {
+    "image": "01_hook",
+    "shots": [
+     {
+      "clip": "27400",
+      "at": 2.6,
+      "cam": [
+       [
+        0.6,
+        0.5,
+        1.0
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "384230",
+      "at": 8,
+      "cam": [
+       [
+        0.45,
+        0.5,
+        1.0
+       ],
+       [
+        0.55,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "GEVAUDAN, FRANCE",
+    "say": "France, 1764. Something is killing people in the hills. And every witness describes a different animal.",
+    "note": "Footage: living wolves"
+   },
+   {
+    "image": "02_red",
+    "shots": [
+     {
+      "clip": "100593",
+      "at": 2,
+      "cam": [
+       [
+        0.25,
+        0.5,
+        1.0
+       ],
+       [
+        0.25,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "27400",
+      "at": 14.5,
+      "cam": [
+       [
+        0.24,
+        0.5,
+        1.0
+       ],
+       [
+        0.24,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "A RED WOLF?",
+    "say": "It's a wolf, say the first ones. But a red one. With a dark stripe all along its back."
+   },
+   {
+    "image": "03_donkey",
+    "shots": [
+     {
+      "clip": "171549",
+      "at": 2.6
+     },
+     {
+      "clip": "118668",
+      "at": 27.5,
+      "cam": [
+       [
+        0.21,
+        0.5,
+        1.0
+       ],
+       [
+        0.21,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "BIG AS A DONKEY?",
+    "say": "No, no wolf. This thing is as big as a donkey. And bullets don't stop it."
+   },
+   {
+    "image": "04_hyena",
+    "shots": [
+     {
+      "clip": "85691",
+      "at": 5,
+      "cam": [
+       [
+        0.16,
+        0.5,
+        1.0
+       ],
+       [
+        0.17,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "258584",
+      "at": 13.5,
+      "cam": [
+       [
+        0.52,
+        0.5,
+        1.0
+       ],
+       [
+        0.52,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "A HYENA?",
+    "say": "Then an official writes a report. Much bigger than a wolf. Very long hair. It sounds more like a hyena."
+   },
+   {
+    "image": "05_lion",
+    "shots": [
+     {
+      "clip": "264353",
+      "at": 1
+     },
+     {
+      "clip": "264358",
+      "at": 1
+     }
+    ],
+    "tag": "HALF LION?",
+    "say": "And the army captain who hunts it? He writes that its father must be a lion. The mother, he can't explain."
+   },
+   {
+    "image": "06_king",
+    "shots": [
+     {
+      "clip": "172609",
+      "at": 9.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "117635",
+      "at": 1,
+      "cam": [
+       [
+        0.58,
+        0.5,
+        1.0
+       ],
+       [
+        0.58,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "ABOUT 100 DEAD",
+    "say": "Meanwhile, around one hundred people are dead. So King Louis the Fifteenth sends his own hunter."
+   },
+   {
+    "image": "07_closed",
+    "shots": [
+     {
+      "clip": "133682",
+      "at": 3,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "197226",
+      "at": 7,
+      "cam": [
+       [
+        0.35,
+        0.5,
+        1.0
+       ],
+       [
+        0.35,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "CASE CLOSED",
+    "say": "September 1765. The king's man shoots a giant wolf. It is stuffed and shown at Versailles. Case closed."
+   },
+   {
+    "image": "08_again",
+    "shots": [
+     {
+      "clip": "338877",
+      "at": 1,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "IT IS BACK",
+    "say": "And then, that same winter, it starts again."
+   },
+   {
+    "image": "09_chastel",
+    "shots": [
+     {
+      "clip": "384230",
+      "at": 18,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.6,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "114722",
+      "at": 2.5,
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "19 JUNE 1767",
+    "say": "June 1767. A local hunter called Jean Chastel fires one shot. And this time, it stops. For good."
+   },
+   {
+    "image": "10_body",
+    "shots": [
+     {
+      "clip": "117635",
+      "at": 7,
+      "cam": [
+       [
+        0.48,
+        0.5,
+        1.0
+       ],
+       [
+        0.66,
+        0.5,
+        0.96
+       ]
+      ]
+     }
+    ],
+    "tag": "NO BODY, NO PROOF",
+    "say": "But the body rotted in the summer heat, the story goes. So nobody could ever check what it was."
+   },
+   {
+    "image": "11_open",
+    "shots": [
+     {
+      "clip": "100593",
+      "at": 8,
+      "cam": [
+       [
+        0.24,
+        0.5,
+        1.0
+       ],
+       [
+        0.24,
+        0.5,
+        0.96
+       ]
+      ]
+     },
+     {
+      "clip": "171549",
+      "at": 0
+     }
+    ],
+    "tag": "NOT ONE BEAST?",
+    "say": "Today, most historians say: wolves. More than one. So maybe every witness was right. They just never saw the same animal."
+   }
+  ]
  }
 }

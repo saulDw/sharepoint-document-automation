@@ -489,7 +489,7 @@ def description(d: dict, key: str | None = None) -> str:
     how = "Animated illustrations made with AI (Qwen-Image); script, facts and editing by us. Voice: Kokoro TTS."
     if d.get("photos"):
         cred = json.loads(photo(key, "x").with_name("credits.json").read_text()) if key else {}
-        same = "" if d.get("format") else " (they show other animals of the same species)"
+        same = "" if d.get("format") or all_shots(d) else " (they show other animals of the same species)"
         how = (f"Real photos{same}; script and editing by us. "
                "Voice: Kokoro TTS.\n\nPhotos (cropped, colours changed):\n"
                + "\n".join(f'- "{x["title"].removeprefix("File:")}" by {x["author"] or "unknown"} ({x["page"]}), {x["license"]}'
@@ -497,8 +497,9 @@ def description(d: dict, key: str | None = None) -> str:
     if all_shots(d):
         cat = json.loads((HERE / "clips.json").read_text())
         used = dict.fromkeys(q["clip"] for q in all_shots(d))
-        how = ("Script and editing by us. Voice: Kokoro TTS.\n\nFootage from Pixabay (Pixabay Content License):\n"
-               + "\n".join(f"- {cat[k]['user']}: {cat[k]['page']}" for k in used))
+        clips = ("Footage from Pixabay (Pixabay Content License):\n"
+                 + "\n".join(f"- {cat[k]['user']}: {cat[k]['page']}" for k in used))
+        how = f"{how}\n\n{clips}" if d.get("photos") else f"Script and editing by us. Voice: Kokoro TTS.\n\n{clips}"
     return (f"{d['title']}\n\n{d['summary']}\n\nSources:\n" + "\n".join(f"- {s}" for s in d["sources"])
             + f"\n\n{how}\n\n" + " ".join("#" + h for h in d["hashtags"]) + "\n")
 
