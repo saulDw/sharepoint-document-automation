@@ -744,13 +744,13 @@
     },
     {
      "dark": 1,
-     "on": "century"
+     "on": "scanned"
     }
    ],
    "over": [
     {
      "kind": "bars",
-     "on": "century",
+     "on": "scanned",
      "hot": 1,
      "y": 330,
      "bars": [
