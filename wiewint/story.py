@@ -309,7 +309,7 @@ def scene_image(key: str, s: dict, t: float, dur: float) -> np.ndarray:
     if "duo" in s:
         return duo_view(key, s, t, dur)
     if "shots" in s:
-        return shots_view(s, t, dur)
+        return add_fx(shots_view(s, t, dur), s.get("fx", []), t)
     if "photo" in s:
         return add_fx(photo_view(key, s, t, dur), s.get("fx", []), t)
     bg, fg, (cx, cy, foot) = layers(key, s["image"])
@@ -351,7 +351,10 @@ def scene_image(key: str, s: dict, t: float, dur: float) -> np.ndarray:
 
 def add_fx(img: np.ndarray, fx: list[str], t: float) -> np.ndarray:
     for k in fx:
-        if k == "lightning":
+        if k == "night":                     # day footage graded to dusk, darker as the scene goes on
+            d = min(1.0, t / 5)
+            img = img * (1 - d + d * np.array((0.26, 0.36, 0.58), np.float32))
+        elif k == "lightning":
             b = sum(np.exp(-(t - f0) / 0.12) for f0 in FLASHES if t >= f0)
             img = img + 110 * min(b, 1.0)
         else:
@@ -373,9 +376,9 @@ class Story:
         self.key, self.d = key, load(key)
         lines = [voice.Line(s["image"], s["say"]) for s in self.d["scenes"]]
         voice.synthesize(lines, voice=self.d.get("voice", voice.VOICE), speed=self.d.get("speed", 0.95))
-        need = [LEAD + ln.duration + TAIL for ln in lines]
-        need[-1] += OUTRO
-        extra = max(0.0, MIN_LEN - sum(need)) / len(need)
+        need = [LEAD + ln.duration + s.get("hold", TAIL) for s, ln in zip(self.d["scenes"], lines)]
+        need[-1] += self.d.get("outro", OUTRO)
+        extra = max(0.0, self.d.get("min_len", MIN_LEN) - sum(need)) / len(need)
         self.segs, t = [], 0.0
         for s, ln, n in zip(self.d["scenes"], lines, need):
             self.segs.append(Seg(s, ln, t, n + extra))
@@ -400,7 +403,13 @@ class Story:
 
     def texts(self, canvas, i, u):
         g = self.segs[i]
-        for words, a, b in voice.chunks(g.line.words, 4):
+        if "beat" in g.scene:                # one big number that beats along; nothing else to read
+            now, phase = pulse(g.scene["beat"], u / g.dur, g.dur)
+            y = g.scene.get("beat_y", 1330)
+            kick = 0.07 * np.exp(-5 * (phase % 1)) if now < 300 else 0.03 * np.sin(2 * np.pi * phase)
+            M.paste(canvas, M.text(f"{round(now):,}", 230, stroke=8), W / 2, y, scale=1 + kick)
+            M.paste(canvas, M.text("BEATS PER MINUTE", 54, M.GOLD, stroke=5), W / 2, y + 165)
+        for words, a, b in voice.chunks(g.line.words, 4) if self.d.get("captions", True) else []:
             if a <= u - LEAD < b + 0.12:
                 M.paste(canvas, M.text_fit(words, 84, 960, stroke=6), W / 2, 958 if "duo" in g.scene else 1500,
                         scale=0.9 + 0.1 * M.clamp((u - LEAD - a) / 0.12))
@@ -431,13 +440,51 @@ class Story:
         ev = []
         for g in self.segs:
             ev.append((g.start + LEAD, g.line.audio, 1.0))
+            if "beat" in g.scene:
+                hb = heart(g.scene["beat"], g.dur)   # softer while he speaks
+                ts = np.arange(len(hb)) / voice.SR
+                ev.append((g.start, hb * np.interp(ts, [LEAD + g.line.duration, LEAD + g.line.duration + 0.5], [0.5, 1.0]), 1.0))
             fx = g.scene.get("fx", [])
             if "rain" in fx or g.scene.get("move") == "fly":
                 ev.append((g.start, wind(g.dur + FADE, 0.5 if "rain" in fx else 0.12), 0.3))
             if "lightning" in fx:
                 ev += [(g.start + f0, M.sfx_boom(1.6), 0.4) for f0 in FLASHES[1:]]
+        if self.d.get("music") is False:     # the heartbeat is the music
+            return voice.mix(self.total, ev)
         name = f"{self.d.get('format', 'story')}_{self.key}"
         return music.under(voice.mix(self.total, ev), music.pick(self.d.get("chords", "hope"), name))
+
+
+HEART = 0.075           # loudness (RMS) of the heartbeats at full strength; the voice is about 0.09
+
+
+def pulse(beat, p: float, dur: float) -> tuple[float, float]:
+    """Heart rate now and beats so far, at fraction p of a scene. `beat`: a rate, or [from, to] (glides in the middle of the scene)."""
+    a, b = beat if isinstance(beat, list) else (beat, beat)
+    x = np.linspace(0, 1, 400)
+    k = np.clip((x - 0.25) / 0.5, 0, 1)
+    rate = a * (b / a) ** (k * k * (3 - 2 * k))       # geometric: 1260 -> 50 sounds even
+    done = np.concatenate([[0], np.cumsum((rate[1:] + rate[:-1]) / 2 * np.diff(x))]) * dur / 60
+    return float(np.interp(p, x, rate)), float(np.interp(p, x, done))
+
+
+def heart(beat, dur: float) -> np.ndarray:
+    """Heartbeats: "lub-dub" when slow, a single short thump when fast (at 1,260 a minute they are 48 ms apart)."""
+    out = np.zeros(int((dur + 0.5) * voice.SR), np.float32)
+    p = np.linspace(0, 1, 4000)
+    at = np.array([pulse(beat, x, dur)[1] for x in p])
+    for n in range(int(at[-1]) + 1):
+        x = float(np.interp(n, at, p))
+        now = pulse(beat, x, dur)[0]
+        size = min(0.22, 60 / now * 0.9)
+        for lag, f, g in ((0, 105, 1.0), (0.28, 135, 0.6)) if now < 230 else ((0, 120, 0.8),):
+            t = np.arange(int(size * voice.SR)) / voice.SR
+            w = 2 * np.pi * f * t                 # overtones: phone speakers play almost nothing below 200 Hz
+            s = np.tanh(1.6 * np.sin(w + 3 * np.exp(-t * 60)) + 1.1 * np.sin(2 * w) + 0.8 * np.sin(3 * w) + 0.5 * np.sin(4 * w))
+            i = int((x * dur + lag * min(1, 60 / now)) * voice.SR)
+            s = s * np.exp(-t * 4.5 / size) * np.minimum(1, t / 0.003) * g
+            out[i:i + len(s)] += s[:max(0, len(out) - i)]
+    return out * HEART / float(np.sqrt(np.mean(out ** 2)))
 
 
 def wind(dur: float, bright: float) -> np.ndarray:

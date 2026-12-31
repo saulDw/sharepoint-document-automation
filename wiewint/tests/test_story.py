@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 story = pytest.importorskip("story")
@@ -76,3 +77,17 @@ def test_a_shot_never_runs_past_its_clip():
         for s in d["scenes"]:
             for q in s.get("shots", []) + [p for p in s.get("duo", []) if "clip" in p]:
                 assert q["at"] + (6.5 if "duo" in s else 3) <= cat[q["clip"]]["duration"], (key, s["image"], q)
+
+
+def test_heartbeats_are_heard_at_the_real_speed():
+    assert story.pulse(1260, 1, 60)[1] == pytest.approx(1260, rel=1e-3)
+    assert story.pulse([1260, 50], 0, 10)[0] == pytest.approx(1260) and story.pulse([1260, 50], 1, 10)[0] == pytest.approx(50)
+    x = np.abs(story.heart(70, 10))
+    assert 0 < x.max() < 3 and len(x) == int(10.5 * story.voice.SR)
+
+
+def test_the_heartbeat_video_ends_where_it_starts():
+    d = story.load("hummingbird_heart")
+    a, b = d["scenes"][0], d["scenes"][-1]
+    assert a["shots"][0]["clip"] == b["shots"][0]["clip"] and a["beat"] == b["beat"][1]
+    assert a["shots"][0]["cam"][0] == b["shots"][0]["cam"][1]

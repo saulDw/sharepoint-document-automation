@@ -10928,5 +10928,384 @@
     "tag": "HE WAS RIGHT"
    }
   ]
+ },
+ "penguin_hotel": {
+  "format": "clip",
+  "title": "Could you sleep 4 seconds at a time?",
+  "structure": "hotel review: the narrator checks you in to the worst hotel in the world, complaint by complaint, until the science turns the rating around",
+  "summary": "Chinstrap penguins on the nest fall asleep more than 10,000 times a day, for about four seconds at a time, and still reach more than eleven hours of sleep. Based on a 2023 study in Science; the hotel is our joke.",
+  "speed": 1.0,
+  "chords": "hope",
+  "hashtags": [
+   "penguin",
+   "chinstrappenguin",
+   "sleep",
+   "animals",
+   "wildlife",
+   "science",
+   "shorts"
+  ],
+  "sources": [
+   "Libourel et al. (2023), Science: Nesting chinstrap penguins accrue large quantities of sleep through seconds-long microsleeps",
+   "Max Planck Institute for Biological Intelligence, 2023: Penguins obtain large quantities of sleep via seconds-long microsleeps",
+   "NPR, 1 December 2023: These penguins take 10,000 little naps a day"
+  ],
+  "scenes": [
+   {
+    "image": "01_hook",
+    "shots": [
+     {
+      "clip": "269913",
+      "at": 23
+     }
+    ],
+    "say": "Imagine a hotel where you can only sleep for four seconds. Then something wakes you up. All day. And all night.",
+    "tag": "4 SECONDS OF SLEEP"
+   },
+   {
+    "image": "02_welcome",
+    "shots": [
+     {
+      "clip": "269913",
+      "at": 0.3
+     }
+    ],
+    "say": "Welcome to the chinstrap penguin colony. Thousands of guests. No doors. No walls.",
+    "tag": "CHECK-IN: ANTARCTICA"
+   },
+   {
+    "image": "03_noise",
+    "shots": [
+     {
+      "clip": "114415",
+      "at": 3
+     }
+    ],
+    "say": "The other guests shout in your ear. They bump into you. And they fight over every bit of space.",
+    "tag": "NOISE: 1 STAR",
+    "note": "Footage: king penguins"
+   },
+   {
+    "image": "04_stay",
+    "shots": [
+     {
+      "clip": "269913",
+      "at": 11
+     }
+    ],
+    "say": "You can't leave, either. There's an egg to keep warm, and your partner is out at sea. For days.",
+    "tag": "CHECK-OUT: NOT POSSIBLE"
+   },
+   {
+    "image": "05_skua",
+    "shots": [
+     {
+      "clip": "327101",
+      "at": 0.3,
+      "cam": [
+       [
+        0.29,
+        0.5,
+        1
+       ],
+       [
+        0.31,
+        0.5,
+        1
+       ]
+      ]
+     }
+    ],
+    "say": "And above the hotel flies a skua. A big brown bird that would love your egg for breakfast.",
+    "tag": "BREAKFAST: YOUR EGG",
+    "note": "Footage: gentoo penguin"
+   },
+   {
+    "image": "06_science",
+    "shots": [
+     {
+      "clip": "153923",
+      "at": 0.3
+     }
+    ],
+    "say": "So do they ever sleep? Scientists gave some of these penguins a small brain recorder. And waited.",
+    "tag": "THE INSPECTION"
+   },
+   {
+    "image": "07_naps",
+    "shots": [
+     {
+      "clip": "269913",
+      "at": 17
+     }
+    ],
+    "say": "They nod off more than ten thousand times a day. For about four seconds each time.",
+    "tag": "10,000 NAPS A DAY"
+   },
+   {
+    "image": "08_guess",
+    "shots": [
+     {
+      "clip": "147555",
+      "at": 0.3,
+      "cam": [
+       [
+        0.66,
+        0.5,
+        1
+       ],
+       [
+        0.6,
+        0.5,
+        1
+       ]
+      ]
+     }
+    ],
+    "say": "Now, who sleeps worst? The penguins at the edge, close to the skuas? Or the ones safe in the middle?",
+    "tag": "EDGE OR MIDDLE?"
+   },
+   {
+    "image": "09_neighbours",
+    "shots": [
+     {
+      "clip": "114415",
+      "at": 8.5
+     }
+    ],
+    "say": "The middle. The bird that wants your egg is not the biggest problem. It's the neighbours.",
+    "tag": "THE NEIGHBOURS",
+    "note": "Footage: king penguins"
+   },
+   {
+    "image": "10_total",
+    "shots": [
+     {
+      "clip": "153923",
+      "at": 9
+     }
+    ],
+    "say": "But add up all those seconds, and you get more than eleven hours of sleep a day. Probably more than you.",
+    "tag": "11+ HOURS A DAY"
+   },
+   {
+    "image": "11_end",
+    "shots": [
+     {
+      "clip": "269913",
+      "at": 5
+     }
+    ],
+    "say": "Four seconds at a time. The worst hotel in the world. And still, every nest is taken.",
+    "tag": "FULLY BOOKED"
+   }
+  ]
+ },
+ "hummingbird_heart": {
+  "format": "clip",
+  "title": "1,260 heartbeats per minute",
+  "structure": "one number you can hear: the heartbeat is the soundtrack, from yours to the hummingbird's and down to almost nothing; the last words run into the first",
+  "summary": "Listen to a heart that beats up to 1,260 times a minute, and to what happens to it on a cold night. The rate was measured in a blue-throated hummingbird; the footage shows other hummingbirds. The heartbeats you hear are made by us, at the real speed.",
+  "captions": false,
+  "music": false,
+  "min_len": 0,
+  "outro": 0.0,
+  "speed": 1.0,
+  "hashtags": [
+   "hummingbird",
+   "heartbeat",
+   "animals",
+   "birds",
+   "wildlife",
+   "nature",
+   "shorts"
+  ],
+  "sources": [
+   "National Geographic: hummingbirds in winter (blue-throated hummingbird: 1,260 beats a minute, 50 to 180 in torpor)",
+   "Human heart: about 70 at rest; the common estimate for the maximum is 220 minus your age"
+  ],
+  "scenes": [
+   {
+    "image": "01_hook",
+    "shots": [
+     {
+      "clip": "263450",
+      "at": 8.3,
+      "cam": [
+       [
+        0.56,
+        0.5,
+        1
+       ],
+       [
+        0.56,
+        0.5,
+        1
+       ]
+      ]
+     }
+    ],
+    "say": "Twelve hundred and sixty heartbeats. In one minute.",
+    "beat": 1260,
+    "hold": 1.2
+   },
+   {
+    "image": "02_you",
+    "shots": [
+     {
+      "clip": "100418",
+      "at": 4.8,
+      "cam": [
+       [
+        0.575,
+        0.5,
+        1
+       ],
+       [
+        0.575,
+        0.5,
+        1
+       ]
+      ]
+     }
+    ],
+    "say": "This is your heart. About seventy.",
+    "beat": 70,
+    "hold": 3.2
+   },
+   {
+    "image": "03_run",
+    "shots": [
+     {
+      "clip": "119140",
+      "at": 0.3,
+      "cam": [
+       [
+        0.42,
+        0.5,
+        1
+       ],
+       [
+        0.42,
+        0.5,
+        1
+       ]
+      ]
+     }
+    ],
+    "say": "This is your heart, when you run for your life.",
+    "beat": 180,
+    "hold": 2.2
+   },
+   {
+    "image": "04_bird",
+    "shots": [
+     {
+      "clip": "110462",
+      "at": 3.3,
+      "cam": [
+       [
+        0.49,
+        0.5,
+        1
+       ],
+       [
+        0.49,
+        0.5,
+        1
+       ]
+      ]
+     }
+    ],
+    "say": "And this... is a hummingbird.",
+    "beat": [
+     180,
+     1260
+    ],
+    "hold": 3.2,
+    "note": "Measured in a blue-throated hummingbird"
+   },
+   {
+    "image": "05_second",
+    "shots": [
+     {
+      "clip": "215937",
+      "at": 21,
+      "cam": [
+       [
+        0.615,
+        0.5,
+        1
+       ],
+       [
+        0.615,
+        0.5,
+        1
+       ]
+      ]
+     }
+    ],
+    "say": "More than twenty beats. Every single second.",
+    "beat": 1260,
+    "hold": 2.5
+   },
+   {
+    "image": "06_night",
+    "shots": [
+     {
+      "clip": "84860",
+      "at": 3,
+      "cam": [
+       [
+        0.44,
+        0.55,
+        0.8
+       ],
+       [
+        0.44,
+        0.57,
+        0.62
+       ]
+      ]
+     }
+    ],
+    "fx": [
+     "night"
+    ],
+    "say": "But on a cold night, it lets its heart slow down. To as low as fifty. Slower than yours.",
+    "beat": [
+     1260,
+     50
+    ],
+    "hold": 5.0
+   },
+   {
+    "image": "07_morning",
+    "shots": [
+     {
+      "clip": "263450",
+      "at": 3.32,
+      "cam": [
+       [
+        0.46,
+        0.5,
+        1
+       ],
+       [
+        0.56,
+        0.5,
+        1
+       ]
+      ]
+     }
+    ],
+    "say": "And when the morning comes, that little heart races back up. To...",
+    "beat": [
+     50,
+     1260
+    ],
+    "hold": 0.25
+   }
+  ]
  }
 }
