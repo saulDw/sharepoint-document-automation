@@ -534,7 +534,7 @@ def render(f: Film, path: Path, t0: float = 0.0, t1: float | None = None):
     wav = path.with_suffix(".wav")
     voice.write_wav(wav, f.audio()[int(t0 * voice.SR): int(t1 * voice.SR)])
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-i", str(wav), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-14.5:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+                           "-i", str(wav), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-af", "volume=4.5dB,alimiter=limit=0.84:level=false", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
                            "-shortest", "-movflags", "+faststart", str(path)], stdin=subprocess.PIPE)
     with Pool(4) as pool:
         for k, b in enumerate(pool.imap(_frame, range(int(t0 * FPS), int(t1 * FPS)), chunksize=6)):
