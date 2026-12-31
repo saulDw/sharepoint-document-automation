@@ -56,7 +56,7 @@ def test_camera_box_stays_inside_the_photo():
 
 def test_photo_story_does_not_claim_ai_pictures():
     txt = story.description(STORIES["gustave"])
-    assert "AI" not in txt and "Real photos" in txt
+    assert "made with AI" not in txt and "Real photos" in txt and "AI narrator" in txt
 
 
 def test_footage_scenes_use_known_clips_and_credit_them():

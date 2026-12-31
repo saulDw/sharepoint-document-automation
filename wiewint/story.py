@@ -40,7 +40,14 @@ OUTRO = 1.2             # the last picture holds a moment after the last word
 
 
 def load(key: str) -> dict:
-    return json.loads((HERE / "stories.json").read_text())[key]
+    """The story; `checked` = seconds per scene for which the framing of its footage was looked at (footage_seconds.json)."""
+    d = json.loads((HERE / "stories.json").read_text())[key]
+    p = HERE / "footage_seconds.json"
+    seen = json.loads(p.read_text()).get(key, {}) if p.exists() else {}
+    for s in d["scenes"]:
+        if s["image"] in seen:
+            s["checked"] = seen[s["image"]]
+    return d
 
 
 def pic(key: str, image: str) -> Path:
@@ -253,8 +260,10 @@ def shot_len(folder: Path) -> int:
     return len(list(folder.glob("*.jpg")))
 
 
-def clip_view(q: dict, t: float, dur: float, H: int = H) -> np.ndarray:
-    n = min(int(t * FPS) + 1, shot_len(shot_dir(q)))
+def clip_view(q: dict, t: float, dur: float, H: int = H, checked: float | None = None) -> np.ndarray:
+    """`checked`: seconds of this shot that were looked at (heads in view); a longer scene plays them a little slower."""
+    have = min(shot_len(shot_dir(q)) / FPS, checked or SHOT_MAX)
+    n = min(int(t * min(1, have / dur) * FPS) + 1, shot_len(shot_dir(q)))
     im = cv2.imread(str(shot_dir(q) / f"{n:04d}.jpg"))[..., ::-1]
     return framed(im, q.get("cam", FULL), min(t / dur, 1), H)
 
@@ -263,13 +272,13 @@ def shots_view(s: dict, t: float, dur: float) -> np.ndarray:
     """The shots of a scene share its time equally, with hard cuts."""
     each = dur / len(s["shots"])
     i = min(int(t / each), len(s["shots"]) - 1)
-    return clip_view(s["shots"][i], t - i * each, each)
+    return clip_view(s["shots"][i], t - i * each, each, checked=s["checked"] / len(s["shots"]) if "checked" in s else None)
 
 
 def duo_view(key: str, s: dict, t: float, dur: float) -> np.ndarray:
     img = np.full((H, W, 3), 14, np.float32)
     for part, (y, h) in zip(s["duo"], DUO):
-        img[y:y + h] = clip_view(part, t, dur, h) if "clip" in part else photo_view(key, part, t, dur, h)
+        img[y:y + h] = clip_view(part, t, dur, h, s.get("checked")) if "clip" in part else photo_view(key, part, t, dur, h)
     return img
 
 
@@ -471,12 +480,12 @@ def render(v: Story, path: Path, seconds: float | None = None):
 
 
 def description(d: dict, key: str | None = None) -> str:
-    how = "Animated illustrations made with AI (Qwen-Image); script, facts and editing by us. Voice: Kokoro TTS."
+    how = "Animated illustrations made with AI (Qwen-Image); script, facts and editing by us. Voice: Qwen3-TTS (AI narrator)."
     if d.get("photos"):
         cred = json.loads(photo(key, "x").with_name("credits.json").read_text()) if key else {}
         same = "" if d.get("format") or all_shots(d) else " (they show other animals of the same species)"
         how = (f"Real photos{same}; script and editing by us. "
-               "Voice: Kokoro TTS.\n\nPhotos (cropped, colours changed):\n"
+               "Voice: Qwen3-TTS (AI narrator).\n\nPhotos (cropped, colours changed):\n"
                + "\n".join(f'- "{x["title"].removeprefix("File:")}" by {x["author"] or "unknown"} ({x["page"]}), {x["license"]}'
                            for x in cred.values()) + "\nThis video is licensed CC BY-SA 4.0.")
     if all_shots(d):
@@ -484,7 +493,7 @@ def description(d: dict, key: str | None = None) -> str:
         used = dict.fromkeys(q["clip"] for q in all_shots(d))
         clips = ("Footage from Pixabay (Pixabay Content License):\n"
                  + "\n".join(f"- {cat[k]['user']}: {cat[k]['page']}" for k in used))
-        how = f"{how}\n\n{clips}" if d.get("photos") else f"Script and editing by us. Voice: Kokoro TTS.\n\n{clips}"
+        how = f"{how}\n\n{clips}" if d.get("photos") else f"Script and editing by us. Voice: Qwen3-TTS (AI narrator).\n\n{clips}"
     return (f"{d['title']}\n\n{d['summary']}\n\nSources:\n" + "\n".join(f"- {s}" for s in d["sources"])
             + f"\n\n{how}\n\n" + " ".join("#" + h for h in d["hashtags"]) + "\n")
 

@@ -71,7 +71,7 @@ class Quiz:
         self.lines = [voice.Line("hook", self.d["say"])]
         if self.mode == "edition":
             self.lines += [voice.Line("a", r["name"] + ".") for r in self.rounds] + [voice.Line("end", self.d["ask"])]
-            voice.synthesize(self.lines, voice=self.d.get("voice", "am_michael"), speed=1.1)
+            voice.synthesize(self.lines, voice=self.d.get("voice", voice.VOICE), speed=1.1)
             story.fetch_clips({"scenes": [{"shots": self.rounds}]})
             self.segs, self.total = [], 0.0
             for i, (dur, think) in enumerate(EDITION):
@@ -81,7 +81,7 @@ class Quiz:
         for r in self.rounds:
             if self.mode == "truefalse":
                 self.lines += [voice.Line("q", r["claim"]), voice.Line("a", ("True. " if r["true"] else "False. ") + r["why"])]
-        voice.synthesize(self.lines, voice=self.d.get("voice", "am_michael"), speed=1.05)
+        voice.synthesize(self.lines, voice=self.d.get("voice", voice.VOICE), speed=1.05)
         segs = [Seg("hook", 0, max(HOOK, self.lines[0].duration + 0.5))]
         for i in range(len(self.rounds)):
             if self.mode == "truefalse":

@@ -349,7 +349,6 @@
   ],
   "say": "Seven animal facts. Some of them are lies. Can you spot them?",
   "rank": "7/7 = GENIUS",
-  "voice": "bm_george",
   "text": "Seven things people say about animals. Which ones are true?",
   "hashtags": [
    "quiz",
@@ -426,7 +425,6 @@
   ],
   "say": "Fact or fake? Watch out for number three.",
   "rank": "ANY MISTAKES?",
-  "voice": "bf_emma",
   "text": "Seven animal claims. Fact or fake?",
   "hashtags": [
    "quiz",
@@ -503,7 +501,6 @@
   ],
   "say": "Movies lied to you about some of these animals. Which ones?",
   "rank": "FOOLED BY MOVIES?",
-  "voice": "am_michael",
   "bpm": 120,
   "text": "Seven claims about famous animals. Which are myths?",
   "hashtags": [
@@ -583,7 +580,6 @@
   ],
   "say": "These sound completely made up. But some of them are real.",
   "rank": "7/7? NO WAY.",
-  "voice": "bm_george",
   "bpm": 104,
   "text": "Seven strange animal claims that sound invented. Some are true.",
   "hashtags": [
@@ -1007,7 +1003,6 @@
   ],
   "say": "Seven claims about seven famous animals. Almost everyone gets one wrong.",
   "rank": "7/7 = PERFECT",
-  "voice": "am_michael",
   "bpm": 118,
   "text": "Seven claims about seven famous animals. True or false?",
   "hashtags": [
@@ -1088,7 +1083,6 @@
   ],
   "say": "Number three really was a scientific experiment. Or was it?",
   "rank": "HOW MANY?",
-  "voice": "bf_emma",
   "bpm": 108,
   "text": "Seven animal claims, from fake eyes to striped horses. Which ones are true?",
   "hashtags": [

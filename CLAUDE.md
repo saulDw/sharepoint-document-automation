@@ -134,6 +134,13 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   camera moves between two [centre x, centre y, height] boxes) and has a question as title. Compare its views with the AI-picture stories.
 - Mix formats: footage videos, "Who wins?"/FFA, towers, quizzes; never the same format two days in a row.
 
+## Examples the user sent (2026-12-31)
+- Peregrine dive (youtube Dl1sWxLuDuk, 19.5M views, 53 s, AI footage with label): one animal, one number in the title and in the first frame
+  (+320 km/h), few long shots that follow the dive, almost no text, opens on a frame of the climax so that it loops. But it is 90% of
+  that channel's views; its other falcon videos got 2-10k, a near copy with 390 km/h 145k. A format to test, no recipe.
+- NatGeo Animals reel (827k views): "Imagine sharing a bathroom with 800 roommates" (hippos in a shrinking pool): a human situation as the
+  joke in the first line, then the biological reason. Fits our narrator and real footage.
+
 ## Difference videos (format 6)
 - "Jaguar or leopard: can you tell the difference?" (user, 2026-12-27, after a WildFacts short with 500k views). An entry in
   `stories.json` with `"format": "diff"`; `duo` scenes show two real photos with a label (and a value), captions in between.
@@ -247,8 +254,11 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   each new story an early slot (>= 48 h between stories) and moves that ranking or fight to the end of the queue.
 
 ## Notes
-- Voice: Kokoro TTS (`voice.py`, Apache 2.0, model files from the kokoro-onnx GitHub release).
-  Whisper models are blocked here; caption timing comes from synthesizing each line separately.
+- Voice of all Shorts and documentaries (user, 2026-12-31: "better than the current one"): `voices/narrator_A.wav`, spoken by `speak.py`
+  (Qwen3-TTS in its own venv `/root/ttsenv`, not kept between containers; ~5 s of work per second of speech, takes kept in
+  `assets/tts/takes/`, checked and timed with Whisper). Designed from a description: never imitate a real person. He speaks more slowly than
+  the old voice: `footage_seconds.json` holds how long each scene's footage was checked; longer scenes play it slower. Kokoro still works by name.
+  Kokoro lines get estimated word times (`voice.word_times`).
 - Blender 5 ignores `keyframe_new_interpolation_type` in scripts: `fight.key()` sets the
   interpolation on each key itself.
 - `models.remove_root_motion` strips forward drift from game animations; we place the animals.

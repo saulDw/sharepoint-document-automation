@@ -1,5 +1,7 @@
-"""Voice-over (Kokoro TTS, free and offline) and word-timed captions.
+"""Voice-over (free and offline) and word-timed captions.
 
+The narrator is `voices/narrator_A.wav` (speak.py, Qwen3-TTS), chosen by the user on 2026-12-31. The Kokoro voices (bm_george...) still
+work by name; for those:
 Every line of the script is synthesized separately, so we know exactly when it starts and
 ends; inside a line, word times are spread by character length (good enough for captions).
 Model files (Apache 2.0) come from the kokoro-onnx GitHub releases and are not committed.
@@ -16,7 +18,8 @@ HERE = Path(__file__).resolve().parent
 TTS_DIR = HERE / "assets" / "tts"
 RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
-VOICE = "bm_george"          # British male: sounds the least synthetic of the Kokoro voices
+VOICE = "narrator_A"          # see speak.py; the Kokoro voices are faster to make but sound more synthetic
+TTS_PYTHON = Path("/root/ttsenv/bin/python")
 SPEED = 1.1
 SR = 24000
 
@@ -104,7 +107,29 @@ def word_times(text: str, duration: float, lead: float = 0.05, tail: float = 0.1
     return out
 
 
+def narrate(lines: list[Line], voice: str) -> list[Line]:
+    """Takes of the designed narrator, made once and kept; `speed` does not apply, he has his own pace."""
+    import json
+    import subprocess
+    import soundfile as sf
+    import speak
+    todo = list(dict.fromkeys(ln.text for ln in lines if not speak.take(voice, ln.text).with_suffix(".json").exists()))
+    if todo:
+        if not TTS_PYTHON.exists():
+            raise SystemExit(f"no {TTS_PYTHON}: make the venv as described in speak.py")
+        subprocess.run([str(TTS_PYTHON), str(HERE / "speak.py"), voice], input=json.dumps(todo), text=True, check=True)
+    for ln in lines:
+        p = speak.take(voice, ln.text)
+        a, sr = sf.read(p, dtype="float32")
+        assert sr == SR
+        ln.audio = a * (0.09 / max(1e-6, float(np.sqrt(np.mean(a ** 2)))))      # every line equally loud
+        ln.words = [tuple(w) for w in json.loads(p.with_suffix(".json").read_text())]
+    return lines
+
+
 def synthesize(lines: list[Line], voice: str = VOICE, speed: float = SPEED) -> list[Line]:
+    if (HERE / "voices" / f"{voice}.wav").exists():
+        return narrate(lines, voice)
     from kokoro_onnx import Kokoro
     model, voices = ensure_models()
     k = Kokoro(str(model), str(voices))

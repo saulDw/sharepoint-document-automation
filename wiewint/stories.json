@@ -161,7 +161,6 @@
   "structure": "heist movie: the target, the plan, the job, the getaway",
   "summary": "One night in 2016, Inky the octopus escaped from the National Aquarium of New Zealand through a drainpipe to the sea. Inspired by a true story: the route is what staff pieced together from the trail, the rest of the telling is dramatized.",
   "style": "Storybook 3D animated film still, cinematic heist movie lighting, vertical composition, no text, no letters.",
-  "voice": "am_michael",
   "speed": 1.0,
   "chords": "mystery",
   "hashtags": [
@@ -265,7 +264,6 @@
   "structure": "night-by-night thriller told by the hunted, ends in a museum",
   "summary": "In 1898 two lions brought the building of a railway bridge in Kenya to a halt for months. Inspired by a true story: atmosphere and details of the telling are dramatized.",
   "style": "Storybook 3D animated film still, clean family friendly suspense lighting, vertical composition.",
-  "voice": "bm_george",
   "speed": 0.95,
   "chords": "mystery",
   "hashtags": [
@@ -389,7 +387,6 @@
   "structure": "stolen glory: opens at the wrong hero's statue, replays the race against time, sets the record straight",
   "summary": "In 1925 sled dogs raced a medicine across Alaska to save the town of Nome. Balto got the statue. Togo ran the longest and most dangerous leg. Inspired by a true story: atmosphere and thoughts are dramatized.",
   "style": "Storybook 3D animated film still, epic winter adventure lighting, vertical composition.",
-  "voice": "am_michael",
   "speed": 1.0,
   "chords": "mystery",
   "hashtags": [
@@ -523,7 +520,6 @@
   "structure": "military file: a strange soldier's record is opened page by page, the reveal comes after the first page",
   "summary": "Wojtek, an orphaned bear, was adopted by Polish soldiers in 1942 and officially enlisted so he could sail with them to Italy. Inspired by a true story: that he carried ammunition boxes at Monte Cassino rests on soldiers' accounts; atmosphere and details are dramatized.",
   "style": "Storybook 3D animated film still, warm 1940s adventure film lighting, vertical composition.",
-  "voice": "bm_george",
   "speed": 1.0,
   "chords": "mystery",
   "hashtags": [
@@ -637,7 +633,6 @@
   "title": "Why could nobody catch this crocodile?",
   "structure": "unsolved cold case: numbered clues that contradict each other, verdict left open",
   "summary": "Gustave, the giant Nile crocodile of Burundi, was hunted for years and never caught. Inspired by a true story: the telling is dramatized, and his size, his victims and his fate were never proven.",
-  "voice": "bm_george",
   "speed": 1.08,
   "chords": "mystery",
   "hashtags": [
@@ -881,7 +876,6 @@
   "title": "Jaguar or leopard: can you tell the difference?",
   "structure": "side-by-side comparison: test yourself, learn the trick, then the powers of each, back to the test",
   "summary": "They look almost the same, but there is one easy trick to tell a jaguar from a leopard.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -1230,7 +1224,6 @@
   "title": "Why jaguars are scarier than lions",
   "structure": "challenger against the king: the king wins the first rounds, the challenger turns it around, then a twist about people",
   "summary": "The lion is bigger and has a pride. But pound for pound, the jaguar has something no other big cat has.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -1462,7 +1455,6 @@
   "title": "Why hippos are scarier than crocodiles",
   "structure": "courtroom: the harmless-looking defendant, the charges one by one, a surprise witness, the verdict",
   "summary": "It eats grass and looks like a sofa. So why do even crocodiles get out of its way? We put the hippo on trial.",
-  "voice": "bm_george",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -1876,7 +1868,6 @@
   "title": "A tiger saw you ten seconds ago",
   "structure": "countdown in the second person: ten seconds with a tiger you cannot see, from ten to one",
   "summary": "Ten seconds in tiger country, counted down. You have not seen it. It has seen you.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -2228,7 +2219,6 @@
   "title": "The alpha wolf is a lie",
   "structure": "a scientist against his own bestseller: the famous idea, the doubt, thirteen summers of proof, the takeback",
   "summary": "The man who made the alpha wolf famous spent decades trying to take it back.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -2572,7 +2562,6 @@
   "title": "Could you survive a bear's winter?",
   "structure": "a challenge with rules: five months, one rule at a time, then hard mode",
   "summary": "Five months. No food, no water, no toilet. These are the rules of a bear's winter.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -2957,7 +2946,6 @@
   "title": "What a gorilla's chest beat really says",
   "structure": "language lesson: gorilla words translated one by one, ending on a new meaning for the first word",
   "summary": "You think it means: I will kill you. A short gorilla dictionary.",
-  "voice": "bm_george",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -3367,7 +3355,6 @@
   "title": "Elephants may have names",
   "structure": "a phone call: who is she calling, the experiment, the callback, and a secret nobody has cracked",
   "summary": "In Kenya an elephant calls, and only one looks up. Did she just say a name?",
-  "voice": "bf_emma",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -3756,7 +3743,6 @@
   "title": "The fastest animal has the worst job",
   "structure": "stopwatch: one hunt told by the clock, from zero seconds to thirty minutes",
   "summary": "Zero seconds: it starts to run. Thirty minutes later it still has not eaten.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -4193,7 +4179,6 @@
   "title": "The animal that should not work",
   "structure": "engineering meeting: the boss orders an impossible animal, the engineer solves problem after problem",
   "summary": "You are the engineer. The boss wants an animal five metres tall. Good luck.",
-  "voice": "bm_george",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -4523,7 +4508,6 @@
   "title": "This hunter needs no light at all",
   "structure": "laboratory test: a pitch-dark room, test one, test two with a trick, then the owl taken apart like a machine",
   "summary": "Scientists put a barn owl in a completely dark room with a mouse. Then they plugged one ear.",
-  "voice": "bf_emma",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -4934,7 +4918,6 @@
   "title": "Never make a crow angry",
   "structure": "revenge story told by the crows: the crime, the wanted face, the innocent decoy, the disguise",
   "summary": "In 2006 a man in a caveman mask caught a few crows. The crows told everybody.",
-  "voice": "bm_george",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -5314,7 +5297,6 @@
   "title": "The eagle in the movies is a fake",
   "structure": "film studio casting: the star gets the part, opens its beak, and gets dubbed by a stuntman",
   "summary": "You know the eagle scream from the movies. It is not an eagle.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -5661,7 +5643,6 @@
   "title": "Level 1: you are the size of a jellybean",
   "structure": "video game: a kangaroo's life as levels, with a power-up, a boss fight and a new game at the end",
   "summary": "You start as big as a jellybean, blind, and you have to climb. Welcome to kangaroo life.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -6043,7 +6024,6 @@
   "title": "This is the closest thing to an alien",
   "structure": "field report by an alien hunter: observations filed one after another, with a twist about who is the visitor",
   "summary": "Three hearts. Blue blood. Arms that decide for themselves. And it lives on our planet.",
-  "voice": "bm_george",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -6409,7 +6389,6 @@
   "title": "Why do zebras have stripes?",
   "structure": "detective crossing suspects off a list until one is left, with a costume experiment as the proof",
   "summary": "Four suspects, 150 years of arguing, and a horse in a striped coat.",
-  "voice": "bm_george",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -6794,7 +6773,6 @@
   "title": "You blame the wrong animal",
   "structure": "police line-up: a stolen dinner, the usual suspect, the alibi, and the real thief",
   "summary": "A dead zebra, a lion and a hyena. Everybody points at the hyena. Everybody may be wrong.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -7119,7 +7097,6 @@
   "title": "I have never put my head in the sand",
   "structure": "the accused answers its haters: an ostrich reads mean comments and replies to each",
   "summary": "An ostrich reads your comments. It has a few things to say.",
-  "voice": "bm_george",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -7501,7 +7478,6 @@
   "title": "Chameleons do not change colour to hide",
   "structure": "myth-buster as a mood ring: a common belief, then every colour decoded as a message",
   "summary": "You learned it at school: a chameleon changes colour to hide. Mostly wrong.",
-  "voice": "bf_emma",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -7881,7 +7857,6 @@
   "title": "This bird almost dies every night",
   "structure": "twenty-four hours in one life, hour by hour, with the danger at night",
   "summary": "One thousand heartbeats a minute by day. Almost none at night. A day in the life of a hummingbird.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -8264,7 +8239,6 @@
   "title": "Cheetah or leopard: which one is this?",
   "structure": "pub-quiz host: guess first, three quick clues, then a race against a climb, then guess again",
   "summary": "Two spotted cats. One look at the face is enough, if you know the trick.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -8673,7 +8647,6 @@
   "title": "Seal or sea lion? Look at the ears",
   "structure": "beach patrol: a lifeguard's checklist from the head down to the tail, then one last look",
   "summary": "Most people get this wrong at the zoo. Three quick checks and you never will again.",
-  "voice": "bf_emma",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -9092,7 +9065,6 @@
   "title": "There is more than one kind of elephant",
   "structure": "customs officer with two passports: check the ears, the trunk, the tusks and the head, then stamp them",
   "summary": "African or Asian? You can tell from the ears, but the trunk gives it away.",
-  "voice": "bm_george",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -9503,7 +9475,6 @@
   "title": "America's buffalo is not a buffalo",
   "structure": "name mix-up in court of maps: a wrong name, how it happened, the three H's, the correction",
   "summary": "The most famous buffalo in the world is not a buffalo at all.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "hope",
   "hashtags": [
@@ -9872,7 +9843,6 @@
   "title": "Why did this tiger hunt people?",
   "structure": "medical file read backwards: it starts at the body, goes back through her life, and the wound in the first scene turns out to be the cause",
   "summary": "The Champawat tigress was blamed for 436 deaths in Nepal and India before Jim Corbett shot her in 1907. Based on a true story: the number comes from Corbett and was never fully checked, and the broken teeth as the cause are his explanation. The footage shows other tigers.",
-  "voice": "bf_emma",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -10255,7 +10225,6 @@
   "title": "What was the beast that terrorised France?",
   "structure": "composite sketch: every witness adds a different animal to the monster, until the sketch explains itself",
   "summary": "The Beast of Gevaudan killed around a hundred people in France between 1764 and 1767. Based on a true story: the descriptions are from the time, what the animal really was is still debated. The footage shows living wolves, hyenas and lions.",
-  "voice": "am_michael",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
@@ -10631,7 +10600,6 @@
   "title": "How did a shark end up in a creek?",
   "structure": "an ignored warning: opens on the captain nobody believed, counts the days until the danger reaches his town, and gives him the last word",
   "summary": "In July 1916 sharks attacked five people in New Jersey, and three of them were in Matawan Creek, miles from the open sea. Inspired by a true story: the telling is dramatized, and which species did it was never proven. The shark photos show other animals.",
-  "voice": "bm_george",
   "speed": 1.05,
   "chords": "mystery",
   "hashtags": [
