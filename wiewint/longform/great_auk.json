@@ -1,0 +1,2440 @@
+{
+ "yt_title": "Who Killed the Last Great Auk? It Took 181 Years to Find the Bodies",
+ "intro": "Two dead birds",
+ "text": "In June 1844, three men killed the last known pair of great auks. They have been blamed ever since, and one of them for something he probably never did. Who really wiped out the first penguin, and why did it take until 2025 to find the last one? Pictures of the living bird are drawings: nobody ever photographed one. The maps show places only.",
+ "hashtags": [
+  "GreatAuk",
+  "ExtinctAnimals",
+  "Extinction",
+  "Documentary",
+  "History"
+ ],
+ "voice": "narrator_A",
+ "speed": 1.0,
+ "ranges": {},
+ "thumb": {
+  "photo": "audubon",
+  "box": [
+   0,
+   0,
+   1
+  ],
+  "y": 500,
+  "x": 90,
+  "lines": [
+   [
+    "WHO KILLED IT?",
+    [
+     255,
+     176,
+     70
+    ],
+    105
+   ]
+  ]
+ },
+ "sources": [
+  "Thomas et al. (2017), An \"Aukward\" Tale, Genes: the male in Brussels",
+  "Thomas et al. (2025), The hunt for the last great auks, Zoological Journal of the Linnean Society; Cincinnati Museum Center, October 2025",
+  "Thomas et al. (2019), Demographic reconstruction from ancient DNA supports rapid extinction of the great auk, eLife",
+  "Gisli Palsson (2024), The Last of Its Kind; Liam Shaw, London Review of Books (2024)",
+  "Alfred Newton (1861), Mr. J. Wolley's Researches in Iceland respecting the Gare-fowl, Ibis",
+  "Birkhead & Montgomerie (2025), A Neolithic rock engraving apparently showing a Great Auk being captured, Ibis",
+  "Parks Canada and The Auk 101 (1984): the burial at Port au Choix",
+  "W. Montevecchi, Memorial University: Funk Island; Smithsonian Magazine (2014): Cartwright, 1785",
+  "Andrew Fleming (2024), The Last of the Great Auks, Scottish Studies (St Kilda)",
+  "Hornoya history site (Vardo, 1848); Karl Shuker (2019); BirdLife International (1852)",
+  "Ole Worm (1655), Museum Wormianum; Linda Hall Library",
+  "Sea Birds Preservation Act 1869; Revive & Restore (2016)"
+ ],
+ "scenes": [
+  {
+   "say": "On a day in June 1844, three men jumped onto a rock off the coast of Iceland. A few minutes later, they left it with two dead birds.",
+   "shots": [
+    {
+     "clip": "61989",
+     "at": 2,
+     "grade": "cold"
+    },
+    {
+     "photo": "eldey_b",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "grade": "",
+     "on": "rock"
+    },
+    {
+     "photo": "audubon",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.62,
+       0.45,
+       0.8
+      ]
+     ],
+     "grade": "",
+     "on": "birds"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Eldey, Iceland",
+     "on": "rock",
+     "off": "minutes"
+    }
+   ],
+   "music": "swan_lake",
+   "hold": 0.5
+  },
+  {
+   "say": "They have been blamed for it ever since. They are the men who wiped out the great auk. And one of them is accused of something worse, something so cruel that it is still repeated in books today. He very probably never did it.",
+   "shots": [
+    {
+     "clip": "49500",
+     "at": 3,
+     "grade": "dark"
+    },
+    {
+     "photo": "keulemans",
+     "print": 0.5,
+     "grade": "",
+     "on": "great"
+    },
+    {
+     "clip": "99964",
+     "at": 1,
+     "grade": "warm",
+     "on": "books"
+    },
+    {
+     "clip": "61989",
+     "at": 22,
+     "grade": "dark",
+     "on": "probably"
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "say": "Because there are a few things about that day which do not fit. The men had not come for food. Somebody had ordered those two birds. Then the bodies vanished, and the last of them was not found until 2025.",
+   "shots": [
+    {
+     "clip": "22724",
+     "at": 2,
+     "grade": "cold"
+    },
+    {
+     "clip": "107240",
+     "at": 2,
+     "grade": "warm",
+     "on": "ordered"
+    },
+    {
+     "clip": "54040",
+     "at": 1,
+     "grade": "dark",
+     "on": "bodies"
+    },
+    {
+     "photo": "glasgow",
+     "print": 0.5,
+     "grade": "dark",
+     "on": "last"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "2025",
+     "on": "2025",
+     "size": 170
+    }
+   ]
+  },
+  {
+   "say": "And the people who wanted them most were not hunters at all. They were people who loved nature.",
+   "shots": [
+    {
+     "clip": "107189",
+     "at": 4,
+     "grade": "warm"
+    },
+    {
+     "photo": "gould_p",
+     "print": 0.5,
+     "grade": "",
+     "on": "loved"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "So who did kill the last great auk? To answer that, we have to start with what it was. And that is already stranger than it looks.",
+   "shots": [
+    {
+     "clip": "197525",
+     "at": 4,
+     "grade": "dark"
+    },
+    {
+     "photo": "rothschild",
+     "print": 0.5,
+     "grade": "",
+     "on": "start"
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "The first penguin.",
+   "shots": [
+    {
+     "clip": "295127",
+     "at": 2,
+     "grade": "cold"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "text": "The first penguin",
+     "at": 0.1
+    }
+   ],
+   "music": "none",
+   "hold": 1.4
+  },
+  {
+   "say": "This is not a penguin. Or rather, it is the only bird that ever really was one.",
+   "shots": [
+    {
+     "photo": "audubon",
+     "cam": [
+      [
+       0.7,
+       0.4,
+       0.75
+      ],
+      [
+       0.66,
+       0.42,
+       0.62
+      ]
+     ],
+     "grade": ""
+    }
+   ],
+   "music": "morning_mood",
+   "hold": 0.4
+  },
+  {
+   "say": "Sailors in the North Atlantic were using the word in the sixteenth century, for a large black and white bird that could not fly. When they later sailed south, and saw other large black and white birds that could not fly, they gave them the same name. Those birds kept it. The one it was made for did not.",
+   "shots": [
+    {
+     "clip": "200245",
+     "at": 2,
+     "grade": "cold"
+    },
+    {
+     "photo": "bewick",
+     "print": 0.5,
+     "grade": "",
+     "on": "large"
+    },
+    {
+     "clip": "114415",
+     "at": 1,
+     "grade": "",
+     "on": "south"
+    },
+    {
+     "clip": "115176",
+     "at": 1,
+     "grade": "",
+     "on": "Those"
+    },
+    {
+     "photo": "hunt",
+     "print": 0.5,
+     "grade": "",
+     "on": "made"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "King penguins, southern hemisphere",
+     "on": "south",
+     "off": "kept"
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "say": "We call it the great auk. It stood about eighty centimetres tall, and it belonged to the same family as the puffin. Its closest living relative is the razorbill, which flies perfectly well.",
+   "shots": [
+    {
+     "photo": "keulemans",
+     "print": 0.66,
+     "grade": ""
+    },
+    {
+     "clip": "204579",
+     "at": 4,
+     "grade": "",
+     "on": "puffin"
+    },
+    {
+     "photo": "razorbill",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.9
+      ]
+     ],
+     "grade": "",
+     "on": "razorbill"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "80 CM",
+     "on": "eighty",
+     "off": "puffin"
+    },
+    {
+     "kind": "tag",
+     "text": "Atlantic puffin",
+     "on": "puffin",
+     "off": "closest"
+    },
+    {
+     "kind": "tag",
+     "text": "Razorbills",
+     "on": "razorbill"
+    }
+   ]
+  },
+  {
+   "say": "The great auk had given that up. Its wings had become flippers, and under water it must have been superb. On land, it walked. Slowly, and upright.",
+   "shots": [
+    {
+     "photo": "gould",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "clip": "110878",
+     "at": 2,
+     "grade": "",
+     "on": "water"
+    },
+    {
+     "photo": "colony",
+     "print": 0.5,
+     "grade": "",
+     "on": "land"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "John Gould, 19th century",
+     "off": "water"
+    },
+    {
+     "kind": "tag",
+     "text": "A king penguin: wings as flippers",
+     "on": "water",
+     "off": "land"
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "say": "It lived along both sides of the Atlantic, and its bones have turned up as far south as the Mediterranean.",
+   "shots": [
+    {
+     "map": "atlantic",
+     "view": [
+      [
+       -25,
+       55,
+       72
+      ],
+      [
+       -18,
+       54,
+       62
+      ]
+     ],
+     "places": [
+      [
+       "~NORTH ATLANTIC",
+       -32,
+       52,
+       0.05
+      ],
+      [
+       "Newfoundland",
+       -56,
+       48.7,
+       0.25
+      ],
+      [
+       "Iceland",
+       -19,
+       65,
+       0.32
+      ],
+      [
+       "Norway",
+       9,
+       62,
+       0.4
+      ],
+      [
+       "Mediterranean",
+       5,
+       39.5,
+       0.75
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "People had known it for a very long time. In the far north of Norway, there is a carving in the rock, more than five thousand years old, of a person holding what looks very much like a great auk.",
+   "shots": [
+    {
+     "clip": "277842",
+     "at": 1,
+     "grade": "cold"
+    },
+    {
+     "map": "atlantic",
+     "view": [
+      [
+       14,
+       66,
+       30
+      ],
+      [
+       20,
+       69,
+       18
+      ]
+     ],
+     "places": [
+      [
+       "Alta",
+       23.3,
+       69.97,
+       0.3
+      ]
+     ],
+     "on": "carving"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Lofoten, northern Norway",
+     "off": "carving"
+    },
+    {
+     "kind": "big",
+     "text": "5,000+ YEARS OLD",
+     "on": "thousand"
+    }
+   ]
+  },
+  {
+   "say": "And in Newfoundland, about four thousand years ago, someone was buried with more than two hundred of its beaks. They were probably sewn to a cloak. The cloak has gone. The beaks were still lying in place.",
+   "shots": [
+    {
+     "map": "newfoundland",
+     "view": [
+      [
+       -55,
+       49.5,
+       17
+      ],
+      [
+       -56.3,
+       50.2,
+       10
+      ]
+     ],
+     "places": [
+      [
+       "Port au Choix",
+       -57.35,
+       50.7,
+       0.3
+      ]
+     ]
+    },
+    {
+     "photo": "skulls",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "grade": "",
+     "on": "beaks"
+    },
+    {
+     "dark": 1,
+     "on": "gone"
+    },
+    {
+     "photo": "skulls",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.9
+      ],
+      [
+       0.5,
+       0.5,
+       0.75
+      ]
+     ],
+     "grade": "",
+     "on": "lying"
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "say": "Only one picture of it may have been made from a living bird. In the seventeenth century, a Danish doctor called Ole Worm was sent one from the Faroe Islands, and kept it as a pet. Look at its neck. In the engraving, it is wearing a collar.",
+   "shots": [
+    {
+     "photo": "worm",
+     "print": 0.66,
+     "grade": ""
+    },
+    {
+     "clip": "107189",
+     "at": 20,
+     "grade": "warm",
+     "on": "doctor"
+    },
+    {
+     "photo": "worm",
+     "cam": [
+      [
+       0.5,
+       0.25,
+       0.5
+      ],
+      [
+       0.5,
+       0.22,
+       0.33
+      ]
+     ],
+     "grade": "",
+     "on": "Look"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Ole Worm, Museum Wormianum, 1655",
+     "off": "doctor"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "So for thousands of years, people ate this bird, wore it, and at least once took it home. And it was still there, in enormous numbers. All that hunting had never finished it. Then somebody found a use for it that had nothing to do with hunger.",
+   "shots": [
+    {
+     "photo": "audubon",
+     "cam": [
+      [
+       0.3,
+       0.6,
+       0.7
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "photo": "colony_w",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "grade": "",
+     "on": "enormous"
+    },
+    {
+     "clip": "143404",
+     "at": 2,
+     "grade": "cold",
+     "on": "somebody"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "The island of birds.",
+   "shots": [
+    {
+     "clip": "153692",
+     "at": 1,
+     "grade": "dark"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "text": "The island of birds",
+     "at": 0.1
+    }
+   ],
+   "music": "none",
+   "hold": 1.4
+  },
+  {
+   "say": "For most of the year, a great auk was safe, because it was at sea. But it had to come ashore to lay its one egg. And because it could not fly, and could hardly climb, there were very few places where it could do that. It needed a low rock, far from land, with fish around it, and nobody on it.",
+   "shots": [
+    {
+     "photo": "gould",
+     "cam": [
+      [
+       0.45,
+       0.5,
+       0.8
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "photo": "egg",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "grade": "",
+     "on": "egg"
+    },
+    {
+     "clip": "223270",
+     "at": 3,
+     "grade": "cold",
+     "on": "few"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Great auk egg, drawn in 1888",
+     "on": "egg",
+     "off": "few"
+    }
+   ],
+   "music": "bach_prelude"
+  },
+  {
+   "say": "This was the greatest of them. Funk Island, sixty kilometres off Newfoundland. It is small enough to walk across in a few minutes. There may have been hundreds of thousands of birds on it.",
+   "shots": [
+    {
+     "map": "newfoundland",
+     "view": [
+      [
+       -54.5,
+       49.5,
+       15
+      ],
+      [
+       -53.6,
+       49.7,
+       7
+      ]
+     ],
+     "places": [
+      [
+       "Funk Island",
+       -53.18,
+       49.76,
+       0.2
+      ],
+      [
+       "~NEWFOUNDLAND",
+       -55.8,
+       48.9,
+       0.1
+      ]
+     ]
+    },
+    {
+     "clip": "269967",
+     "at": 0,
+     "grade": "",
+     "on": "hundreds"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Gannets: a seabird colony today",
+     "on": "hundreds"
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "say": "In 1534, the French explorer Jacques Cartier stopped there for fresh meat. After him came the fishing fleets. By 1622, a captain described how the birds were driven on board along planks, by hundreds at a time.",
+   "shots": [
+    {
+     "clip": "111330",
+     "at": 3,
+     "grade": "warm"
+    },
+    {
+     "clip": "200245",
+     "at": 8,
+     "grade": "cold",
+     "on": "fishing"
+    },
+    {
+     "photo": "catching",
+     "cam": [
+      [
+       0.5,
+       0.42,
+       0.5
+      ],
+      [
+       0.5,
+       0.6,
+       0.6
+      ]
+     ],
+     "grade": "",
+     "on": "driven"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "1534",
+     "on": "1534",
+     "off": "stopped",
+     "size": 170
+    },
+    {
+     "kind": "tag",
+     "text": "\"Catching the great auk\", engraving, 19th century",
+     "on": "driven"
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "say": "That was for food. What came later was for pillows, and it was a good deal darker.",
+   "shots": [
+    {
+     "photo": "catching",
+     "cam": [
+      [
+       0.5,
+       0.75,
+       0.45
+      ],
+      [
+       0.5,
+       0.7,
+       0.55
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "clip": "143404",
+     "at": 8,
+     "grade": "cold",
+     "on": "pillows"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "In the eighteenth century, feathers became worth more than the meat. Crews of men were left on the island for the whole summer, to do nothing else. They built stone pens, and drove the birds into them, and then into boiling water, to loosen the feathers.",
+   "shots": [
+    {
+     "clip": "143404",
+     "at": 14,
+     "grade": "dark"
+    },
+    {
+     "clip": "204699",
+     "at": 4,
+     "grade": "cold",
+     "on": "Crews"
+    },
+    {
+     "clip": "267",
+     "at": 4,
+     "grade": "dark",
+     "on": "boiling"
+    }
+   ],
+   "music": "dies_irae"
+  },
+  {
+   "say": "But to boil water you need a fire, and there is not a single tree on Funk Island. So they burned the one thing they had plenty of. They burned the birds.",
+   "shots": [
+    {
+     "clip": "1036",
+     "at": 0,
+     "grade": "dark"
+    },
+    {
+     "clip": "197525",
+     "at": 16,
+     "grade": "cold",
+     "on": "tree"
+    },
+    {
+     "clip": "257593",
+     "at": 2,
+     "grade": "dark",
+     "on": "burned"
+    }
+   ],
+   "hold": 1.2
+  },
+  {
+   "say": "In 1785, a trader called George Cartwright saw the boats come in, and wrote that the destruction was incredible. If it was not stopped, he warned, the birds would soon be gone. He was one of the first people ever to write such a thing about any animal. About fifteen years later, there were none left on the island.",
+   "shots": [
+    {
+     "clip": "107240",
+     "at": 8,
+     "grade": "warm"
+    },
+    {
+     "clip": "99964",
+     "at": 0,
+     "grade": "warm",
+     "on": "warned"
+    },
+    {
+     "clip": "22619",
+     "at": 6,
+     "grade": "cold",
+     "on": "fifteen"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "1785",
+     "on": "1785",
+     "off": "wrote",
+     "size": 170
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "In 2019, scientists published the DNA of forty-one great auks, from all over the Atlantic. They were looking for signs that the bird had already been in trouble. They did not find any.",
+   "shots": [
+    {
+     "clip": "141412",
+     "at": 2,
+     "grade": ""
+    },
+    {
+     "photo": "skeleton_w",
+     "cam": [
+      [
+       0.5,
+       0.3,
+       0.45
+      ],
+      [
+       0.5,
+       0.5,
+       0.8
+      ]
+     ],
+     "grade": "",
+     "on": "signs"
+    }
+   ],
+   "music": "gymnopedie"
+  },
+  {
+   "say": "Then they did a calculation. Even if there had been two million of them, killing about one in ten every year, and taking some of the eggs, would have been enough to finish them, in less than three hundred and fifty years.",
+   "shots": [
+    {
+     "dark": 1
+    },
+    {
+     "photo": "eggs_mnhn",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.8
+      ]
+     ],
+     "grade": "",
+     "on": "eggs"
+    },
+    {
+     "dark": 1,
+     "on": "finish"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "2,000,000 BIRDS",
+     "on": "million",
+     "off": "eggs",
+     "size": 120
+    },
+    {
+     "kind": "mid",
+     "text": "GONE WITHIN|*350 YEARS*",
+     "on": "finish",
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "So that looks like the answer. Except that it was not the end. On the other side of the ocean, there was one place left where no feather crew ever came. What happened there was worse luck than anyone could have planned.",
+   "shots": [
+    {
+     "photo": "colony_w",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "map": "atlantic",
+     "view": [
+      [
+       -50,
+       50,
+       30
+      ],
+      [
+       -22,
+       62.5,
+       20
+      ]
+     ],
+     "places": [
+      [
+       "Funk Island",
+       -53.18,
+       49.76,
+       0.02
+      ],
+      [
+       "Iceland",
+       -19,
+       65,
+       0.6
+      ]
+     ],
+     "on": "side"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "A safe place.",
+   "shots": [
+    {
+     "clip": "61990",
+     "at": 1,
+     "grade": "cold"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "text": "A safe place",
+     "at": 0.1
+    }
+   ],
+   "music": "none",
+   "hold": 1.4
+  },
+  {
+   "say": "By 1800, the great auk was still holding on in the sea south-west of Iceland. There was a rock there that carried its name. Geirfuglasker, the great auk's skerry. The sea around it was so dangerous that hardly anyone dared to land.",
+   "shots": [
+    {
+     "map": "iceland",
+     "view": [
+      [
+       -22.3,
+       64.0,
+       4.2
+      ],
+      [
+       -22.9,
+       63.8,
+       2.4
+      ]
+     ],
+     "places": [
+      [
+       "Reykjavik",
+       -21.9,
+       64.14,
+       0.1
+      ],
+      [
+       "Geirfuglasker",
+       -23.35,
+       63.68,
+       0.45
+      ]
+     ]
+    },
+    {
+     "photo": "geirfuglasker",
+     "print": 0.5,
+     "grade": "",
+     "on": "name"
+    },
+    {
+     "clip": "22724",
+     "at": 8,
+     "grade": "cold",
+     "on": "dangerous"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "A hunt on Geirfuglasker, drawn in the 18th century",
+     "on": "name",
+     "off": "dangerous"
+    }
+   ],
+   "music": "greensleeves"
+  },
+  {
+   "say": "It was the perfect place. And in 1830, it disappeared.",
+   "shots": [
+    {
+     "clip": "61989",
+     "at": 30,
+     "grade": "cold"
+    },
+    {
+     "clip": "152085",
+     "at": 2,
+     "grade": "dark",
+     "on": "disappeared"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "1830",
+     "on": "1830",
+     "size": 170
+    }
+   ],
+   "music": "none",
+   "hold": 1
+  },
+  {
+   "say": "There was a volcanic eruption on the sea floor, and the whole rock sank beneath the waves. The birds that survived moved to the next island, a little closer to the coast. Its name is Eldey.",
+   "shots": [
+    {
+     "clip": "378988",
+     "at": 1,
+     "grade": "dark"
+    },
+    {
+     "clip": "306154",
+     "at": 3,
+     "grade": "cold",
+     "on": "sank"
+    },
+    {
+     "photo": "eldey_a",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.8
+      ]
+     ],
+     "grade": "",
+     "on": "Eldey"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Eruption in Iceland, recent footage",
+     "off": "sank"
+    },
+    {
+     "kind": "tag",
+     "text": "Eldey",
+     "on": "Eldey"
+    }
+   ],
+   "music": "mountain_king"
+  },
+  {
+   "say": "It has high cliffs on every side, except for one sloping shelf. That shelf was where the auks could climb ashore. It was also the only place where a boat could land.",
+   "shots": [
+    {
+     "photo": "eldey_c",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.55,
+       0.7
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "map": "iceland",
+     "view": [
+      [
+       -22.6,
+       63.85,
+       2.2
+      ],
+      [
+       -22.85,
+       63.78,
+       1.4
+      ]
+     ],
+     "places": [
+      [
+       "Eldey",
+       -22.96,
+       63.74,
+       0.1
+      ],
+      [
+       "Geirfuglasker, gone",
+       -23.35,
+       63.68,
+       0.25
+      ]
+     ],
+     "on": "only"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "There were perhaps fifty of them left. And now the bird's luck turned in a way that is hard to believe. Museums had realised that the great auk was becoming rare. Many of them did not have one yet. And what do you do, when you want to preserve an animal that is about to disappear? They ordered one. Dead.",
+   "shots": [
+    {
+     "photo": "rothschild",
+     "cam": [
+      [
+       0.5,
+       0.3,
+       0.5
+      ],
+      [
+       0.5,
+       0.35,
+       0.7
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "clip": "99964",
+     "at": 2,
+     "grade": "warm",
+     "on": "Museums"
+    },
+    {
+     "photo": "nantes",
+     "print": 0.5,
+     "grade": "",
+     "on": "preserve"
+    },
+    {
+     "dark": 1,
+     "on": "Dead"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "ABOUT 50 LEFT",
+     "on": "fifty",
+     "off": "luck"
+    },
+    {
+     "kind": "tag",
+     "text": "Stuffed great auk, Nantes",
+     "on": "preserve",
+     "off": "Dead"
+    }
+   ],
+   "music": "gymnopedie",
+   "hold": 1.2
+  },
+  {
+   "say": "The rarer it became, the more a skin was worth. And the more a skin was worth, the more reason there was to go and look for the last ones. Nobody in this story wanted the great auk to die out. They only wanted to have one, before it did.",
+   "shots": [
+    {
+     "photo": "glasgow",
+     "print": 0.5,
+     "grade": "dark"
+    },
+    {
+     "clip": "107240",
+     "at": 13,
+     "grade": "warm",
+     "on": "reason"
+    },
+    {
+     "photo": "keulemans",
+     "print": 0.5,
+     "grade": "",
+     "on": "Nobody"
+    }
+   ],
+   "hold": 1
+  },
+  {
+   "say": "Three men on a rock.",
+   "shots": [
+    {
+     "clip": "4754",
+     "at": 4,
+     "grade": "dark"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "text": "Three men on a rock",
+     "at": 0.1
+    }
+   ],
+   "music": "none",
+   "hold": 1.4
+  },
+  {
+   "say": "In the first days of June 1844, a boat with fourteen men set out for Eldey. A dealer in Reykjavik had asked for great auks. The sea was rough, and only three of the men managed to jump ashore. Their names were Jón Brandsson, Sigurður Ísleifsson, and Ketill Ketilsson.",
+   "shots": [
+    {
+     "clip": "49500",
+     "at": 14,
+     "grade": "dark"
+    },
+    {
+     "map": "iceland",
+     "view": [
+      [
+       -22.1,
+       64.0,
+       2.6
+      ],
+      [
+       -22.7,
+       63.82,
+       1.5
+      ]
+     ],
+     "places": [
+      [
+       "Reykjavik",
+       -21.9,
+       64.14,
+       0.05
+      ],
+      [
+       "Eldey",
+       -22.96,
+       63.74,
+       0.3
+      ]
+     ],
+     "on": "dealer"
+    },
+    {
+     "clip": "61989",
+     "at": 8,
+     "grade": "cold",
+     "on": "rough"
+    },
+    {
+     "photo": "eldey_c",
+     "cam": [
+      [
+       0.45,
+       0.6,
+       0.7
+      ],
+      [
+       0.5,
+       0.6,
+       0.6
+      ]
+     ],
+     "grade": "",
+     "on": "names"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "JÓN BRANDSSON|SIGURÐUR ÍSLEIFSSON|KETILL KETILSSON",
+     "on": "names"
+    }
+   ],
+   "music": "swan_lake",
+   "hold": 0.8
+  },
+  {
+   "say": "Among the thousands of other seabirds, they saw two that were different. Jón followed one into a corner, between the rocks. Sigurður went after the other. Years later, he told how it had behaved. It walked slowly, along the edge, with its wings held close to its body. And it made no sound.",
+   "shots": [
+    {
+     "clip": "134186",
+     "at": 2,
+     "grade": "dark"
+    },
+    {
+     "photo": "audubon",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.9
+      ]
+     ],
+     "grade": "",
+     "on": "different"
+    },
+    {
+     "clip": "213025",
+     "at": 4,
+     "grade": "dark",
+     "on": "corner"
+    },
+    {
+     "photo": "keulemans",
+     "cam": [
+      [
+       0.5,
+       0.35,
+       0.45
+      ],
+      [
+       0.45,
+       0.35,
+       0.55
+      ]
+     ],
+     "grade": "",
+     "on": "behaved"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Kittiwakes",
+     "off": "different"
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "say": "It was over in a few minutes.",
+   "shots": [
+    {
+     "clip": "61989",
+     "at": 14,
+     "grade": "dark"
+    }
+   ],
+   "music": "none",
+   "hold": 1.8
+  },
+  {
+   "say": "If you have heard this story before, you have probably heard that Ketill, the third man, crushed the last egg under his boot. It is in books, and in museums, and all over the internet. But the men of Eldey were questioned, and the notes still exist. And in those notebooks, there is no such story.",
+   "shots": [
+    {
+     "photo": "egg",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.8
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "clip": "99964",
+     "at": 1,
+     "grade": "warm",
+     "on": "books"
+    },
+    {
+     "clip": "107240",
+     "at": 4,
+     "grade": "warm",
+     "on": "notes"
+    }
+   ],
+   "music": "moonlight",
+   "hold": 0.8
+  },
+  {
+   "say": "In 2020, his great-grandson was still defending him, in an Icelandic newspaper.",
+   "shots": [
+    {
+     "clip": "295127",
+     "at": 5,
+     "grade": "cold"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "2020",
+     "on": "2020",
+     "size": 170
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "say": "It is a good story, because it gives us somebody to hate. A farmhand of twenty-one, instead of a museum. But then who did question those men, and why? For that, we need two Englishmen, who had come to Iceland for something quite different.",
+   "shots": [
+    {
+     "clip": "61990",
+     "at": 2,
+     "grade": "dark"
+    },
+    {
+     "photo": "nantes",
+     "print": 0.5,
+     "grade": "dark",
+     "on": "museum"
+    },
+    {
+     "clip": "152639",
+     "at": 1,
+     "grade": "cold",
+     "on": "Englishmen"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "The men who came too late.",
+   "shots": [
+    {
+     "clip": "33193",
+     "at": 4,
+     "grade": "cold"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "text": "The men who came too late",
+     "at": 0.1
+    }
+   ],
+   "music": "none",
+   "hold": 1.4
+  },
+  {
+   "say": "In 1858, John Wolley and Alfred Newton travelled to Iceland to find a living great auk. They were collectors themselves. They waited for the weather to clear, so that a boat could take them to Eldey. It never did.",
+   "shots": [
+    {
+     "clip": "54829",
+     "at": 4,
+     "grade": "cold"
+    },
+    {
+     "photo": "eggs_plate",
+     "cam": [
+      [
+       0.5,
+       0.3,
+       0.5
+      ],
+      [
+       0.5,
+       0.5,
+       0.9
+      ]
+     ],
+     "grade": "",
+     "on": "collectors"
+    },
+    {
+     "clip": "84916",
+     "at": 1,
+     "grade": "cold",
+     "on": "weather"
+    },
+    {
+     "photo": "eldey_b",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.9
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "grade": "cold",
+     "on": "Eldey"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "1858",
+     "on": "1858",
+     "off": "travelled",
+     "size": 170
+    }
+   ],
+   "music": "fur_elise",
+   "hold": 0.6
+  },
+  {
+   "say": "With nothing else to do, they went from house to house, and talked to everyone who had ever been on that rock. They filled notebook after notebook. They spoke to the men of 1844. And slowly, it became clear to them what they were writing. They had come for a bird, and they were taking statements about its death.",
+   "shots": [
+    {
+     "clip": "307130",
+     "at": 2,
+     "grade": "cold"
+    },
+    {
+     "clip": "107189",
+     "at": 30,
+     "grade": "warm",
+     "on": "notebook"
+    },
+    {
+     "photo": "wolley",
+     "print": 0.5,
+     "grade": "",
+     "on": "writing"
+    },
+    {
+     "photo": "keulemans",
+     "print": 0.5,
+     "grade": "dark",
+     "on": "statements"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Newton's report of 1861, in German translation",
+     "on": "writing",
+     "off": "statements"
+    }
+   ],
+   "hold": 1
+  },
+  {
+   "say": "Today that seems obvious. In 1858, it was not. People knew that there were animals which no longer existed, because they had seen the fossils. But that an ordinary animal could vanish now, in one lifetime, and that people could be the cause, was something very few had thought about seriously.",
+   "shots": [
+    {
+     "clip": "4754",
+     "at": 14,
+     "grade": "cold"
+    },
+    {
+     "photo": "skeleton_w",
+     "cam": [
+      [
+       0.5,
+       0.3,
+       0.5
+      ],
+      [
+       0.5,
+       0.45,
+       0.8
+      ]
+     ],
+     "grade": "",
+     "on": "fossils"
+    },
+    {
+     "clip": "153692",
+     "at": 1,
+     "grade": "",
+     "on": "ordinary"
+    },
+    {
+     "clip": "204699",
+     "at": 12,
+     "grade": "cold",
+     "on": "cause"
+    }
+   ]
+  },
+  {
+   "say": "Newton could not let go of it. Ten years later, he stood up in front of Britain's leading scientists, and asked for seabirds to be left alone while they were nesting. In 1869, that became law. It was the first in Britain to protect wild birds.",
+   "shots": [
+    {
+     "clip": "107189",
+     "at": 45,
+     "grade": "warm"
+    },
+    {
+     "clip": "134186",
+     "at": 10,
+     "grade": "",
+     "on": "seabirds"
+    },
+    {
+     "clip": "44967",
+     "at": 3,
+     "grade": "",
+     "on": "law"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "1869",
+     "on": "1869",
+     "size": 170
+    }
+   ],
+   "music": "morning_mood"
+  },
+  {
+   "say": "It came twenty-five years too late for the great auk. But if you have ever stood on a cliff full of seabirds in summer, you have seen what it was for.",
+   "shots": [
+    {
+     "photo": "bewick",
+     "print": 0.5,
+     "grade": ""
+    },
+    {
+     "clip": "204579",
+     "at": 12,
+     "grade": "",
+     "on": "cliff"
+    }
+   ],
+   "hold": 1
+  },
+  {
+   "say": "The lost pair.",
+   "shots": [
+    {
+     "clip": "54039",
+     "at": 0,
+     "grade": "dark"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "text": "The lost pair",
+     "at": 0.1
+    }
+   ],
+   "music": "none",
+   "hold": 1.4
+  },
+  {
+   "say": "One thing in all those notebooks was never solved. Where were the two birds from Eldey? They never reached the dealer who had ordered them. They were sold to somebody else, and then to a chemist in Reykjavik. He skinned them, put the organs in alcohol, and sent everything to Denmark.",
+   "shots": [
+    {
+     "clip": "107240",
+     "at": 2,
+     "grade": "warm"
+    },
+    {
+     "photo": "audubon",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.9
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "grade": "dark",
+     "on": "birds"
+    },
+    {
+     "clip": "54040",
+     "at": 1,
+     "grade": "dark",
+     "on": "chemist"
+    },
+    {
+     "clip": "200245",
+     "at": 4,
+     "grade": "cold",
+     "on": "Denmark"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "An old pharmacy",
+     "on": "chemist",
+     "off": "Denmark"
+    }
+   ],
+   "music": "canon"
+  },
+  {
+   "say": "The organs are still in Copenhagen, in glass jars, a male and a female. The skins went on, from dealer to dealer, among about eighty stuffed great auks in the world. And by then, one looked very much like another.",
+   "shots": [
+    {
+     "clip": "54040",
+     "at": 3,
+     "grade": "dark"
+    },
+    {
+     "photo": "glasgow",
+     "print": 0.3,
+     "grade": "",
+     "on": "skins"
+    },
+    {
+     "photo": "nantes",
+     "print": 0.7,
+     "grade": "",
+     "on": "eighty"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Great auk in Glasgow: not one of the two",
+     "on": "skins",
+     "off": "eighty"
+    },
+    {
+     "kind": "tag",
+     "text": "Great auk in Nantes: not one of the two",
+     "on": "eighty"
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "say": "In 2017, researchers took DNA from the jars, and compared it with five birds that might fit the story. One of them matched perfectly. The male had been standing in a museum in Brussels.",
+   "shots": [
+    {
+     "clip": "141412",
+     "at": 6,
+     "grade": ""
+    },
+    {
+     "clip": "197486",
+     "at": 2,
+     "grade": "",
+     "on": "compared"
+    },
+    {
+     "map": "atlantic",
+     "view": [
+      [
+       -5,
+       57,
+       34
+      ],
+      [
+       1,
+       53,
+       16
+      ]
+     ],
+     "places": [
+      [
+       "Copenhagen",
+       12.57,
+       55.68,
+       0.1
+      ],
+      [
+       "Brussels",
+       4.35,
+       50.85,
+       0.35
+      ]
+     ],
+     "on": "matched"
+    }
+   ],
+   "over": [
+    {
+     "kind": "big",
+     "text": "2017",
+     "on": "2017",
+     "off": "compared",
+     "size": 170
+    }
+   ],
+   "music": "bach_prelude",
+   "hold": 0.5
+  },
+  {
+   "say": "None of the others was the female. But there was a clue. Four great auks had once belonged to the same man, Captain Vivian Hewitt, who lived in Wales, and bought nearly every great auk and every egg that came up for sale. When he died, in 1965, his birds were sold. And it seems that, somewhere along the way, two of them were mixed up.",
+   "shots": [
+    {
+     "photo": "glasgow",
+     "print": 0.5,
+     "grade": "dark"
+    },
+    {
+     "clip": "107189",
+     "at": 10,
+     "grade": "warm",
+     "on": "clue"
+    },
+    {
+     "photo": "eggs_mnhn",
+     "cam": [
+      [
+       0.4,
+       0.5,
+       0.7
+      ],
+      [
+       0.55,
+       0.5,
+       0.85
+      ]
+     ],
+     "grade": "",
+     "on": "egg"
+    },
+    {
+     "photo": "nantes",
+     "print": 0.35,
+     "grade": "dark",
+     "on": "birds"
+    },
+    {
+     "photo": "glasgow",
+     "print": 0.65,
+     "grade": "dark",
+     "on": "mixed"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Great auk eggs, natural history museum, Paris",
+     "on": "egg",
+     "off": "died"
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "So they tested the bird that nobody had thought of. It had been bought at an auction in 1974, and given to a museum in Cincinnati, Ohio. For half a century, people had walked past it. In 2025, the answer was published. It was her.",
+   "shots": [
+    {
+     "clip": "262188",
+     "at": 2,
+     "grade": ""
+    },
+    {
+     "map": "atlantic",
+     "view": [
+      [
+       -40,
+       48,
+       70
+      ],
+      [
+       -82,
+       40.5,
+       20
+      ]
+     ],
+     "places": [
+      [
+       "Cincinnati",
+       -84.5,
+       39.1,
+       0.45
+      ]
+     ],
+     "on": "auction"
+    },
+    {
+     "dark": 1,
+     "on": "answer"
+    }
+   ],
+   "over": [
+    {
+     "kind": "mid",
+     "text": "2025",
+     "on": "2025",
+     "size": 190
+    }
+   ],
+   "hold": 1.4
+  },
+  {
+   "say": "A hundred and eighty-one years after that day, both of them had been found. The last pair of great auks. But not, it seems, the last great auks.",
+   "shots": [
+    {
+     "photo": "audubon",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.85
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "clip": "197525",
+     "at": 8,
+     "grade": "dark",
+     "on": "seems"
+    }
+   ],
+   "music": "none",
+   "hold": 1
+  },
+  {
+   "say": "After the last one.",
+   "shots": [
+    {
+     "clip": "73290",
+     "at": 16,
+     "grade": "night"
+    }
+   ],
+   "over": [
+    {
+     "kind": "chapter",
+     "text": "After the last one",
+     "at": 0.1
+    }
+   ],
+   "music": "none",
+   "hold": 1.4
+  },
+  {
+   "say": "A great auk may have lived for twenty years, or more. In June 1844, there could easily have been others out at sea. And there are reports.",
+   "shots": [
+    {
+     "photo": "gould",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.85
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "clip": "306154",
+     "at": 10,
+     "grade": "dark",
+     "on": "others"
+    }
+   ],
+   "music": "greensleeves",
+   "hold": 0.4
+  },
+  {
+   "say": "On the islands of St Kilda, off Scotland, three men caught one alive. When a storm came up, they decided that it was a witch, and killed it. That is usually said to have happened in 1840. But a historian who went back to the sources thinks it was later. Possibly even after Eldey.",
+   "shots": [
+    {
+     "map": "atlantic",
+     "view": [
+      [
+       -10,
+       58,
+       24
+      ],
+      [
+       -7.5,
+       57.6,
+       12
+      ]
+     ],
+     "places": [
+      [
+       "St Kilda",
+       -8.58,
+       57.81,
+       0.3
+      ]
+     ]
+    },
+    {
+     "clip": "78",
+     "at": 4,
+     "grade": "night",
+     "on": "storm"
+    },
+    {
+     "clip": "99964",
+     "at": 0,
+     "grade": "warm",
+     "on": "historian"
+    },
+    {
+     "clip": "22619",
+     "at": 20,
+     "grade": "dark",
+     "on": "Possibly"
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "In 1848, in the far north of Norway, a man saw four strange birds swimming between the islands, and shot one. He threw it on the beach. Later, he regretted that, and went back for it. The tide had taken it. When a friend showed him a book, with a picture of a great auk, he said, there it is.",
+   "shots": [
+    {
+     "map": "atlantic",
+     "view": [
+      [
+       18,
+       67,
+       26
+      ],
+      [
+       28,
+       70,
+       12
+      ]
+     ],
+     "places": [
+      [
+       "Vardø",
+       31.1,
+       70.37,
+       0.2
+      ]
+     ]
+    },
+    {
+     "clip": "295127",
+     "at": 1,
+     "grade": "cold",
+     "on": "beach"
+    },
+    {
+     "photo": "bewick",
+     "print": 0.5,
+     "grade": "",
+     "on": "book"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Vardø, Norway, April 1848",
+     "off": "beach"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "And in December 1852, a colonel who knew his birds was crossing the Grand Banks of Newfoundland by steamer. He looked through his binoculars, and saw a great auk, swimming, about thirty metres away. Many experts accept it as the last one.",
+   "shots": [
+    {
+     "map": "atlantic",
+     "view": [
+      [
+       -45,
+       48,
+       36
+      ],
+      [
+       -50,
+       46,
+       20
+      ]
+     ],
+     "places": [
+      [
+       "Grand Banks",
+       -51,
+       45.5,
+       0.25
+      ]
+     ]
+    },
+    {
+     "clip": "254469",
+     "at": 6,
+     "grade": "cold",
+     "on": "binoculars"
+    },
+    {
+     "photo": "gould",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.45,
+       0.5,
+       0.75
+      ]
+     ],
+     "grade": "",
+     "on": "swimming"
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "say": "In the nineteen-thirties, it suddenly seemed to be back. On the Lofoten Islands in Norway, people reported large black and white birds, standing upright on the rocks. They had seen exactly what they said they had. They were king penguins. Somebody had brought nine of them from the Southern Ocean.",
+   "shots": [
+    {
+     "clip": "277842",
+     "at": 6,
+     "grade": "cold"
+    },
+    {
+     "photo": "colony_w",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.8
+      ],
+      [
+       0.5,
+       0.5,
+       0.9
+      ]
+     ],
+     "grade": "dark",
+     "on": "upright"
+    },
+    {
+     "clip": "115176",
+     "at": 0,
+     "grade": "",
+     "on": "king"
+    }
+   ],
+   "over": [
+    {
+     "kind": "tag",
+     "text": "Lofoten, Norway",
+     "off": "upright"
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "Nobody expects to find a great auk today. It had to come ashore to breed, and there are not many rocks left in the North Atlantic where nobody has looked. But think about what those reports mean. Somewhere, in the eighteen-fifties perhaps, or even later, there may have been one bird, which came back every spring to an empty rock, and waited.",
+   "shots": [
+    {
+     "clip": "4754",
+     "at": 24,
+     "grade": "cold"
+    },
+    {
+     "clip": "223270",
+     "at": 10,
+     "grade": "cold",
+     "on": "rocks"
+    },
+    {
+     "photo": "keulemans",
+     "cam": [
+      [
+       0.5,
+       0.35,
+       0.5
+      ],
+      [
+       0.5,
+       0.4,
+       0.65
+      ]
+     ],
+     "grade": "dark",
+     "on": "Somewhere"
+    },
+    {
+     "clip": "61989",
+     "at": 24,
+     "grade": "dark",
+     "on": "empty"
+    }
+   ],
+   "music": "moonlight",
+   "hold": 1.4
+  },
+  {
+   "say": "So who killed the great auk? The feather crews killed the most. A volcano took its safest home. Three fishermen took the last pair, because somebody was paying. And the money came, in the end, from people who admired it.",
+   "shots": [
+    {
+     "photo": "catching",
+     "cam": [
+      [
+       0.5,
+       0.42,
+       0.5
+      ],
+      [
+       0.5,
+       0.55,
+       0.6
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "clip": "152174",
+     "at": 2,
+     "grade": "dark",
+     "on": "volcano"
+    },
+    {
+     "photo": "eldey_a",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.8
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "grade": "cold",
+     "on": "fishermen"
+    },
+    {
+     "photo": "nantes",
+     "print": 0.5,
+     "grade": "",
+     "on": "money"
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "Even that is not quite simple. Without those stuffed birds, we would not know what it looked like. It is their DNA that told us what happened. And there are scientists now who would like to use it, to change a razorbill, step by step, into something like a great auk, and to put it back on an island off the coast of England.",
+   "shots": [
+    {
+     "photo": "glasgow",
+     "print": 0.5,
+     "grade": ""
+    },
+    {
+     "clip": "141412",
+     "at": 8,
+     "grade": "",
+     "on": "DNA"
+    },
+    {
+     "photo": "razorbill",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       0.95
+      ],
+      [
+       0.5,
+       0.5,
+       0.8
+      ]
+     ],
+     "grade": "",
+     "on": "razorbill"
+    },
+    {
+     "clip": "44967",
+     "at": 12,
+     "grade": "",
+     "on": "England"
+    }
+   ],
+   "music": "gymnopedie"
+  },
+  {
+   "say": "Some people say that we owe it that. Others say that it would only be one more great auk, made because somebody wanted to have one. I am not sure. What do you think?",
+   "shots": [
+    {
+     "photo": "audubon",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.64,
+       0.42,
+       0.7
+      ]
+     ],
+     "grade": ""
+    },
+    {
+     "clip": "223270",
+     "at": 2,
+     "grade": "cold",
+     "on": "sure"
+    }
+   ],
+   "hold": 3
+  }
+ ]
+}

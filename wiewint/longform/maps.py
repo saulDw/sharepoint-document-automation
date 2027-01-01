@@ -19,7 +19,8 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets" / "longform" / "maps"
 TILE = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 CREDIT = "Relief: Terrain Tiles (Mapzen/Tilezen, AWS Open Data), with data from ETOPO1, GMTED2010, SRTM and Geoscience Australia"
 W, H = 1920, 1080
-AREAS = {"sahul": (5, 85, 179.5, -54, 14), "strait": (7, 134, 160, -48, -34), "tasmania": (9, 143.2, 149.6, -44.2, -38.9)}   # zoom, lon, lat
+AREAS = {"sahul": (5, 85, 179.5, -54, 14), "strait": (7, 134, 160, -48, -34), "tasmania": (9, 143.2, 149.6, -44.2, -38.9),
+         "atlantic": (5, -100, 45, 32, 73), "newfoundland": (7, -66, -45, 43.5, 54), "iceland": (9, -25.5, -19.6, 62.7, 65.2)}   # zoom, lon, lat
 
 
 def merc(lon, lat, z):
