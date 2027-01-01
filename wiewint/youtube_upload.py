@@ -286,12 +286,12 @@ def replace(token: str, name: str, state: dict):
     print(f"replaced {name} -> {x['id']}  ({x['publishAt']})", flush=True)
 
 
-def fix_titles(token: str, state: dict, dry: bool = False):
-    """Give scheduled videos the title that video_meta makes now, soonest first. Public videos keep theirs."""
+def fix_titles(token: str, state: dict, dry: bool = False, names=()):
+    """Give scheduled videos the title that video_meta makes now, soonest first. Public videos only when named."""
     url, h = "https://www.googleapis.com/youtube/v3/videos", {"Authorization": f"Bearer {token}"}
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for name, x in sorted(state.items(), key=lambda a: a[1].get("publishAt") or ""):
-        if (x.get("publishAt") or "") <= now or not (VIDEOS / name).with_suffix(".txt").exists():
+        if (name not in names if names else (x.get("publishAt") or "") <= now) or not (VIDEOS / name).with_suffix(".txt").exists():
             continue
         r = requests.get(url, params={"part": "snippet", "id": x["id"]}, headers=h, timeout=30)
         r.raise_for_status()
@@ -382,7 +382,7 @@ def main(argv=None):
     if args.cmd == "cleanup":
         return cleanup(access_token(), load_state(), args.dry_run)
     if args.cmd == "titles":
-        return fix_titles(access_token(), load_state(), args.dry_run)
+        return fix_titles(access_token(), load_state(), args.dry_run, args.names)
     if args.cmd == "promote":
         return promote_stories(args)
     if args.mix:
