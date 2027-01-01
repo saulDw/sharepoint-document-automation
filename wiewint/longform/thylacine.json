@@ -1,7 +1,7 @@
 {
  "yt_title": "The Last Tasmanian Tiger Was Not the Last One",
  "intro": "The wrong ending",
- "text": "How the Tasmanian tiger (thylacine) lost a continent, then an island, and why the famous “last one” was not the last one. With an animated map of its shrinking range. The maps are simplified reconstructions; ranges between fossil sites and records are estimates.",
+ "text": "Was the famous “last” Tasmanian tiger really the last one? How the thylacine lost a continent, then an island, why people in Tasmania still report seeing it, and where it could be if they are right. The maps are simplified reconstructions.",
  "hashtags": [
   "TasmanianTiger",
   "Thylacine",
@@ -9,6 +9,27 @@
   "Documentary",
   "History"
  ],
+ "thumb": {
+  "photo": "zoo36",
+  "box": [
+   0,
+   0,
+   1
+  ],
+  "lines": [
+   [
+    "STILL OUT THERE?",
+    [
+     255,
+     176,
+     70
+    ],
+    105
+   ]
+  ],
+  "y": 500,
+  "x": 90
+ },
  "voice": "narrator_A",
  "speed": 1.0,
  "ranges": {
@@ -244,8 +265,8 @@
  },
  "sources": [
   "Brook et al. (2023), Resolving when (and where) the Thylacine went extinct, Science of the Total Environment",
-  "White, Mitchell & Austin (2018), High-quality fossil dates support a synchronous, Late Holocene extinction of devils and thylacines in mainland Australia, Biology Letters",
-  "White et al. (2018), Ancient mitochondrial genomes reveal the demographic history and phylogeography of the extinct, enigmatic thylacine, Journal of Biogeography",
+  "White, Mitchell & Austin (2018), extinction on the mainland, Biology Letters",
+  "White et al. (2018), ancient DNA of the thylacine, Journal of Biogeography",
   "Rovinsky et al. (2020), Did the thylacine violate the costs of carnivory?, Proceedings of the Royal Society B",
   "Attard et al. (2011), on the skull and prey size of the thylacine, Journal of Zoology",
   "Feigin et al. (2017), Genome of the Tasmanian tiger, Nature Ecology & Evolution",

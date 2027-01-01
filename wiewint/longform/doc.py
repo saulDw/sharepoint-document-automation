@@ -624,10 +624,17 @@ def description(f: Film) -> str:
             if o["kind"] == "chapter":
                 chap.append(f"{int(g.start) // 60}:{int(g.start) % 60:02d} {o['text']}")
     names = {q.get("photo") or q["film"] for s in d["scenes"] for q in s["shots"] if "photo" in q or "film" in q}
-    return "\n\n".join([d["yt_title"], d["text"], "Chapters:\n" + "\n".join(chap), "Sources:\n" + "\n".join("- " + s for s in d["sources"]),
-                        "Pictures:\n" + "\n".join(f"- {pics[n]['title']} ({pics[n]['artist']}), {pics[n]['lic']}" for n in sorted(names) if n in pics),
-                        "Footage from Pixabay (Pixabay Content License):\n" + "\n".join(sorted({f"- {cat[c]['user']}: {cat[c]['page']}" for c in used})),
+    shown = [pics[n] for n in sorted(names) if n in pics]
+    free = [v["title"] for v in shown if v["lic"] in ("Public domain", "CC0")]           # YouTube allows 5000 characters: short where nothing is owed
+    owed = [f"- {v['title']} ({v['artist']}), {v['lic']}" for v in shown if v["lic"] not in ("Public domain", "CC0")]
+    by = {}
+    for c in used:
+        by.setdefault(cat[c]["user"], []).append(c)
+    return "\n\n".join([d["text"], "Chapters:\n" + "\n".join(chap), "Sources:\n" + "\n".join("- " + s for s in d["sources"]),
+                        "Pictures (Wikimedia Commons, cropped and toned):\n" + "\n".join(owed) + "\nPublic domain / CC0: " + "; ".join(free),
+                        "Footage: Pixabay (pixabay.com/videos/id-NUMBER): " + ", ".join(f"{u} {' '.join(v)}" for u, v in sorted(by.items())),
                         maps.CREDIT, "Music (public domain, our own arrangements): " + "; ".join(music.CREDIT[p] for p in pieces),
+                        "This video may be shared under CC BY-SA 4.0. The narrator is a computer voice of our own design.",
                         " ".join("#" + h for h in d["hashtags"])]) + "\n"
 
 

@@ -61,3 +61,7 @@ def test_mercator_and_word_times():
     assert doc.word_at(ln, "two") == 1 and doc.word_at(ln, "two", 1) == 2
     with pytest.raises(KeyError):
         doc.word_at(ln, "three")
+
+
+def test_description_fits_youtube(film):
+    assert len(doc.description(film).encode()) < 5000           # a longer one is cut off, and the credits stand at the end
