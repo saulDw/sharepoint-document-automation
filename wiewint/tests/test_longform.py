@@ -65,3 +65,8 @@ def test_mercator_and_word_times():
 
 def test_description_fits_youtube(film):
     assert len(doc.description(film).encode()) < 5000           # a longer one is cut off, and the credits stand at the end
+
+
+def test_no_claimed_music(film):
+    """Our Bach prelude gets a Content ID claim on YouTube (a Short was blocked worldwide, 2027-01-01)."""
+    assert "bach_prelude" not in {s.get("music") for s in film.d["scenes"]}
