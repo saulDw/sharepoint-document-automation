@@ -168,6 +168,9 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - Voice: `longform/tools/speak.py` (Qwen3-TTS, own venv), one take per scene, voices designed from a description in `longform/voices/`. Never
   imitate a real person (the user mentioned David Attenborough: a warm British narrator of our own, not a copy).
 - Texts and cuts follow the voice: `"on": "word"`. Real pictures only (Commons in `assets/longform/<key>/`, Pixabay footage), no AI pictures.
+- After approval: `python3 -m longform.tools.thumb <key>` (real photo, `thumb` in the json), `python3 -m longform.tools.upload <key> --at 2027-01-03T17:00`
+  (private + publish time, Brussels; never #shorts). The description must stay under 5000 characters (credits at the end). Add the .srt by hand in Studio.
+- First film: `thylacine` (V6aO6eemXgg, 15:24), public Sunday 2027-01-03 17:00. Compare its views and watch time before making many more.
 - Next ideas: great auk, dodo, Falkland wolf (warrah), cave bear, Australian megafauna, passenger pigeon, Steller's sea cow, moa.
 
 ## Quizzes (format 5)
