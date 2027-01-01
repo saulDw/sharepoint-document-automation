@@ -1,4 +1,5 @@
 import json
+import re
 
 import numpy as np
 import pytest
@@ -41,3 +42,10 @@ def test_music_stays_far_below_the_voice():
     added = music.under(voice, bed) - voice
     db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) / 0.12)
     assert db(added[sr:3 * sr]) < -25 and -24 < db(added[5 * sr:6 * sr]) < -17
+
+
+def test_no_video_uses_music_that_content_id_blocks():
+    plan = json.loads((music.HERE / "music_plan.json").read_text())
+    used = set(plan.values()) | {p for k in music.KINDS.values() for p in k}
+    used |= {v for f in (music.HERE / "longform").glob("*.json") for v in re.findall(r'"music": "(\w+)"', f.read_text())}
+    assert not used & music.BLOCKED

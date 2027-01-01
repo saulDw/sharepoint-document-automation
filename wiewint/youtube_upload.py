@@ -52,7 +52,7 @@ def video_meta(mp4: Path) -> dict:
         stage, pair = head.split(": ", 1)
         stage = stage.replace("Animal World Cup – ", "")
         title = f"{pair}: who wins? 🏆 Animal World Cup {stage} #shorts"
-    elif mp4.name.startswith(("story_", "quiz_")):
+    elif mp4.name.startswith(("story_", "quiz_", "clip_", "diff_")):
         title = first + " #shorts"
     elif mp4.name.startswith("pop_"):
         # "Which Country Has The Most Elephants? 🌍 Watch until #1 ..." -> the question is the title
@@ -286,6 +286,26 @@ def replace(token: str, name: str, state: dict):
     print(f"replaced {name} -> {x['id']}  ({x['publishAt']})", flush=True)
 
 
+def fix_titles(token: str, state: dict, dry: bool = False):
+    """Give scheduled videos the title that video_meta makes now, soonest first. Public videos keep theirs."""
+    url, h = "https://www.googleapis.com/youtube/v3/videos", {"Authorization": f"Bearer {token}"}
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for name, x in sorted(state.items(), key=lambda a: a[1].get("publishAt") or ""):
+        if (x.get("publishAt") or "") <= now or not (VIDEOS / name).with_suffix(".txt").exists():
+            continue
+        r = requests.get(url, params={"part": "snippet", "id": x["id"]}, headers=h, timeout=30)
+        r.raise_for_status()
+        sn, title = r.json()["items"][0]["snippet"], video_meta(VIDEOS / name)["title"]
+        if sn["title"] == title:
+            continue
+        if not dry:
+            keep = {k: sn[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in sn}
+            r = requests.put(url, params={"part": "snippet"}, headers=h, timeout=30, json={"id": x["id"], "snippet": {**keep, "title": title}})
+            if r.status_code != 200:
+                raise RuntimeError(f"title {name}: {r.status_code} {r.text[:300]}")
+        print(("would set " if dry else "set ") + f"{name}: {title}", flush=True)
+
+
 def deletable(entry: dict, live: dict[str, dict]) -> list[str]:
     """Replaced uploads of one video that may go: private and undated, and the new version is scheduled or public."""
     now = live.get(entry["id"])
@@ -342,7 +362,7 @@ def promote_stories(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["auth", "plan", "upload", "promote", "replace", "cleanup"])
+    ap.add_argument("cmd", choices=["auth", "plan", "upload", "promote", "replace", "cleanup", "titles"])
     ap.add_argument("names", nargs="*", help="replace: re-rendered videos, e.g. quiz_truth1.mp4; promote: which, in order")
     ap.add_argument("--start", help="first publish time, local, e.g. 2026-12-14T18:00")
     ap.add_argument("--tz", default="Europe/Brussels")
@@ -350,7 +370,7 @@ def main(argv=None):
     ap.add_argument("--gap", type=float, default=48, help="promote: hours between two videos of the same format")
     ap.add_argument("--limit", type=int, default=6, help="max videos this run (API quota: ~6 uploads/day)")
     ap.add_argument("--mix", action="store_true", help="fill the free slots from --start on, alternating formats")
-    ap.add_argument("--dry-run", action="store_true", help="promote, cleanup: only show what would happen")
+    ap.add_argument("--dry-run", action="store_true", help="promote, cleanup, titles: only show what would happen")
     args = ap.parse_args(argv)
     if args.cmd == "auth":
         return auth()
@@ -361,6 +381,8 @@ def main(argv=None):
         return
     if args.cmd == "cleanup":
         return cleanup(access_token(), load_state(), args.dry_run)
+    if args.cmd == "titles":
+        return fix_titles(access_token(), load_state(), args.dry_run)
     if args.cmd == "promote":
         return promote_stories(args)
     if args.mix:

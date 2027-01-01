@@ -162,6 +162,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   (`apt-get install -y fluidsynth musescore-general-soundfont`, not kept between containers). **Really subtle** (user, 2026-12-31:
   the first mix, 13 dB under the voice, was "much too loud"): `music.under()` keeps it 27 dB under the voice, 21 dB in the pauses.
 - `music_plan.json` fixes a piece per video, never the same within four videos: run `python3 remix.py plan` after scheduling new ones.
+  **Bach's Prelude in C is banned** (`music.BLOCKED`, 2027-01-01): Content ID takes it for Procol Harum's "Repent Walpurgis" and blocks the
+  video worldwide, although the piece is public domain. A new piece: upload one video with it early and look at "Restrictions" in Studio.
   `python3 remix.py mix [names]` gives finished mp4s a new sound track without rendering the pictures again. Never go back to `beat()`/`pad()`.
 
 ## Long documentaries (format 8; user, 2026-12-31: real videos, not Shorts, about extinct animals)
@@ -248,6 +250,7 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   06:00/18:00 slots, alternating formats and keeping World Cup matches in order.
 - `python3 youtube_upload.py replace quiz_truth1.mp4 ...` swaps scheduled videos for re-rendered files (same time); the old upload
   stays private without a date (ids in `old` in the state).
+- `titles [--dry-run]` gives scheduled videos the title `video_meta` makes (first line of the .txt + #shorts for clips, differences, stories).
 - `cleanup [--dry-run]` deletes private uploads that have no publish date and were replaced (never public ones).
 - Queue filled through 2027-01-31 (user, 2026-12-27); then compare the formats and keep the best.
 - Early slots (first made for stories, now for any named video): `promote --every 12 --start 2026-12-25T06:00 [--dry-run]` gives

@@ -225,11 +225,14 @@ CREDIT = {"mountain_king": "Grieg, In the Hall of the Mountain King", "can_can":
           "swan_lake": "Tchaikovsky, Swan Lake", "morning_mood": "Grieg, Morning Mood",
           "sugar_plum": "Tchaikovsky, Dance of the Sugar Plum Fairy", "spring": "Vivaldi, Spring", "canon": "Pachelbel, Canon in D",
           "bach_prelude": "Bach, Prelude in C major", "greensleeves": "Greensleeves (traditional)", "dies_irae": "Dies irae (traditional)"}
+# Never use "bach_prelude" in a video: Procol Harum's "Repent Walpurgis" (1967) quotes it, and YouTube's Content ID takes ours for
+# that song and blocks the video worldwide (2027-01-01, clip_hummingbird_day). It stays in PIECES only so that old scripts still load.
+BLOCKED = {"bach_prelude"}
 KINDS = {"fight": ["mountain_king", "toreador", "turkish_march", "swan_lake", "can_can"],
          "ranking": ["can_can", "spring", "ode_to_joy", "turkish_march", "canon"],
          "quiz": ["sugar_plum", "turkish_march", "fur_elise", "can_can", "spring", "mountain_king"],
          "mystery": ["swan_lake", "greensleeves", "moonlight", "mountain_king", "sugar_plum", "fur_elise"],
-         "hope": ["morning_mood", "bach_prelude", "gymnopedie", "canon", "spring", "ode_to_joy"]}
+         "hope": ["morning_mood", "gymnopedie", "canon", "spring", "ode_to_joy"]}
 
 
 def pick(kind: str, key: str) -> str:
