@@ -163,6 +163,8 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - **Subtle (user, 2026-12-31):** no "stay until the end", "the answer may surprise you", "remember that", no countdown timer (just leave the
   choice on screen), no spoken or shown "Chapter one", only the title. Raise a question, then say what has to be cleared up first ("for that we
   have to go back to..."), and answer it later. Few big texts on screen. The user likes the style and the pictures.
+- **Hooks (user, 2027-01-01):** a strong hook in the first seconds, then a smaller one at every turn; provoke mystery and controversy so that people
+  keep watching. Still subtle: the facts make the tension (a false accusation, a suspect that changes, a real dilemma), never empty promises.
 - **Mystery (user, 2026-12-31):** say something about recent sightings and where the animal could still live, so that viewers can believe it.
   Only real reports, told as reports; the lack of proof and the scientists' estimate are said too.
 - Voice: `longform/tools/speak.py` (Qwen3-TTS, own venv), one take per scene, voices designed from a description in `longform/voices/`. Never

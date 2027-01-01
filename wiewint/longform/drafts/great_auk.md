@@ -1,15 +1,18 @@
 # It Took 181 Years to Find the Last Great Auk
 
-*First draft, 2027-01-01. Structure: a search. Two bodies in jars, two missing skins, and a bird that has to disappear before anyone understands
-that it can. (The tiger film was a wrong ending put right; this one must not feel the same.) Lines in italics are notes, not spoken.*
+*Second draft, 2027-01-01 (user: a strong hook at the start, smaller ones on the way, mystery and controversy). The engine of the film is one
+question: who killed the great auk? The suspects change: three fishermen, the feather crews, a volcano, and then the people who wanted to preserve it.
+Lines in italics are notes, not spoken.*
 
 ## Opening
 
-In a museum in Copenhagen, there are some glass jars that are very rarely shown to anyone. Inside them, in alcohol, are the organs of two birds, a male and a female. They were killed on the same morning, in June 1844.
+On a June morning in 1844, three men jumped onto a rock off the coast of Iceland. A few minutes later, they left it with two dead birds.
 
-As far as anyone can prove, they were the last breeding pair of their kind. So the jars were kept, and carefully labelled. And the rest of the two birds, the skins, with every feather still on them, were sold. After that, nobody wrote down where they went.
+They have been blamed for it ever since. They are the men who wiped out the great auk. And one of them is accused of something worse, something so cruel that it is still repeated in books today. He very probably never did it.
 
-People looked for them for more than a century. One was found in 2017. The other took until 2025. And to understand why anyone would lose a thing like that, we first have to know what it was worth, and to whom.
+Because there are a few things about that morning which do not fit. The men had not come for food. Somebody had ordered those two birds. Then the bodies vanished, and the last of them was not found until 2025. And the people who wanted them most were not hunters at all. They were people who loved nature.
+
+So who did kill the last great auk? To answer that, we have to start with what it was. And that is already stranger than it looks.
 
 
 ## The first penguin
@@ -26,7 +29,7 @@ People had known it for a very long time. In the far north of Norway, there is a
 
 Only one picture of it may have been made from a living bird. In the seventeenth century, a Danish doctor called Ole Worm was sent one from the Faroe Islands, and kept it as a pet. Look at its neck. In the engraving, it is wearing a collar.
 
-So for thousands of years, people ate this bird, wore it, and at least once took it home. And it was still there, in enormous numbers. Something must have changed.
+So for thousands of years, people ate this bird, wore it, and at least once took it home. And it was still there, in enormous numbers. Hunting alone had never been a problem. Then somebody found a use for it that had nothing to do with hunger.
 
 
 ## The island of birds
@@ -37,13 +40,15 @@ This was the greatest of them. Funk Island, sixty kilometres off Newfoundland. I
 
 In 1534, the French explorer Jacques Cartier stopped there for fresh meat. After him came the fishing fleets. By 1622, a captain described how the birds were driven on board along planks, by hundreds at a time.
 
-That was for food. What came later was for pillows.
+That was for food. What came later was for pillows, and it was a good deal darker.
 
-In the eighteenth century, feathers became worth more than the meat. Crews of men were left on the island for the whole summer, to do nothing else. They built stone pens, and drove the birds into them, and then into boiling water, to loosen the feathers. There is not a single tree on Funk Island. So for fuel, they used the birds.
+In the eighteenth century, feathers became worth more than the meat. Crews of men were left on the island for the whole summer, to do nothing else. They built stone pens, and drove the birds into them, and then into boiling water, to loosen the feathers. But to boil water you need a fire, and there is not a single tree on Funk Island. So they burned the one thing they had plenty of. They burned the birds.
 
 In 1785, a trader called George Cartwright saw the boats come in, and wrote that if this was not stopped, the birds would soon be gone. He was one of the first people ever to write such a thing about any animal. About fifteen years later, there were none left on the island.
 
 In 2019, scientists read the DNA of forty-one great auks, from all over the Atlantic. They were looking for signs that the bird had already been in trouble. They did not find any. Then they did a calculation. Even if there had been two million of them, killing about one in ten every year would have been enough to finish them, in less than three hundred and fifty years.
+
+So that looks like the answer. Except that it was not the end. The feather crews never reached the last colony. Something else did.
 
 *Check before recording: 210,000 birds a year out of 2 million (Smithsonian on Thomas et al. 2019).*
 
@@ -56,9 +61,9 @@ It was the perfect place. And in 1830, it disappeared.
 
 There was a volcanic eruption on the sea floor, and the whole rock sank beneath the waves. The birds that survived moved to the next island, a little closer to the coast. Its name is Eldey. It has high cliffs on every side, except for one sloping shelf. That shelf was where the auks could climb ashore. It was also the only place where a boat could land.
 
-There were perhaps fifty of them left. And now the bird's luck turned in a way that is hard to believe. Museums had realised that the great auk was becoming rare. They did not have one yet. So they started to order them.
+There were perhaps fifty of them left. And now the bird's luck turned in a way that is hard to believe. Museums had realised that the great auk was becoming rare. Many of them did not have one yet. And what do you do, when you want to preserve an animal that is about to disappear? They ordered one. Dead.
 
-The rarer it became, the more a skin was worth. And the more a skin was worth, the more reason there was to go and look for the last ones.
+The rarer it became, the more a skin was worth. And the more a skin was worth, the more reason there was to go and look for the last ones. Nobody in this story wanted the great auk to die out. They only wanted to have one, before it did.
 
 
 ## Three men on a rock
@@ -71,12 +76,12 @@ It was over in a few minutes.
 
 If you have heard this story before, you have probably heard that Ketill, the third man, crushed the last egg under his boot. It is in books, and in museums, and all over the internet. But the men themselves were questioned, and the notes still exist. And in those notes, nobody stamps on an egg. There was an egg, and it was broken. How that happened, they did not say.
 
-So where does the boot come from? And who would go to Iceland to question three fishermen about a bird? For that, we need two Englishmen, who arrived too late.
+It is a good story, because it gives us somebody to hate. A poor farmhand of twenty-one, instead of a museum. But then who did question those men, and why? For that, we need two Englishmen, who had come to Iceland for something quite different.
 
 
 ## The men who came too late
 
-In 1858, John Wolley and Alfred Newton travelled to Iceland to see a living great auk. They waited for the weather to clear, so that a boat could take them to Eldey. It never did.
+In 1858, John Wolley and Alfred Newton travelled to Iceland to find a living great auk. They were collectors themselves. They waited for the weather to clear, so that a boat could take them to Eldey. It never did.
 
 With nothing else to do, they went from house to house, and talked to everyone who had ever been on that rock. They filled notebook after notebook. They spoke to the men of 1844. And slowly, it became clear to them what they were writing. They had come for a bird, and they were taking statements about its death.
 
@@ -89,9 +94,9 @@ It came twenty-five years too late for the great auk. But if you have ever stood
 
 ## The lost pair
 
-Which leaves the two birds from Eldey.
+One thing in all those notebooks was never solved. Where were the two birds from Eldey?
 
-They never reached the dealer who had ordered them. They were sold to somebody else, and then to a chemist in Reykjavik. He skinned them, put the organs in alcohol, and sent everything to Denmark. The jars stayed there. The skins went on, from dealer to dealer, among about eighty stuffed great auks in the world. And by then, one looked very much like another.
+They never reached the dealer who had ordered them. They were sold to somebody else, and then to a chemist in Reykjavik. He skinned them, put the organs in alcohol, and sent everything to Denmark. The organs are still in Copenhagen, in glass jars, carefully labelled, a male and a female. The skins went on, from dealer to dealer, among about eighty stuffed great auks in the world. And by then, one looked very much like another.
 
 In 2017, researchers took DNA from the jars, and compared it with five birds that might fit the story. One of them matched perfectly. The male had been standing in a museum in Brussels.
 
@@ -99,12 +104,10 @@ None of the others was the female. But there was a clue. Four great auks had onc
 
 So they tested the bird that nobody had thought of. It had been bought at an auction in 1974, and given to a museum in Cincinnati, Ohio. For half a century, people had walked past it. In 2025, the answer was published. It was her.
 
-A hundred and eighty-one years after that morning, both of them had been found.
+A hundred and eighty-one years after that morning, both of them had been found. The last pair of great auks. But not, it seems, the last great auks.
 
 
 ## After the last one
-
-But were they really the last? The last pair, yes, as far as anyone knows. The last birds, almost certainly not.
 
 A great auk may have lived for twenty years, or more. In June 1844, there could easily have been others out at sea. And there are reports. On the islands of St Kilda, off Scotland, three men caught one alive. When a storm came up, they decided that it was a witch, and killed it. That is usually said to have happened in 1840. But a historian who went back to the sources thinks it was later. Possibly even after Eldey.
 
@@ -116,13 +119,18 @@ In the nineteen-thirties, it suddenly seemed to be back. On the Lofoten Islands 
 
 Nobody expects to find a great auk today. It had to come ashore to breed, and there are not many rocks left in the North Atlantic where nobody has looked. But think about what those reports mean. Somewhere, in the eighteen-fifties perhaps, or even later, there was one bird, which came back every spring to an empty rock, and waited.
 
-Nobody knows which one it was. We have only ever found the last two that somebody paid for.
+So who killed the great auk? The feather crews killed the most. A volcano took its safest home. Three fishermen took the last pair, because they were paid to. And the money came, in the end, from people who admired it.
+
+Even that is not quite simple. Without those stuffed birds, we would not know what it looked like. It is their DNA that told us what happened. And there are scientists now who would like to use it, to change a razorbill, step by step, into something like a great auk, and to put it back on an island off the coast of England.
+
+Some people say that we owe it that. Others say that it would only be one more great auk made because somebody wanted to have one. I am not sure. What do you think?
 
 *Next film: to be chosen after the first results.*
 
 ---
 
 ## Sources
+- Long Now Foundation and Revive & Restore (2016): the plan with the razorbill and the Farne Islands
 - Thomas et al. (2017), An "Aukward" Tale, Genes 8(6): the male in Brussels
 - Thomas, Cavill et al. (2025), The hunt for the last great auks, Zoological Journal of the Linnean Society; Cincinnati Museum Center, 9 October 2025: the female
 - Thomas et al. (2019), Demographic reconstruction from ancient DNA supports rapid extinction of the great auk, eLife; Smithsonian Magazine (2019)
