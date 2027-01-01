@@ -173,8 +173,11 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
 - After approval: `python3 -m longform.tools.thumb <key>` (real photo, `thumb` in the json), `python3 -m longform.tools.upload <key> --at 2027-01-03T17:00`
   (private + publish time, Brussels; never #shorts). The description must stay under 5000 characters (credits at the end). Add the .srt by hand in Studio.
 - First film: `thylacine` (V6aO6eemXgg, 15:24), public Sunday 2027-01-03 17:00. Compare its views and watch time before making many more.
-- Second film (announced in the first): great auk. Script draft with sources in `longform/drafts/great_auk.md`; speak and render it only after
-  looking at the first film's watch time together (around 2027-01-10), public around 17 January.
+- Second film (announced in the first): great auk, scenes, voice and preview done on 2027-01-01. **The user wants it rendered on 8 January**, after a first
+  look at the tiger film's figures and any change that follows from them (reminder set); then public Sunday 10 January 17:00 (to be confirmed).
+- Rhythm (proposed 2027-01-01): one long film a week, Sunday 17:00; two a week only when people keep watching. The user asked for 1 or 2 a week.
+- `python3 -m longform.tools.keep save|restore <key>` keeps the chosen pictures in git. The GitHub repository is **public**: no unreleased
+  voice or film files, no keys.
 - Next ideas: dodo, Falkland wolf (warrah), cave bear, Australian megafauna, passenger pigeon, Steller's sea cow, moa.
 
 ## Quizzes (format 5)
