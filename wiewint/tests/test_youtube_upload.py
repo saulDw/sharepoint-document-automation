@@ -83,7 +83,8 @@ def test_promoted_quiz_keeps_a_day_from_other_quiz_games():
 
 
 def test_clip_and_diff_titles_are_their_own_first_line(tmp_path):
-    for name, first in (("clip_a", "Why do zebras have stripes?"), ("diff_b", "Jaguar or leopard: can you tell the difference?")):
+    for name, first in (("clip_a", "Why do zebras have stripes?"), ("diff_b", "Jaguar or leopard: can you tell the difference?"),
+                        ("elephant_hippo_rematch_photo", "Elephant vs Hippo: the rematch you asked for")):
         mp4 = tmp_path / f"{name}.mp4"
         mp4.with_suffix(".txt").write_text(first + "\n\n#animals\n")
         assert Y.video_meta(mp4)["title"] == first + " #shorts"

@@ -95,6 +95,10 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   green/yellow/red HP bars.
 - `python3 tournament.py --storyboard 2` / `--render all` → `out/videos/awc_NN_a_b.mp4` + `.txt`.
 
+## Rematch (user, 2027-01-01, after viewers disagreed with the World Cup final)
+- `wiewint/rematch.py` + `rematch.json`: elephant vs hippo on the savanna. Viewers' comments (without names), real footage of what changes,
+  a fight with its own course, 1:1. `python3 rematch.py --storyboard` / `python3 rematch.py` -> `elephant_hippo_rematch_photo.mp4`.
+
 ## Population ranking (format 3)
 - `wiewint/population.py` + `wiewint/populations.json`: "Which country has the most <animal>?" Music only, no
   voice. One tower per country (flag colours, flag on top, name + survey label + rank at the base), rising

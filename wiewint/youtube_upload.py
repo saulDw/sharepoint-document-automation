@@ -52,7 +52,7 @@ def video_meta(mp4: Path) -> dict:
         stage, pair = head.split(": ", 1)
         stage = stage.replace("Animal World Cup – ", "")
         title = f"{pair}: who wins? 🏆 Animal World Cup {stage} #shorts"
-    elif mp4.name.startswith(("story_", "quiz_", "clip_", "diff_")):
+    elif mp4.name.startswith(("story_", "quiz_", "clip_", "diff_")) or "_rematch_" in mp4.name:
         title = first + " #shorts"
     elif mp4.name.startswith("pop_"):
         # "Which Country Has The Most Elephants? 🌍 Watch until #1 ..." -> the question is the title

@@ -1,0 +1,239 @@
+{
+ "title": "Elephant vs Hippo: the rematch you asked for",
+ "a": "elephant",
+ "b": "hippo",
+ "arena": "savanna",
+ "comments": [
+  "Nope",
+  "Hell nah"
+ ],
+ "sources": [
+  "Hippo skin is very sensitive to drying and sunburn: Scientific American, 'Do hippopotamuses actually have pink sweat?'; high water loss through the skin on land: Luck & Wright, in African Zoology",
+  "Rhinos: Slotow & van Dyk 2001, Koedoe 44(1), doi 10.4102/koedoe.v44i1.188: elephants in Pilanesberg killed an estimated total of up to 49 white rhinos (deaths confirmed in 1994 and 1996)",
+  "Weights and speeds: animals.json"
+ ],
+ "hook": "Last time, the hippo beat the elephant. You were not happy. So here is the rematch!",
+ "film": [
+  {
+   "say": "That fight was in a river. The hippo's living room.",
+   "tag": "LAST TIME: THE RIVER",
+   "shots": [
+    {
+     "clip": "216240",
+     "at": 14.5,
+     "cam": [
+      [
+       0.46,
+       0.5,
+       1
+      ],
+      [
+       0.53,
+       0.5,
+       0.96
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Today, we go to the elephant's place. The savanna.",
+   "tag": "TODAY: THE SAVANNA",
+   "shots": [
+    {
+     "clip": "126210",
+     "at": 0,
+     "cam": [
+      [
+       0.42,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.96
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "In the water, a hippo can disappear. Here, it can try to hide behind some grass.",
+   "tag": "NOWHERE TO HIDE",
+   "shots": [
+    {
+     "clip": "215319",
+     "at": 11.3,
+     "cam": [
+      [
+       0.45,
+       0.5,
+       1
+      ],
+      [
+       0.45,
+       0.5,
+       0.96
+      ]
+     ]
+    },
+    {
+     "clip": "82210",
+     "at": 0,
+     "cam": [
+      [
+       0.62,
+       0.58,
+       0.6
+      ],
+      [
+       0.61,
+       0.58,
+       0.58
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "And it can't wait too long. Out in the sun, hippo skin dries out fast.",
+   "tag": "DRY SKIN",
+   "shots": [
+    {
+     "clip": "258879",
+     "at": 0.5,
+     "cam": [
+      [
+       0.42,
+       0.5,
+       1
+      ],
+      [
+       0.42,
+       0.5,
+       0.96
+      ]
+     ]
+    },
+    {
+     "clip": "258877",
+     "at": 0,
+     "cam": [
+      [
+       0.41,
+       0.58,
+       0.84
+      ],
+      [
+       0.41,
+       0.58,
+       0.82
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "But careful. On land, a hippo can run thirty kilometres an hour. The elephant is slower.",
+   "tag": "HIPPO 30 KM/H  |  ELEPHANT 24.5",
+   "shots": [
+    {
+     "clip": "216242",
+     "at": 6,
+     "cam": [
+      [
+       0.43,
+       0.5,
+       1
+      ],
+      [
+       0.53,
+       0.5,
+       0.98
+      ]
+     ]
+    },
+    {
+     "clip": "216242",
+     "at": 17.6,
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.96
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "The elephant is also four times as heavy. Six tonnes, against one and a half.",
+   "tag": "6,000 KG  |  1,500 KG",
+   "shots": [
+    {
+     "clip": "31773",
+     "at": 0,
+     "cam": [
+      [
+       0.66,
+       0.5,
+       1
+      ],
+      [
+       0.66,
+       0.5,
+       0.98
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "And elephants have fought bigger things. In one South African park, they may have killed up to forty-nine rhinos.",
+   "tag": "PILANESBERG, 1990s",
+   "shots": [
+    {
+     "clip": "209992",
+     "at": 0,
+     "cam": [
+      [
+       0.62,
+       0.5,
+       1
+      ],
+      [
+       0.66,
+       0.5,
+       0.9
+      ]
+     ]
+    },
+    {
+     "clip": "126210",
+     "at": 8,
+     "cam": [
+      [
+       0.45,
+       0.5,
+       1
+      ],
+      [
+       0.45,
+       0.5,
+       0.96
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "fight": "Fight!",
+ "result": "The elephant wins the rematch! No river to hide in, and no way to stop six tonnes.",
+ "cta": "So now it's one win each. Who is the real champion?"
+}
