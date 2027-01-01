@@ -187,6 +187,7 @@ python3 make_video.py --group wolf grizzly    # 1 vs N video
   (400-1500 views each until all titles became the same). Text stands above or below the footage. `edition1` got 836 views in 29 h.
   2026-12-31: `edition2`-`edition6` (Night, Ocean, Baby, Arctic, Wild Cat) are public 4, 8, 12, 18 and 24 January; five "it's heavier"
   fights moved to 1-5 February (06:00). Look at every shot at 0.3 s steps: a head can leave the picture between two stills.
+- The timer makes no sound (user, 2027-01-01: the ticks annoyed); only the reveal dings.
 - `python3 quiz.py zoom1 --storyboard` / `python3 quiz.py zoom1` → `out/videos/quiz_zoom1.mp4`.
 
 ## Fight reasons need variety (user, 2026-12-29: for future videos; do not change the queued ones)

@@ -250,20 +250,17 @@ class Quiz:
     # ------------------------------------------------------------------ sound
     def audio(self) -> np.ndarray:
         if self.mode == "edition":
-            tick, last = voice.sfx_ding()[: int(0.09 * voice.SR)], self.segs[-1]
+            last = self.segs[-1]               # the countdown itself is silent: its ticks annoyed (user, 2027-01-01)
             ev = [(0.1, self.lines[0].audio, 1.0),
                   (last.start + last.think + 1.6, self.lines[-1].audio, 1.0)]
             for s in self.segs:
-                ev += [(s.start + s.think - k, tick, 0.28) for k in (3, 2, 1)]
                 ev += [(s.start + s.think, voice.sfx_ding(), 0.5), (s.start + s.think + 0.15, self.lines[1 + s.i].audio, 1.0)]
                 if s.i:
                     ev.append((s.start, voice.sfx_whoosh(0.35), 0.35))
             return music.under(voice.mix(self.total, ev), music.pick("quiz", f"quiz_{self.key}"))
         ev = [(0.15, self.lines[0].audio, 1.0)]
-        tick = voice.sfx_ding()[: int(0.09 * voice.SR)]
         for s in self.segs[1:-1]:
             ev.append((s.start, voice.sfx_whoosh(0.35), 0.35))
-            ev += [(s.start + s.think - k, tick, 0.28) for k in (3, 2, 1) if s.think > k]
             ev.append((s.start + s.think, voice.sfx_ding(), 0.6))
             if self.mode == "truefalse":
                 ev += [(s.start + 0.1, self.lines[1 + 2 * s.i].audio, 1.0),
