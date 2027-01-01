@@ -1189,7 +1189,8 @@
      "on": "Eldey"
     }
    ],
-   "music": "mountain_king"
+   "music": "mountain_king",
+   "hold": 1.2
   },
   {
    "say": "It has high cliffs on every side, except for one sloping shelf. That shelf was where the auks could climb ashore. It was also the only place where a boat could land.",
@@ -1720,7 +1721,8 @@
      "clip": "204699",
      "at": 12,
      "grade": "cold",
-     "on": "cause"
+     "on": "cause",
+     "nth": 1
     }
    ]
   },
@@ -1837,7 +1839,8 @@
      "off": "Denmark"
     }
    ],
-   "music": "canon"
+   "music": "canon",
+   "hold": 1
   },
   {
    "say": "The organs are still in Copenhagen, in glass jars, a male and a female. The skins went on, from dealer to dealer, among about eighty stuffed great auks in the world. And by then, one looked very much like another.",
@@ -2428,7 +2431,8 @@
      "on": "England"
     }
    ],
-   "music": "gymnopedie"
+   "music": "gymnopedie",
+   "hold": 1.2
   },
   {
    "say": "Some people say that we owe it that. Others say that it would only be one more great auk, made because somebody wanted to have one. I am not sure. What do you think?",
