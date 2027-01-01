@@ -75,6 +75,8 @@ def lay(c: Image.Image, im: Image.Image, x: float, y: float, a: float = 1.0, anc
     if a < 1:
         im = im.copy()
         im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+    if x <= -im.width or y <= -im.height or x >= c.width or y >= c.height:      # a map label that has left the picture
+        return
     c.alpha_composite(im, (max(0, int(x)), max(0, int(y))), (max(0, -int(x)), max(0, -int(y))))
 
 

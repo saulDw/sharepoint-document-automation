@@ -78,13 +78,13 @@
      "cam": [
       [
        0.5,
-       0.5,
+       0.4,
        1
       ],
       [
-       0.62,
-       0.45,
-       0.8
+       0.5,
+       0.4,
+       0.88
       ]
      ],
      "grade": "",
@@ -123,8 +123,8 @@
      "on": "books"
     },
     {
-     "clip": "61989",
-     "at": 22,
+     "clip": "306154",
+     "at": 8,
      "grade": "dark",
      "on": "probably"
     }
@@ -227,14 +227,14 @@
      "photo": "audubon",
      "cam": [
       [
-       0.7,
-       0.4,
-       0.75
+       0.68,
+       0.35,
+       0.7
       ],
       [
        0.66,
-       0.42,
-       0.62
+       0.28,
+       0.55
       ]
      ],
      "grade": ""
@@ -296,7 +296,7 @@
     },
     {
      "clip": "204579",
-     "at": 4,
+     "at": 14,
      "grade": "",
      "on": "puffin"
     },
@@ -346,13 +346,13 @@
      "cam": [
       [
        0.5,
-       0.5,
+       0.4,
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.47,
+       0.38,
+       0.76
       ]
      ],
      "grade": ""
@@ -392,14 +392,14 @@
      "map": "atlantic",
      "view": [
       [
-       -25,
-       55,
-       72
+       -23,
+       54,
+       80
       ],
       [
-       -18,
-       54,
-       62
+       -23,
+       53,
+       76
       ]
      ],
      "places": [
@@ -449,14 +449,14 @@
      "map": "atlantic",
      "view": [
       [
-       14,
-       66,
-       30
+       20,
+       68,
+       26
       ],
       [
-       20,
-       69,
-       18
+       23.5,
+       69.3,
+       13
       ]
      ],
      "places": [
@@ -598,14 +598,14 @@
      "photo": "audubon",
      "cam": [
       [
-       0.3,
-       0.6,
-       0.7
+       0.5,
+       0.4,
+       1
       ],
       [
        0.5,
-       0.5,
-       1
+       0.4,
+       0.88
       ]
      ],
      "grade": ""
@@ -615,13 +615,13 @@
      "cam": [
       [
        0.5,
-       0.5,
+       0.42,
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.45,
+       0.38,
+       0.75
       ]
      ],
      "grade": "",
@@ -640,8 +640,8 @@
    "say": "The island of birds.",
    "shots": [
     {
-     "clip": "153692",
-     "at": 1,
+     "clip": "223270",
+     "at": 14,
      "grade": "dark"
     }
    ],
@@ -662,14 +662,14 @@
      "photo": "gould",
      "cam": [
       [
-       0.45,
        0.5,
-       0.8
+       0.4,
+       1
       ],
       [
-       0.5,
-       0.5,
-       1
+       0.47,
+       0.38,
+       0.76
       ]
      ],
      "grade": ""
@@ -887,9 +887,20 @@
      "grade": "warm"
     },
     {
-     "clip": "99964",
-     "at": 0,
-     "grade": "warm",
+     "photo": "colony_w",
+     "cam": [
+      [
+       0.45,
+       0.4,
+       0.7
+      ],
+      [
+       0.5,
+       0.42,
+       0.9
+      ]
+     ],
+     "grade": "",
      "on": "warned"
     },
     {
@@ -922,14 +933,14 @@
      "photo": "skeleton_w",
      "cam": [
       [
-       0.8,
-       0.3,
-       0.5
+       0.5,
+       0.35,
+       0.7
       ],
       [
-       0.7,
-       0.5,
-       0.9
+       0.55,
+       0.34,
+       0.64
       ]
      ],
      "grade": "",
@@ -990,13 +1001,13 @@
      "cam": [
       [
        0.5,
-       0.5,
+       0.42,
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.45,
+       0.38,
+       0.75
       ]
      ],
      "grade": ""
@@ -1005,14 +1016,14 @@
      "map": "atlantic",
      "view": [
       [
-       -50,
-       50,
-       30
+       -38,
+       56,
+       44
       ],
       [
-       -22,
-       62.5,
-       20
+       -20,
+       63.3,
+       18
       ]
      ],
      "places": [
@@ -1087,7 +1098,7 @@
     },
     {
      "photo": "geirfuglasker",
-     "print": 0.5,
+     "print": 0.58,
      "grade": "",
      "on": "name"
     },
@@ -1112,8 +1123,8 @@
    "say": "It was the perfect place. And in 1830, it disappeared.",
    "shots": [
     {
-     "clip": "61989",
-     "at": 30,
+     "clip": "4754",
+     "at": 1,
      "grade": "cold"
     },
     {
@@ -1241,14 +1252,25 @@
      "grade": ""
     },
     {
-     "clip": "99964",
-     "at": 2,
-     "grade": "warm",
+     "photo": "skeleton_w",
+     "cam": [
+      [
+       0.5,
+       0.35,
+       0.7
+      ],
+      [
+       0.55,
+       0.34,
+       0.66
+      ]
+     ],
+     "grade": "",
      "on": "Museums"
     },
     {
      "photo": "nantes",
-     "print": 0.5,
+     "print": 0.6,
      "grade": "",
      "on": "preserve"
     },
@@ -1283,9 +1305,20 @@
      "grade": "dark"
     },
     {
-     "clip": "107240",
-     "at": 13,
-     "grade": "warm",
+     "photo": "egg_photo",
+     "cam": [
+      [
+       0.5,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.5,
+       0.9
+      ]
+     ],
+     "grade": "",
      "on": "reason"
     },
     {
@@ -1401,13 +1434,13 @@
      "cam": [
       [
        0.5,
-       0.5,
+       0.4,
        1
       ],
       [
        0.5,
-       0.5,
-       0.9
+       0.4,
+       0.88
       ]
      ],
      "grade": "",
@@ -1527,8 +1560,8 @@
      "on": "museum"
     },
     {
-     "clip": "152639",
-     "at": 1,
+     "clip": "111330",
+     "at": 6,
      "grade": "cold",
      "on": "Englishmen"
     }
@@ -1558,8 +1591,8 @@
    "say": "In 1858, John Wolley and Alfred Newton travelled to Iceland to find a living great auk. They were collectors themselves. They waited for the weather to clear, so that a boat could take them to Eldey. It never did.",
    "shots": [
     {
-     "clip": "54829",
-     "at": 4,
+     "clip": "307130",
+     "at": 1,
      "grade": "cold"
     },
     {
@@ -1619,8 +1652,8 @@
    "say": "With nothing else to do, they went from house to house, and talked to everyone who had ever been on that rock. They filled notebook after notebook. They spoke to the men of 1844. And slowly, it became clear to them what they were writing. They had come for a bird, and they were taking statements about its death.",
    "shots": [
     {
-     "clip": "307130",
-     "at": 2,
+     "clip": "33193",
+     "at": 14,
      "grade": "cold"
     },
     {
@@ -1631,7 +1664,7 @@
     },
     {
      "photo": "wolley",
-     "print": 0.5,
+     "print": 0.64,
      "grade": "",
      "on": "writing"
     },
@@ -1664,12 +1697,12 @@
      "photo": "skeleton_w",
      "cam": [
       [
-       0.8,
-       0.5,
-       0.9
+       0.84,
+       0.2,
+       0.4
       ],
       [
-       0.84,
+       0.8,
        0.3,
        0.6
       ]
@@ -1771,13 +1804,13 @@
      "cam": [
       [
        0.5,
-       0.5,
-       0.9
+       0.4,
+       1
       ],
       [
        0.5,
-       0.5,
-       1
+       0.4,
+       0.88
       ]
      ],
      "grade": "dark",
@@ -1816,7 +1849,7 @@
     },
     {
      "photo": "glasgow",
-     "print": 0.3,
+     "print": 0.64,
      "grade": "",
      "on": "skins"
     },
@@ -1860,14 +1893,14 @@
      "map": "atlantic",
      "view": [
       [
-       -5,
-       57,
-       34
+       5,
+       56,
+       28
       ],
       [
-       1,
+       6,
        53,
-       16
+       17
       ]
      ],
      "places": [
@@ -2008,13 +2041,13 @@
      "cam": [
       [
        0.5,
-       0.5,
-       0.85
+       0.4,
+       1
       ],
       [
        0.5,
-       0.5,
-       1
+       0.4,
+       0.88
       ]
      ],
      "grade": ""
@@ -2033,9 +2066,9 @@
    "say": "After the last one.",
    "shots": [
     {
-     "clip": "73290",
-     "at": 16,
-     "grade": "night"
+     "clip": "254469",
+     "at": 32,
+     "grade": "dark"
     }
    ],
    "over": [
@@ -2056,13 +2089,13 @@
      "cam": [
       [
        0.5,
-       0.5,
+       0.4,
        1
       ],
       [
-       0.5,
-       0.5,
-       0.85
+       0.47,
+       0.38,
+       0.76
       ]
      ],
      "grade": ""
@@ -2104,15 +2137,15 @@
      ]
     },
     {
-     "clip": "78",
-     "at": 4,
-     "grade": "night",
+     "clip": "161060",
+     "at": 6,
+     "grade": "",
      "on": "storm"
     },
     {
-     "clip": "99964",
-     "at": 0,
-     "grade": "warm",
+     "clip": "4754",
+     "at": 30,
+     "grade": "cold",
      "on": "historian"
     },
     {
@@ -2131,14 +2164,14 @@
      "map": "atlantic",
      "view": [
       [
-       18,
-       67,
-       26
+       20,
+       69,
+       28
       ],
       [
-       28,
-       70,
-       12
+       29,
+       70.2,
+       13
       ]
      ],
      "places": [
@@ -2209,13 +2242,13 @@
      "cam": [
       [
        0.5,
-       0.5,
+       0.4,
        1
       ],
       [
-       0.45,
-       0.5,
-       0.75
+       0.47,
+       0.38,
+       0.76
       ]
      ],
      "grade": "",
@@ -2237,12 +2270,12 @@
      "cam": [
       [
        0.5,
-       0.5,
+       0.42,
        0.8
       ],
       [
        0.5,
-       0.5,
+       0.42,
        0.9
       ]
      ],
@@ -2405,13 +2438,13 @@
      "cam": [
       [
        0.5,
-       0.5,
+       0.4,
        1
       ],
       [
-       0.64,
-       0.42,
-       0.7
+       0.5,
+       0.4,
+       0.88
       ]
      ],
      "grade": ""
