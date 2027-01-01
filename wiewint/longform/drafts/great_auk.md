@@ -6,11 +6,11 @@ Lines in italics are notes, not spoken.*
 
 ## Opening
 
-On a June morning in 1844, three men jumped onto a rock off the coast of Iceland. A few minutes later, they left it with two dead birds.
+On a day in June 1844, three men jumped onto a rock off the coast of Iceland. A few minutes later, they left it with two dead birds.
 
 They have been blamed for it ever since. They are the men who wiped out the great auk. And one of them is accused of something worse, something so cruel that it is still repeated in books today. He very probably never did it.
 
-Because there are a few things about that morning which do not fit. The men had not come for food. Somebody had ordered those two birds. Then the bodies vanished, and the last of them was not found until 2025. And the people who wanted them most were not hunters at all. They were people who loved nature.
+Because there are a few things about that day which do not fit. The men had not come for food. Somebody had ordered those two birds. Then the bodies vanished, and the last of them was not found until 2025. And the people who wanted them most were not hunters at all. They were people who loved nature.
 
 So who did kill the last great auk? To answer that, we have to start with what it was. And that is already stranger than it looks.
 
@@ -29,7 +29,7 @@ People had known it for a very long time. In the far north of Norway, there is a
 
 Only one picture of it may have been made from a living bird. In the seventeenth century, a Danish doctor called Ole Worm was sent one from the Faroe Islands, and kept it as a pet. Look at its neck. In the engraving, it is wearing a collar.
 
-So for thousands of years, people ate this bird, wore it, and at least once took it home. And it was still there, in enormous numbers. Hunting alone had never been a problem. Then somebody found a use for it that had nothing to do with hunger.
+So for thousands of years, people ate this bird, wore it, and at least once took it home. And it was still there, in enormous numbers. All that hunting had never finished it. Then somebody found a use for it that had nothing to do with hunger.
 
 
 ## The island of birds
@@ -48,7 +48,7 @@ In 1785, a trader called George Cartwright saw the boats come in, and wrote that
 
 In 2019, scientists read the DNA of forty-one great auks, from all over the Atlantic. They were looking for signs that the bird had already been in trouble. They did not find any. Then they did a calculation. Even if there had been two million of them, killing about one in ten every year would have been enough to finish them, in less than three hundred and fifty years.
 
-So that looks like the answer. Except that it was not the end. The feather crews never reached the last colony. Something else did.
+So that looks like the answer. Except that it was not the end. On the other side of the ocean, there was one place left where no feather crew ever came. What happened there was worse luck than anyone could have planned.
 
 *Check before recording: 210,000 birds a year out of 2 million (Smithsonian on Thomas et al. 2019).*
 
@@ -104,7 +104,7 @@ None of the others was the female. But there was a clue. Four great auks had onc
 
 So they tested the bird that nobody had thought of. It had been bought at an auction in 1974, and given to a museum in Cincinnati, Ohio. For half a century, people had walked past it. In 2025, the answer was published. It was her.
 
-A hundred and eighty-one years after that morning, both of them had been found. The last pair of great auks. But not, it seems, the last great auks.
+A hundred and eighty-one years after that day, both of them had been found. The last pair of great auks. But not, it seems, the last great auks.
 
 
 ## After the last one
